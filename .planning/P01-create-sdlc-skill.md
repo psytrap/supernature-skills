@@ -2,28 +2,34 @@
 
 ## 1. 🎯 Objective & Scope
 
-- **Problem:** `from-scratch-skills` currently contains only the repo-local `planning` governance skill and lacks a product SDLC skill defining an end-to-end delivery lifecycle and stage routing for agentic coding.
+- **Problem:** `from-scratch-skills` currently contains only the repo-local `planning` governance skill and lacks a product SDLC skill that mandates documenting the core lifecycle aspects of a software project for agentic coding.
 - **Goals:**
-  - Author a concise, standalone SDLC skill under `skills/<confirmed-name>/SKILL.md` defining core software delivery stages, ceremony routing by task size, and stage handoff criteria.
+  - Author a concise, standalone SDLC skill under `skills/<confirmed-name>/SKILL.md` that mandates documenting five core software project aspects:
+    1. **Specification**
+    2. **Architecture & Structure**
+    3. **Coding & Implementation**
+    4. **Testing & Code Review**
+    5. **Release, CI/CD, Security & Operations**
+  - Define documentation upkeep/sync expectations, ceremony routing by task size, and explicit handling when an aspect is not yet applicable.
   - Keep the skill self-contained and modular with zero hard runtime coupling to `.planning/` or sibling skills.
   - Establish the `skills/` product directory convention separate from repo-local runtime skills in `.agents/skills/`.
 - **Boundaries & Non-Goals:**
-  - Do not author sibling discipline skills (testing, coding conventions, architecture templates, release gates) in this Plan.
+  - Do not author sibling discipline skills (specification, architecture templates, coding conventions, testing, release gates) in this Plan.
   - Do not create speculative multi-phase roadmaps or modify `.agents/skills/planning/`.
   - Do not symlink `skills/` into `.agents/skills/`.
 - **Open Design Decisions:**
   1. **Skill Name & Path:** Confirm kebab-case directory and frontmatter name under `skills/<name>/SKILL.md` (e.g., `sdlc`, `agentic-sdlc`, or `sdlc-workflow`).
-  2. **Stage Model & Governance Axis:** Confirm the exact stage sequence and whether cross-cutting governance is modeled as a separate axis or inline stage gates (e.g., `Specify -> Design -> Plan -> Implement -> Verify -> Release` vs. a two-axis delivery + governance split).
-  3. **Ceremony Routing / Fast-Path:** Confirm task-size tiers and thresholds for skipping specification/planning on micro-fixes or read-only lookups.
+  2. **Documentation Layout & Depth for the 5 Aspects:** Confirm whether the skill mandates specific target paths (e.g., per-aspect `docs/*.md` files vs. project-defined paths indexed from `README.md`) and the minimal required content per aspect (including explicit `N/A` rationale when an aspect does not apply yet).
+  3. **Ceremony Routing / Fast-Path:** Confirm task-size tiers and thresholds for skipping documentation updates on trivial fixes or read-only lookups.
   4. **Authoring Style & Token Budget:** Confirm telegraphic constraint style with a strict line cap (e.g., `<= 60` lines) vs. fuller procedural text with optional `references/`.
-  5. **Sub-Skill Integration:** Confirm strictly standalone stage handoffs vs. soft-routing hooks (`if <skill> is installed, invoke it; otherwise apply minimal artifact handoff`).
+  5. **Sub-Skill Integration:** Confirm strictly standalone documentation mandates vs. soft-routing hooks (`if <skill> is installed, invoke it; otherwise enforce the aspect's minimal documentation contract directly`).
 
 ---
 
 ## 2. 🧭 Architecture & Target Files
 
 - **Target Files:**
-  - `skills/<confirmed-name>/SKILL.md` — SDLC skill definition (YAML frontmatter `name` + trigger `description`, stage sequence, ceremony routing, handoff/verification gates).
+  - `skills/<confirmed-name>/SKILL.md` — SDLC skill definition (YAML frontmatter `name` + trigger `description`, mandatory documentation contract across the 5 aspects, ceremony routing, and sync/verification gates).
   - Optional: `skills/<confirmed-name>/references/` (only if Open Design Decision 4 selects progressive-disclosure references).
 - **Affected Documentation:**
   - `AGENTS.md` — document the `skills/` (product under development) vs. `.agents/skills/` (repo-local runtime) boundary once `skills/` is introduced.
@@ -34,8 +40,8 @@
 ## 3. 🛠️ Implementation Steps
 
 1. Resolve Open Design Decisions 1–5 with the user before writing any skill files.
-2. Create `skills/<confirmed-name>/SKILL.md` (and optional `references/` if decided) matching the agreed stage model, ceremony routing, modularity boundary, and line budget.
-3. Run all Section 4 verification checks (YAML frontmatter, line budget, zero hard `.planning/` coupling, zero personal/source-repo leaks).
+2. Create `skills/<confirmed-name>/SKILL.md` (and optional `references/` if decided) mandating documentation across all 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD, Security & Operations`) with agreed ceremony routing, modularity boundary, and line budget.
+3. Run all Section 4 verification checks (YAML frontmatter, 5-aspect coverage, line budget, zero hard `.planning/` coupling, zero personal/source-repo leaks).
 4. Doc-Sync: update `AGENTS.md` with the `skills/` vs. `.agents/skills/` boundary (and `README.md` if adopted) using SSoT links.
 5. Commit implementation atomically (`feat(skills): add <confirmed-name> SDLC skill (P01)`).
 6. Archive `.planning/P01-create-sdlc-skill.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P01 create SDLC skill`).
@@ -45,12 +51,13 @@
 ## 4. 🛡️ Verification & Edge Cases
 
 - **Verification Commands:**
-  - Validate YAML frontmatter (`name` matches directory, non-empty trigger `description`) and line count (`wc -lw skills/<confirmed-name>/SKILL.md`).
+  - Validate YAML frontmatter (`name` matches directory, non-empty trigger `description`), line count (`wc -lw skills/<confirmed-name>/SKILL.md`), and explicit presence of all 5 mandated aspects (`Specification`, `Architecture & Structure`, `Coding & Implementation`, `Testing & Code Review`, `Release, CI/CD, Security & Operations`).
   - Confirm zero hard `.planning/` coupling or personal path leaks: `grep -rnE '\.planning/|/home/|psytrap' skills/<confirmed-name>/ || true` (must return empty).
   - Run `python3 .agents/skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
   - Run `git status --short` after atomic commits to confirm clean working tree.
 - **Edge Cases:**
-  - **Micro-task over-ceremony:** Single-line fixes, questions, and read-only lookups must bypass multi-stage planning without friction.
+  - **Early-stage / minimal projects:** When an aspect (e.g., Release/CI/CD/Operations) is not yet active, mandate an explicit `N/A` / current-state rationale instead of silent omission or fabricated boilerplate.
+  - **Micro-task over-ceremony:** Single-line fixes, questions, and read-only lookups must bypass full documentation ceremony unless behavior/contracts change.
   - **Standalone adoption:** The skill must work in repositories that do not use `.planning/` or any companion skills.
   - **Product vs. runtime isolation:** `skills/` artifacts must never be symlinked into `.agents/skills/` or alter active repo-local governance unintentionally.
 - **Mandatory Doc-Sync Check:** Verify `AGENTS.md` (and `README.md` if created) references `skills/<confirmed-name>/SKILL.md` with valid relative links before archival.
