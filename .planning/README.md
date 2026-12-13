@@ -1,6 +1,6 @@
 # 📋 Planning Index
 
-Open project Plans under `.planning/`. Completed Plans are moved to `.planning/archive/<YYYY>-W<NN>/` and removed from this index.
+Open project Plans under `.planning/`. Completed Plans are moved to `.planning/archive/<YYYY>-W<NN>/` and removed from this index. See [ROADMAP.md](./ROADMAP.md) for high-level sequencing and horizons.
 
 | Plan | Summary |
 | :--- | :--- |
