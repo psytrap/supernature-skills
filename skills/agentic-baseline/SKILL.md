@@ -1,5 +1,5 @@
 ---
-name: agent-best-practices
+name: agentic-baseline
 description: >-
   Bootstrap and audit repository agent contracts (`AGENTS.md`, optional
   `docs/AGENTS.md` and forwarding shims) alongside standing session-hygiene
@@ -8,7 +8,7 @@ description: >-
   up a repository's agent rules or auditing an existing `AGENTS.md` contract.
 ---
 
-# 📜 Agent Best Practices (Bootstrap & Audit)
+# 📜 Agentic Baseline (Bootstrap & Audit)
 
 Establish compact, harness-agnostic repository contracts and standing execution-hygiene rules without duplicating rules across layers or files.
 

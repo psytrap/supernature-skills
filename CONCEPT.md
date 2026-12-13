@@ -13,10 +13,10 @@ Inventory for evaluation in `P03` (sourced from `supernature-skills` Cross-Cutti
 
 | Skill | Scope in `supernature-skills` | Notes in `from-scratch-skills` |
 | :--- | :--- | :--- |
-| `execution-hygiene` | Session hygiene: atomic writes, minimal narration, incremental checks, `3+` step tracking, subagent summary caps, advisory compaction/model-fit cues. | Merged into `skills/agent-best-practices/` (`P05`, harness-agnostic; advisory cues excluded). |
+| `execution-hygiene` | Session hygiene: atomic writes, minimal narration, incremental checks, `3+` step tracking, subagent summary caps, advisory compaction/model-fit cues. | Merged into `skills/agentic-baseline/` (`P05`, harness-agnostic; advisory cues excluded). |
 | `method-calibration` | Audits archetype, maturity, risk surface, and active practices to right-size and document SDLC, design, and governance methods. | Not adopted yet (`P26` refinement pending in `supernature-skills`). |
 | `planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, scope/pacing rules, pre-dispatch sizing, 1:1 index sync, Doc-Sync DoD, ISO-week archival. | Adopted (`skills/planning/`, `P04`). |
-| `project-contract` | Blueprint for `AGENTS.md` / `docs/AGENTS.md` contracts, `CLAUDE.md` shim, ordered SSoT hierarchy, hard invariants, canonical verification commands, cloud/local split. | Merged into `skills/agent-best-practices/` (`P05`). |
+| `project-contract` | Blueprint for `AGENTS.md` / `docs/AGENTS.md` contracts, `CLAUDE.md` shim, ordered SSoT hierarchy, hard invariants, canonical verification commands, cloud/local split. | Merged into `skills/agentic-baseline/` (`P05`). |
 | `skill-template` | Starter `SKILL.md` scaffold, directory layout, telegraphic constraint style, modularity invariant, and authoring checklist. | Not adopted yet (relates to Skill-Authoring Governance above). |
 
 ### 🟡 Planned Governance Skills
