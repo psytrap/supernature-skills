@@ -8,4 +8,4 @@ _None._
 
 ## 🟡 Pending Plans
 
-- [P01-create-sdlc-skill.md](./P01-create-sdlc-skill.md) — Create a standalone SDLC skill under `skills/` mandating documentation across 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD, Security & Operations).
+- [P01-create-sdlc-skill.md](./P01-create-sdlc-skill.md) — Create a standalone SDLC skill under `skills/` mandating documentation across 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flagging Security as an explicit gap.
