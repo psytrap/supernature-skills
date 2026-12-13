@@ -14,7 +14,7 @@ Domain-agnostic Plan orchestrator under `.planning/P<NN>-<ascii-kebab-slug>.md` 
 ## 🎯 Policy, Scope & Stateless Lifecycle
 - **Scope Boundary & Pacing:** Answer questions, status checks, and read-only lookups directly without a Plan; require a `.planning/P<NN>-<slug>.md` Plan before multi-file edits, features, or architectural changes. The user owns pacing—never invent speculative multi-phase scope; surface open design choices in Section 1 and resolve before implementing.
 - **Explicit Implementation Trigger:** Creating or updating a Plan never authorizes implementation; implement only upon explicit user request. Map **1 vertical slice -> 1 Plan** when using slice development (no extra technical-planning layer).
-- **Stateless Location Tracking:** Zero `Status:`/`Progress:` lines inside any active `.planning/*.md`. Track active (`Aktiv in Arbeit`) and pending (`Pending Plans`) 1:1 in `.planning/index.md` (zero archive entries). Archive completed Plans via `git mv` to `.planning/archive/<YYYY>-W<NN>/` (`date +%G-W%V`).
+- **Stateless Location Tracking:** Zero `Status:`/`Progress:` lines inside any active `.planning/*.md`. Track active (`Active Plans`) and pending (`Pending Plans`) 1:1 in `.planning/index.md` (zero archive entries). Archive completed Plans via `git mv` to `.planning/archive/<YYYY>-W<NN>/` (`date +%G-W%V`).
 - **Mandatory Doc-Sync DoD:** Every Plan lists affected docs (`docs/*.md`, `README.md`) or records `No documentation affected` with rationale; never archive before affected docs sync via SSoT links.
 
 ## 📋 4-Section Plan Format
