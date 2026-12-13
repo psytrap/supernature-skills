@@ -10,6 +10,10 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ## Unreleased
 
+---
+
+## v0.1 (2026-12-13)
+
 ### `supernature-planning`
 - Renamed from `planning`; standardized flat table index in `.planning/README.md` and minimal 2-line `AGENTS.md` trigger.
 - Added opt-in roadmapping convention (`.planning/ROADMAP.md`) and coexistence test.
