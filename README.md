@@ -27,6 +27,7 @@ Read https://raw.githubusercontent.com/psytrap/supernature-skills/main/skills/su
 - [.planning/README.md](./.planning/README.md) — Flat list of open project Plans (`P<NN>`).
 - [AGENTS.md](./AGENTS.md) — Project planning governance and product-vs-runtime boundary rules.
 - [CONCEPT.md](./CONCEPT.md) — Open concept topics deferred for later evaluation.
+- [LICENSE](./LICENSE) — Beerware License (Revision 42).
 
 ## 🛡️ Verification
 
