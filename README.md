@@ -12,10 +12,10 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 
 ## 🚀 Install / Update in a Project
 
-Draft: `from-scratch-sync` and the public remote are not published yet; replace `<owner>` and `<default-branch>` once they are. Paste into your coding agent to install or update the skills into `.agents/skills/from-scratch-<name>/`:
+Draft: `from-scratch-sync` and the public remote are not published yet; replace `<owner>` once they are. Paste into your coding agent to install or update the skills into `.agents/skills/from-scratch-<name>/`:
 
 ```text
-Read https://raw.githubusercontent.com/<owner>/from-scratch-skills/<default-branch>/skills/from-scratch-sync/SKILL.md (latest release) and follow it to install or update the from-scratch-* skills in this repository.
+Read https://raw.githubusercontent.com/<owner>/from-scratch-skills/main/skills/from-scratch-sync/SKILL.md (latest on main) and follow it to install or update the from-scratch-* skills in this repository.
 ```
 
 ## 📂 Repository Structure
