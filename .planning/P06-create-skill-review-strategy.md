@@ -11,12 +11,12 @@
     3. **Baseline-vs-Skill Dry Run (New / Major Skills):** Run a realistic task in a fresh session *without* vs. *with* the skill to confirm it fixes a real failure mode the bare model misses, preventing unnecessary rule bloat.
     4. **Review Workflow & Outcomes:** Define when reviews run (new skill, substantial edit, periodic catalog audit), exact deterministic command checks, and explicit review dispositions (`Pass`, `Revise`, `Merge / Re-layer`, `Drop / Out of Scope`).
   - Register `docs/` in `README.md` (`## 📂 Repository Structure`).
+  - Run a baseline pilot review pass against the three existing skills (`planning`, `agentic-sdlc`, `agentic-baseline`) and report findings **only to chat** (do not commit persistent review logs into `docs/`).
 - **Boundaries & Non-Goals:**
   - Do not author a new runtime skill under `skills/` in this Plan (this Plan defines repository documentation under `docs/`).
   - Do not duplicate `P03` (broader governance concepts evaluation) or silently modify existing skills under `skills/` during documentation creation.
   - Do not build heavy CI frameworks, external linting dependencies, or custom Python catalog-audit scripts in this Plan; keep verification as a Markdown rubric plus standard shell commands.
-- **Open Design Decisions:**
-  1. **Initial Catalog Pilot Review:** Confirm whether `P06` ends after writing `docs/skill-review.md`, or also runs a baseline review pass against the three existing skills (`planning`, `agentic-sdlc`, `agentic-baseline`).
+- **Open Design Decisions:** None (all decisions resolved).
 
 ---
 
@@ -37,13 +37,12 @@
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decision 1 (Initial Catalog Pilot Review) with the user before creating `docs/`.
-2. Create `docs/skill-review.md` defining the Goal & Layer Alignment rubric, Skill Quality Criteria, Baseline-vs-Skill Dry Run protocol, deterministic command checks, and review dispositions.
-3. If Decision 1 selects a pilot review, audit `planning`, `agentic-sdlc`, and `agentic-baseline` against the new criteria and record findings.
-4. Run all Section 4 verification checks (relative links, leak grep, `check_plan_index.py`).
-5. Doc-Sync: update `README.md` (`## 📂 Repository Structure`) to list `docs/` and `docs/skill-review.md`, and cross-reference `docs/skill-review.md` in `CONCEPT.md`.
-6. Commit implementation atomically (`docs: add skill review strategy and quality criteria (P06)`).
-7. Archive `.planning/P06-create-skill-review-strategy.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P06 create skill review strategy`).
+1. Create `docs/skill-review.md` defining the Goal & Layer Alignment rubric, Skill Quality Criteria, Baseline-vs-Skill Dry Run protocol, deterministic command checks, and review dispositions.
+2. Run all Section 4 verification checks (relative links, leak grep, `check_plan_index.py`).
+3. Doc-Sync: update `README.md` (`## 📂 Repository Structure`) to list `docs/` and `docs/skill-review.md`, and cross-reference `docs/skill-review.md` in `CONCEPT.md`.
+4. Commit implementation atomically (`docs: add skill review strategy and quality criteria (P06)`).
+5. Archive `.planning/P06-create-skill-review-strategy.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P06 create skill review strategy`).
+6. Run a baseline pilot review pass against `planning`, `agentic-sdlc`, and `agentic-baseline` using `docs/skill-review.md` and report findings only to chat.
 
 ---
 
