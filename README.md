@@ -12,6 +12,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 
 ## 📂 Repository Structure
 
+- [docs/](./docs/) — Project documentation, including [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria).
 - [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
 - [.agents/skills/](./.agents/skills/) — Verified repo-local runtime skills (manually promoted snapshots; never symlinked to `skills/`).
 - [.planning/index.md](./.planning/index.md) — Active and pending project Plans (`P<NN>`).
