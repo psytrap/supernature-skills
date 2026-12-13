@@ -9,3 +9,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P12](./P12-dogfood-from-scratch-skills.md) | Stub: apply the `supernature-*` skills to this repository itself via the planned sync flow, once the prerequisites exist. |
 | [P17](./P17-pre-publish-privacy-and-history-audit.md) | Audit working tree, Git history, commit identities, and repo hygiene for privacy leaks and public-readiness gaps before GitHub publication. |
 | [P18](./P18-publish-to-github.md) | Create/configure the `psytrap/supernature-skills` GitHub remote, finalize `README.md`, optionally cut an initial `vX.Y` release, and push `main` after `P17` passes. |
+| [P19](./P19-adopt-pseudo-semver-and-release-migrations.md) | Redefine `vX.Y` as pseudo-SemVer (`X` = major changes, `Y` = development iterations) and allow optional `#### Migration` blocks on any release in `supernature-sync`. |
