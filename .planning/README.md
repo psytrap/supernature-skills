@@ -14,3 +14,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P25](./P25-evaluate-unified-skill-activation-triggers.md) | Evaluate and specify unified, compact `AGENTS.md` activation triggers across all `supernature-*` skills inside the `supernature-sync` managed block. |
 | [P26](./P26-add-method-catalog-to-supernature-scope.md) | Curate established outcome-definition and detail-deduction methods with domain-fit trade-offs for human-in-the-loop selection in `supernature-scope`. |
 | [P27](./P27-review-skills-for-method-differentiation.md) | Review all five `supernature-*` skills and `docs/skill-review.md` for method differentiation (e.g., review vs. audit vs. verification) and open follow-up Plans for findings. |
+| [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
