@@ -6,7 +6,6 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | :--- | :--- |
 | [P02](./P02-evaluate-sdlc-doc-manifest.md) | Evaluate project-level SDLC documentation manifests, discovery mechanisms, and alignment with standard repository documentation conventions. |
 | [P11](./P11-define-sync-verification-and-commit-convention.md) | Define the post-sync verification and commit convention for a later version of `supernature-sync` (deferred from the first version). |
-| [P12](./P12-dogfood-from-scratch-skills.md) | Dogfood the `supernature-*` skills in this repository via thin repo-local forwarding shims in `.agents/skills/` referencing `skills/` (no `supernature-sync` vendoring). |
 | [P18](./P18-publish-to-github.md) | Create/configure the `psytrap/supernature-skills` GitHub remote, finalize `README.md`, optionally cut an initial `vX.Y` release, and push `main` after `P17` passes. |
 | [P21](./P21-lifecycle-walkthrough-skill-testing.md) | Run an end-to-end synthetic project lifecycle walkthrough exercising all four `supernature-*` skills (install, baseline, SDLC, planning, drift/migration update) to surface defects and friction. |
 | [P22](./P22-trigger-and-boundary-precision-testing.md) | Run a near-miss and false-positive prompt matrix across all four `supernature-*` skills to verify trigger precision and sibling boundaries. |
