@@ -22,8 +22,7 @@
   - Do not create speculative multi-phase roadmaps or modify `.agents/skills/planning/`.
   - Do not symlink `skills/` into `.agents/skills/`.
 - **Open Design Decisions:**
-  1. **Authoring Style & Token Budget:** Confirm telegraphic constraint style with a strict line cap (e.g., `<= 60` lines) vs. fuller procedural text with optional `references/`.
-  2. **Sub-Skill Integration:** Confirm strictly standalone documentation mandates vs. soft-routing hooks (`if <skill> is installed, invoke it; otherwise enforce the aspect's minimal documentation contract directly`).
+  1. **Sub-Skill Integration:** Confirm strictly standalone documentation mandates vs. soft-routing hooks (`if <skill> is installed, invoke it; otherwise enforce the aspect's minimal documentation contract directly`).
 
 ---
 
@@ -31,7 +30,6 @@
 
 - **Target Files:**
   - `skills/agentic-sdlc/SKILL.md` — SDLC skill definition (YAML frontmatter `name` + trigger `description`, mandatory documentation contract across the 5 aspects, explicit Security gap notice, and sync/verification gates).
-  - Optional: `skills/agentic-sdlc/references/` (only if Open Design Decision 1 selects progressive-disclosure references).
 - **Affected Documentation:**
   - `AGENTS.md` — document the `skills/` (product under development) vs. `.agents/skills/` (repo-local runtime) boundary once `skills/` is introduced.
   - `README.md` — currently absent; either create a minimal skill catalog entry or explicitly record `No documentation affected` if deferred (confirm with user before implementation).
@@ -40,9 +38,9 @@
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decisions 1–2 with the user before writing any skill files.
-2. Create `skills/agentic-sdlc/SKILL.md` (and optional `references/` if decided) mandating documentation across the 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD & Operations`), suggesting (not mandating) `docs/*.md` indexed from `README.md`, explicitly stating **Security** as an out-of-scope gap to be filled separately, and applying the agreed modularity boundary and line budget.
-3. Run all Section 4 verification checks (YAML frontmatter, 5-aspect coverage, explicit Security gap statement, line budget, zero hard `.planning/` coupling, zero personal/source-repo leaks).
+1. Resolve Open Design Decision 1 (Sub-Skill Integration) with the user before writing any skill files.
+2. Create `skills/agentic-sdlc/SKILL.md` mandating documentation across the 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD & Operations`), suggesting (not mandating) `docs/*.md` indexed from `README.md`, explicitly stating **Security** as an out-of-scope gap to be filled separately, and applying the agreed modularity boundary.
+3. Run all Section 4 verification checks (YAML frontmatter, 5-aspect coverage, explicit Security gap statement, zero hard `.planning/` coupling, zero personal/source-repo leaks).
 4. Doc-Sync: update `AGENTS.md` with the `skills/` vs. `.agents/skills/` boundary (and `README.md` if adopted) using SSoT links.
 5. Commit implementation atomically (`feat(skills): add agentic-sdlc skill (P01)`).
 6. Archive `.planning/P01-create-sdlc-skill.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P01 create SDLC skill`).
@@ -52,7 +50,7 @@
 ## 4. 🛡️ Verification & Edge Cases
 
 - **Verification Commands:**
-  - Validate YAML frontmatter (`name` matches directory, non-empty trigger `description`), line count (`wc -lw skills/agentic-sdlc/SKILL.md`), explicit presence of all 5 mandated aspects (`Specification`, `Architecture & Structure`, `Coding & Implementation`, `Testing & Code Review`, `Release, CI/CD & Operations`), and the explicit Security gap notice.
+  - Validate YAML frontmatter (`name` matches directory, non-empty trigger `description`), explicit presence of all 5 mandated aspects (`Specification`, `Architecture & Structure`, `Coding & Implementation`, `Testing & Code Review`, `Release, CI/CD & Operations`), and the explicit Security gap notice.
   - Confirm zero hard `.planning/` coupling or personal path leaks: `grep -rnE '\.planning/|/home/|psytrap' skills/agentic-sdlc/ || true` (must return empty).
   - Run `python3 .agents/skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
   - Run `git status --short` after atomic commits to confirm clean working tree.
