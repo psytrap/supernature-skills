@@ -30,7 +30,7 @@ Document all five aspects below, or record an explicit `N/A` rationale where an 
 ## 🎯 Layout, Sync & Delegation Rules
 
 - **Suggested Layout (Not Mandated):** Suggest per-aspect `docs/*.md` files when no documentation exists yet; accept custom project paths and existing repository files or executable configs as Single Source of Truth (SSoT) so long as all five aspects remain discoverable.
-- **Living Documentation Sync:** Update affected aspect documentation whenever changes alter behavior/contracts, architecture/decisions, toolchain/conventions, verification/review gates, or release/CI/CD/operations flows; link to executable configs rather than duplicating code or schemas.
+- **Living Documentation Sync:** Update affected aspect documentation whenever changes alter behavior/contracts, architecture/decisions, toolchain/conventions, verification/review gates, or release/CI/CD/operations flows; link to executable configs (`Makefile`, `package.json`, CI workflows) or existing repository docs rather than duplicating code, command lists, dependency rules, or schemas across files.
 - **No Silent Omissions:** Never silently skip an aspect or fabricate boilerplate for inactive capabilities; record a concrete `N/A` rationale instead.
 - **Delegation:** If a specialized skill covering one of the five aspects is installed, defer that aspect's detailed format and workflow to it; otherwise enforce the baseline documentation contract directly.
 - **Boundary Separation:** Keep task-sizing, fast-path heuristics, and work-tracking mechanics out of this skill (those belong to planning, not SDLC documentation).

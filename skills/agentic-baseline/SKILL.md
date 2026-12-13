@@ -32,11 +32,11 @@ Document this conflict-resolution hierarchy in `AGENTS.md`—when artifacts disa
 - **Non-destructive defaults:** Prefer read-only or dry-run paths; require explicit human confirmation before destructive filesystem, database, hardware, or remote mutations.
 - **Epistemic honesty:** Separate verified tool/command outputs from hypotheses; never fabricate test results, citations, or silent placeholders.
 - **Deterministic offline baseline:** Default test suites must pass offline with zero dependency on live credentials, external networks, dedicated hardware, or user-specific paths.
-- **Secrets & dependencies:** Never commit secrets, tokens, or personal home paths (document required variables in `.env.example` or a config table); state third-party dependency policy explicitly.
+- **Secrets & dependencies:** Never commit secrets, tokens, or personal home paths (document required variables in `.env.example` or a config table); link to existing repository dependency-policy docs if present, or state third-party dependency policy concisely inline (never duplicate prose policy across files).
 
 ## ⚙️ 4. Canonical Commands & Repo Hygiene
 
-- Expose exact runnable verification commands for: **Offline Unit Suite** (fast, every change), **Static/Lint**, **Build/Package**, and opt-in **Live/Integration** (explicitly gated behind an environment flag).
+- Expose concise runnable commands (or link to executable configs such as `Makefile`/`package.json` and existing project docs as SSoT) for: **Offline Unit Suite** (fast, every change), **Static/Lint**, **Build/Package**, and opt-in **Live/Integration** (explicitly gated behind an environment flag); never duplicate full setup or test-strategy prose documented elsewhere.
 - Optionally define `5–10` core **Domain Glossary** terms to prevent synonym drift and designate one gitignored scratch directory (e.g., `output/` or `tmp/`).
 - If sandboxed/remote agents collaborate with a local workstation, document capability ownership and require self-contained handoff context.
 

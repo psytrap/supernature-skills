@@ -13,6 +13,17 @@ Evaluate portfolio fit before reviewing internal skill prose:
 - **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([planning](../skills/planning/SKILL.md), [agentic-sdlc](../skills/agentic-sdlc/SKILL.md), [agentic-baseline](../skills/agentic-baseline/SKILL.md))?
 - **Failure-Mode Justification:** Does the skill counter a real, observed agent failure mode rather than introducing speculative multi-phase ceremony?
 
+### 🗺️ Skill Boundary & SSoT Ownership Matrix
+
+Keep `skills/*/SKILL.md` decoupled via generic artifact links while enforcing these catalog-level ownership boundaries during reviews:
+
+| Concern | Primary SSoT Owner | Boundary / Linking Rule |
+| :--- | :--- | :--- |
+| **Plan lifecycle, pacing, task sizing** | [planning](../skills/planning/SKILL.md) | Out of scope for `agentic-sdlc` and `agentic-baseline`. |
+| **Build/verification commands & dependency policy** | Executable configs & project lifecycle docs ([agentic-sdlc](../skills/agentic-sdlc/SKILL.md) Aspects 3–4) | [agentic-baseline](../skills/agentic-baseline/SKILL.md) (`AGENTS.md`) links to existing docs/configs (or holds concise quick-run commands only); never duplicates prose policy. |
+| **Repo agent contract (`AGENTS.md`) & standing session habits** | [agentic-baseline](../skills/agentic-baseline/SKILL.md) | Not restated inside `agentic-sdlc` or `planning`. |
+| **Security controls & threat modeling** | External *(intentional gap)* | `agentic-sdlc` flags as an unfilled gap; `agentic-baseline` covers only no-secrets-in-git hygiene. |
+
 ---
 
 ## 📋 2. Skill Quality Criteria
