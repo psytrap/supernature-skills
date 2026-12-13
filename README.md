@@ -9,7 +9,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 | `supernature-planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, flat `.planning/README.md` index parity (`check_plan_index.py`), optional `.planning/ROADMAP.md`, mandatory Doc-Sync, and ISO calendar-week archival. | [skills/supernature-planning/SKILL.md](./skills/supernature-planning/SKILL.md) |
 | `supernature-sdlc` | Mandates documenting 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flags Security as an explicit gap. | [skills/supernature-sdlc/SKILL.md](./skills/supernature-sdlc/SKILL.md) |
 | `supernature-baseline` | Bootstrap and audit repository `AGENTS.md` contracts (SSoT hierarchy, hard invariants, canonical commands) and standing session-hygiene rules (harness-agnostic). | [skills/supernature-baseline/SKILL.md](./skills/supernature-baseline/SKILL.md) |
-| `supernature-sync` | Agent-driven downstream setup and update from upstream `main` (`VERSION`, `diff` drift backup/merge/dump, breaking `X` migrations, managed `AGENTS.md` block). | [skills/supernature-sync/SKILL.md](./skills/supernature-sync/SKILL.md) |
+| `supernature-sync` | Agent-driven downstream setup and update from upstream `main` (`VERSION`, `diff` drift backup/merge/dump, optional per-release migrations via `migration.md`, managed `AGENTS.md` block). | [skills/supernature-sync/SKILL.md](./skills/supernature-sync/SKILL.md) |
 
 ## 🚀 Install / Update in a Project
 
@@ -22,7 +22,6 @@ Read https://raw.githubusercontent.com/psytrap/supernature-skills/main/skills/su
 ## 📂 Repository Structure
 
 - [docs/](./docs/) — Project documentation: [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria) and [releasing.md](./docs/releasing.md) (`vX.Y` release checklist and managed `AGENTS.md` block contract).
-- [CHANGELOG.md](./CHANGELOG.md) — Release history (`vX.Y`) and breaking (`X`) migration steps.
 - [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
 - [.agents/skills/](./.agents/skills/) — Repo-local runtime skills (thin forwarding shim for `supernature-planning` -> `skills/supernature-planning/SKILL.md`; never symlinked).
 - [.planning/README.md](./.planning/README.md) — Flat list of open project Plans (`P<NN>`).

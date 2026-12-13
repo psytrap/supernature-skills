@@ -1,10 +1,10 @@
-# 📦 Changelog
+# 🔄 Release & Migration Notes
 
-Two-part catalog release format `vX.Y`:
-- `X` — breaking change requiring downstream migration (layout change, trigger contract shift, skill rename/removal).
-- `Y` — backward-compatible addition or fix (no migration required).
+Two-part pseudo-SemVer catalog release format `vX.Y`:
+- `X` — major changes.
+- `Y` — development iterations.
 
-Upstream `SKILL.md` frontmatter intentionally carries no version field; installed downstream skills record `X.Y-<short-hash>` in each skill folder's `VERSION` file.
+Any release (`X` or `Y`) may include an optional `#### Migration` block with numbered steps when downstream action beyond copying skill files is required. Upstream `SKILL.md` frontmatter intentionally carries no version field; installed downstream skills record `X.Y-<short-hash>` in each skill folder's `VERSION` file.
 
 ---
 
@@ -21,7 +21,7 @@ Upstream `SKILL.md` frontmatter intentionally carries no version field; installe
 - Renamed from `agentic-baseline`; documented `AGENTS.md` trigger disposition for Section 5 standing rules.
 
 ### `supernature-sync`
-- Added agent-driven downstream setup and update skill (`VERSION` tracking, `diff` drift backup/merge/dump, breaking `X` migrations, managed `AGENTS.md` trigger block).
+- Added agent-driven downstream setup and update skill (`VERSION` tracking, `diff` drift backup/merge/dump, optional per-release migrations in `migration.md`, managed `AGENTS.md` trigger block).
 
 ---
 
@@ -33,7 +33,7 @@ Upstream `SKILL.md` frontmatter intentionally carries no version field; installe
 ### `supernature-<skill>`
 - <Concise summary of added, changed, or fixed behavior.>
 
-#### Migration (Breaking `X` Releases Only)
+#### Migration (Optional — When Downstream Action Is Required)
 1. <Single atomic migration step requiring explicit user confirmation before execution.>
 2. <Verification command or doc check confirming migration succeeded.>
 ```

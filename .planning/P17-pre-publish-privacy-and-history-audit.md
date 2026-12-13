@@ -11,7 +11,7 @@
   - Do not create a GitHub repository, configure `origin`, push commits/tags, or perform remote mutations (deferred to `P18`).
   - Do not rewrite Git history (`git filter-repo`, rebase, or orphan squash) without explicit user approval and a local backup.
   - Do not change product skill behavior beyond fixing confirmed leak or hygiene defects.
-- **Codebase Anchors:** `docs/skill-review.md` (§4 deterministic checks), `docs/releasing.md` (Always-Working `main` invariant), `README.md`, `AGENTS.md`, `CHANGELOG.md`, `skills/`, `.agents/skills/`, `.planning/` and `.planning/archive/`, `.git/` history.
+- **Codebase Anchors:** `docs/skill-review.md` (§4 deterministic checks), `docs/releasing.md` (Always-Working `main` invariant), `README.md`, `AGENTS.md`, `skills/supernature-sync/migration.md`, `skills/`, `.agents/skills/`, `.planning/` and `.planning/archive/`, `.git/` history.
 
 ## Technical Plan & Constraints
 
