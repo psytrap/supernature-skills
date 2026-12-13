@@ -20,7 +20,7 @@ Document all five aspects below, or record an explicit `N/A` rationale where an 
 2. **Architecture & Structure** — repository layout, component boundaries, data flow, and key design decisions/ADRs.
 3. **Coding & Implementation** — local toolchain/setup, build/run commands, coding conventions, error handling, and dependency rules (never prose summaries of implementation code).
 4. **Testing & Code Review** — multi-tier test strategy (unit, integration, and end-to-end/regression tiers proportional to the project to catch AI-generated regressions and slop), exact verification commands, and review/merge criteria.
-5. **Release, CI/CD & Operations** — CI pipelines, versioning/release flow, and deployment/runtime operations where applicable (record explicit `N/A` rationale when a sub-part such as runtime Operations does not apply, e.g., libraries or CLI tools).
+5. **Release, CI/CD & Operations** — CI pipelines, versioning and release flow with explicit gates (e.g., clean-tree/CI checks, artifact verification, deployment guards, rollback), and deployment/runtime operations where applicable (record explicit `N/A` rationale when a sub-part such as runtime Operations does not apply, e.g., libraries or CLI tools).
 
 ## ⚠️ Explicit SDLC Gap: Security
 
