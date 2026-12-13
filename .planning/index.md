@@ -8,4 +8,4 @@ _None._
 
 ## 🟡 Pending Plans
 
-_None._
+- [P01-create-sdlc-skill.md](./P01-create-sdlc-skill.md) — Create a standalone SDLC skill under `skills/` defining delivery stages, ceremony routing, and stage handoffs.
