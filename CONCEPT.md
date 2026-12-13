@@ -9,7 +9,5 @@
 - **Versioning & Upstream Release Surface:** Two-part catalog Git release tags (`vX.Y` — `X` for breaking changes/migrations, `Y` for backward-compatible additions/fixes) + root `CHANGELOG.md` documenting per-release changes by skill and explicit migration steps for breaking (`X`) releases. Upstream `skills/from-scratch-*/` contains no `VERSION` file.
 - **Per-Skill Downstream `VERSION` File:** On install or update, `from-scratch-sync` writes a `VERSION` file inside each installed skill folder (`.agents/skills/from-scratch-<name>/VERSION`) containing `X.Y-<short-hash>` (the synced catalog tag and resolved upstream commit short SHA).
 - **Drift & Orphan Detection:** Read `X.Y-<short-hash>` from each installed skill's `VERSION` file and run `diff -ru -x VERSION` against upstream `<short-hash>` in `/tmp/` — because all upstream files remain byte-for-byte unmodified, any diff cleanly surfaces local edits with full context and identifies deleted upstream files.
+- **Bootstrap & Self-Update:** The project `README.md` carries a copy&paste prompt telling the user's agent to read the upstream `from-scratch-sync/SKILL.md` on the latest release (no pinned version; latest = highest `vX.Y` tag) and follow it. `from-scratch-sync` installs itself and the chosen skills into `.agents/skills/from-scratch-*/` with `VERSION` files. On later runs it updates itself first and re-reads its own `SKILL.md` before syncing other skills. No installer CLI.
 - **Per-Project Configuration:** Deferred (to be decided later).
-
-### 🧩 Remaining Details to Refine
-- **Bootstrap & Self-Update:** Initial install via global `from-scratch-sync` or upstream `SKILL.md` pointer; when vendored locally, update `from-scratch-sync` first and re-read it before syncing remaining skills.

@@ -10,6 +10,14 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 | `agentic-sdlc` | Mandates documenting 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flags Security as an explicit gap. | [skills/agentic-sdlc/SKILL.md](./skills/agentic-sdlc/SKILL.md) |
 | `agentic-baseline` | Bootstrap and audit repository `AGENTS.md` contracts (SSoT hierarchy, hard invariants, canonical commands) and standing session-hygiene rules (harness-agnostic). | [skills/agentic-baseline/SKILL.md](./skills/agentic-baseline/SKILL.md) |
 
+## 🚀 Install / Update in a Project
+
+Draft: `from-scratch-sync` and the public remote are not published yet; replace `<owner>` and `<default-branch>` once they are. Paste into your coding agent to install or update the skills into `.agents/skills/from-scratch-<name>/`:
+
+```text
+Read https://raw.githubusercontent.com/<owner>/from-scratch-skills/<default-branch>/skills/from-scratch-sync/SKILL.md (latest release) and follow it to install or update the from-scratch-* skills in this repository.
+```
+
 ## 📂 Repository Structure
 
 - [docs/](./docs/) — Project documentation, including [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria).
