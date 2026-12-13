@@ -10,7 +10,7 @@ Evaluate portfolio fit before reviewing internal skill prose:
 
 - **Mission Fit:** Does the skill directly address planning, lifecycle documentation, or agentic-coding governance (rather than domain/language-specific coding or framework runtime tooling)?
 - **Layer Fit:** Does this genuinely belong in an **on-demand skill** (`SKILL.md`), or is it better placed in **always-on rules** (`AGENTS.md` / global rules) or a **deterministic script**?
-- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([supernature-planning](../skills/supernature-planning/SKILL.md), [supernature-sdlc](../skills/supernature-sdlc/SKILL.md), [supernature-baseline](../skills/supernature-baseline/SKILL.md), [supernature-sync](../skills/supernature-sync/SKILL.md))?
+- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([supernature-planning](../skills/supernature-planning/SKILL.md), [supernature-sdlc](../skills/supernature-sdlc/SKILL.md), [supernature-baseline](../skills/supernature-baseline/SKILL.md), [supernature-sync](../skills/supernature-sync/SKILL.md), [supernature-scope](../skills/supernature-scope/SKILL.md))?
 - **Failure-Mode Justification:** Does the skill counter a real, observed agent failure mode rather than introducing speculative multi-phase ceremony?
 
 ### 🗺️ Skill Boundary & SSoT Ownership
@@ -21,6 +21,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 - **[supernature-sdlc](../skills/supernature-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
 - **[supernature-baseline](../skills/supernature-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
 - **[supernature-sync](../skills/supernature-sync/SKILL.md):** Installs/updates vendored skills under `.agents/skills/` via `VERSION`, OS `diff` drift checks, human-gated per-release migrations (`migration.md`), and managed `AGENTS.md` triggers; v1 excludes post-sync checks, commit format, and offline sources.
+- **[supernature-scope](../skills/supernature-scope/SKILL.md):** Upstream abstract goal framing (`README.md` primary, plus existing roadmap/spec skeletons) and human-in-the-loop deductive decomposition into vertical slices, acceptance criteria, and open decisions; stops before technical architecture (`supernature-sdlc`) and execution planning (`supernature-planning`).
 
 ---
 

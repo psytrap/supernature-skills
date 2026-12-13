@@ -10,6 +10,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 | `supernature-sdlc` | Mandates documenting 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flags Security as an explicit gap. | [skills/supernature-sdlc/SKILL.md](./skills/supernature-sdlc/SKILL.md) |
 | `supernature-baseline` | Bootstrap and audit repository `AGENTS.md` contracts (SSoT hierarchy, hard invariants, canonical commands) and standing session-hygiene rules (harness-agnostic). | [skills/supernature-baseline/SKILL.md](./skills/supernature-baseline/SKILL.md) |
 | `supernature-sync` | Agent-driven downstream setup and update from upstream `main` (`VERSION`, `diff` drift backup/merge/dump, optional per-release migrations via `migration.md`, managed `AGENTS.md` block). | [skills/supernature-sync/SKILL.md](./skills/supernature-sync/SKILL.md) |
+| `supernature-scope` | Domain-agnostic abstract goal framing (`README.md` primary, plus existing roadmap/spec skeletons) and human-in-the-loop deductive decomposition into vertical slices and acceptance criteria. | [skills/supernature-scope/SKILL.md](./skills/supernature-scope/SKILL.md) |
 
 ## 🚀 Install / Update in a Project
 

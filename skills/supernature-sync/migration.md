@@ -10,6 +10,9 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ## Unreleased
 
+### `supernature-scope`
+- Added domain-agnostic goal-framing and deductive detail-decomposition skill with human-in-the-loop method selection (`README.md` primary location, plus existing roadmap/spec skeletons).
+
 ---
 
 ## v0.1 (2026-12-13)
