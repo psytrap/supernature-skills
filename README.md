@@ -1,0 +1,24 @@
+# 🧭 from-scratch-skills
+
+Modular planning and governance skills for agentic coding, built from scratch.
+
+## 🧩 Skills
+
+| Skill | Description | Entry Point |
+| :--- | :--- | :--- |
+| `planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, index parity (`check_plan_index.py`), mandatory Doc-Sync, and ISO calendar-week archival. | [skills/planning/SKILL.md](./skills/planning/SKILL.md) |
+
+## 📂 Repository Structure
+
+- [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
+- [.agents/skills/](./.agents/skills/) — Verified repo-local runtime skills (manually promoted snapshots; never symlinked to `skills/`).
+- [.planning/index.md](./.planning/index.md) — Active and pending project Plans (`P<NN>`).
+- [AGENTS.md](./AGENTS.md) — Project planning governance and product-vs-runtime boundary rules.
+- [CONCEPT.md](./CONCEPT.md) — Open concept topics deferred for later evaluation.
+
+## 🛡️ Verification
+
+```bash
+python3 skills/planning/scripts/check_plan_index.py --root .
+python3 -B -m unittest discover -s skills/planning/tests -p 'test_*.py'
+```
