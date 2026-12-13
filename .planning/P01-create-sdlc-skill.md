@@ -11,6 +11,7 @@
     4. **Testing & Code Review** — test strategy, exact verification commands, and review/merge criteria.
     5. **Release, CI/CD & Operations** — CI pipelines, versioning/release flow, and deployment/runtime operations where applicable (explicit `N/A` rationale when an aspect like Operations does not apply).
   - Explicitly document **Security** as an intentional gap not covered by the SDLC skill that must be addressed separately (e.g., via a dedicated security skill or process).
+  - Suggest (do not mandate) a default documentation layout (e.g., per-aspect `docs/*.md` files indexed from `README.md`), allowing projects to choose their own file paths.
   - Define documentation sync expectations and lightweight ceremony routing by task size.
   - Keep the skill self-contained and modular with zero hard runtime coupling to `.planning/` or sibling skills.
   - Establish the `skills/` product directory convention separate from repo-local runtime skills in `.agents/skills/`.
@@ -20,10 +21,9 @@
   - Do not create speculative multi-phase roadmaps or modify `.agents/skills/planning/`.
   - Do not symlink `skills/` into `.agents/skills/`.
 - **Open Design Decisions:**
-  1. **Documentation Layout & Depth for the 5 Aspects:** Confirm whether the skill mandates specific target paths (e.g., per-aspect `docs/*.md` files vs. project-defined paths indexed from `README.md`) and the minimal required content per aspect.
-  2. **Ceremony Routing / Fast-Path:** Confirm task-size tiers and thresholds for skipping documentation updates on trivial fixes or read-only lookups.
-  3. **Authoring Style & Token Budget:** Confirm telegraphic constraint style with a strict line cap (e.g., `<= 60` lines) vs. fuller procedural text with optional `references/`.
-  4. **Sub-Skill Integration:** Confirm strictly standalone documentation mandates vs. soft-routing hooks (`if <skill> is installed, invoke it; otherwise enforce the aspect's minimal documentation contract directly`).
+  1. **Ceremony Routing / Fast-Path:** Confirm task-size tiers and thresholds for skipping documentation updates on trivial fixes or read-only lookups.
+  2. **Authoring Style & Token Budget:** Confirm telegraphic constraint style with a strict line cap (e.g., `<= 60` lines) vs. fuller procedural text with optional `references/`.
+  3. **Sub-Skill Integration:** Confirm strictly standalone documentation mandates vs. soft-routing hooks (`if <skill> is installed, invoke it; otherwise enforce the aspect's minimal documentation contract directly`).
 
 ---
 
@@ -31,7 +31,7 @@
 
 - **Target Files:**
   - `skills/agentic-sdlc/SKILL.md` — SDLC skill definition (YAML frontmatter `name` + trigger `description`, mandatory documentation contract across the 5 aspects, explicit Security gap notice, ceremony routing, and sync/verification gates).
-  - Optional: `skills/agentic-sdlc/references/` (only if Open Design Decision 3 selects progressive-disclosure references).
+  - Optional: `skills/agentic-sdlc/references/` (only if Open Design Decision 2 selects progressive-disclosure references).
 - **Affected Documentation:**
   - `AGENTS.md` — document the `skills/` (product under development) vs. `.agents/skills/` (repo-local runtime) boundary once `skills/` is introduced.
   - `README.md` — currently absent; either create a minimal skill catalog entry or explicitly record `No documentation affected` if deferred (confirm with user before implementation).
@@ -40,8 +40,8 @@
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decisions 1–4 with the user before writing any skill files.
-2. Create `skills/agentic-sdlc/SKILL.md` (and optional `references/` if decided) mandating documentation across the 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD & Operations`), explicitly stating **Security** as an out-of-scope gap to be filled separately, and applying the agreed ceremony routing, modularity boundary, and line budget.
+1. Resolve Open Design Decisions 1–3 with the user before writing any skill files.
+2. Create `skills/agentic-sdlc/SKILL.md` (and optional `references/` if decided) mandating documentation across the 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD & Operations`), suggesting (not mandating) `docs/*.md` indexed from `README.md`, explicitly stating **Security** as an out-of-scope gap to be filled separately, and applying the agreed ceremony routing, modularity boundary, and line budget.
 3. Run all Section 4 verification checks (YAML frontmatter, 5-aspect coverage, explicit Security gap statement, line budget, zero hard `.planning/` coupling, zero personal/source-repo leaks).
 4. Doc-Sync: update `AGENTS.md` with the `skills/` vs. `.agents/skills/` boundary (and `README.md` if adopted) using SSoT links.
 5. Commit implementation atomically (`feat(skills): add agentic-sdlc skill (P01)`).
@@ -58,6 +58,7 @@
   - Run `git status --short` after atomic commits to confirm clean working tree.
 - **Edge Cases:**
   - **Early-stage / non-service repos:** When sub-parts of an aspect (e.g., runtime Operations in a library or CLI repo) do not apply, mandate an explicit `N/A` rationale instead of silent omission or fabricated boilerplate.
+  - **Custom documentation layouts:** Projects using non-`docs/*.md` documentation paths remain compliant so long as all 5 aspects are documented and discoverable.
   - **Security boundary:** The skill must not drift into prescribing security controls; it must clearly flag Security as an intentional gap requiring separate coverage.
   - **Micro-task over-ceremony:** Single-line fixes, questions, and read-only lookups must bypass full documentation ceremony unless behavior/contracts change.
   - **Standalone adoption:** The skill must work in repositories that do not use `.planning/` or any companion skills.
