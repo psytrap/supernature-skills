@@ -15,21 +15,20 @@
   1. **Skill & Marker Prefix (`supernature-*` everywhere):** Rename skills and managed markers from `from-scratch-*` -> `supernature-*` (`supernature-planning`, `supernature-sdlc`, `supernature-baseline`, `supernature-sync`, `.agents/skills/supernature-planning/`, `<!-- supernature-skills:start -->` / `<!-- supernature-skills:end -->`), update all docs and open Plans (`P02`, `P11`, `P12`, `.planning/README.md`), and update `docs/skill-review.md` §4 leak grep to remove `supernature` and guard against stale `from-scratch` leftovers.
   2. **Legacy Backup & Remote Transfer:** Rename `../supernature-skills` -> `../supernature-skills-legacy` after pre-flight Git inspection (never `rm -rf`), and confirm transferring any `origin` Git remote URL to this repository.
   3. **Archival Timing:** Archive `P16` **after** the outer directory rename (`../from-scratch-skills` -> `../supernature-skills`) and reopening the workspace at `../supernature-skills`.
+  4. **Default Branch (`master` -> `main`):** Rename local branch `master` -> `main` via `git branch -m master main` to match GitHub's default branch, `README.md`, `docs/releasing.md`, and `supernature-sync`.
+- **Open Design Decisions:** None (all 4 decisions locked).
 - **Pre-Flight Safety Gate:** Inspect `../supernature-skills` (`git status --short`, `git branch -a`, `git remote -v`, `git log -n 5`) outside the sandbox before touching sibling host directories.
 - **In-Repo Updates Before Outer Rename:** Complete all in-repo `git mv` renames, documentation updates, verification checks, and the implementation commit before renaming the parent folder `../from-scratch-skills` -> `../supernature-skills` (renaming the active folder invalidates the active shell/workspace path).
-- **Open Design Decision (Remaining):**
-  - **Default Branch (`master` -> `main`):** Rename local branch `master` -> `main` (`git branch -m master main`, matching `README.md`, `docs/releasing.md`, and the sync skill) vs. keeping `master` and updating those references.
 
 ## Implementation Checklist
 
-1. Confirm the remaining open decision (`master` -> `main` vs. keep `master`).
-2. Pre-flight inspect `../supernature-skills` (`git status`, `git remote -v`, branches, recent commits) and confirm any `origin` remote transfer with the user.
-3. Rename `skills/from-scratch-*` -> `skills/supernature-*` and `.agents/skills/from-scratch-planning` -> `.agents/skills/supernature-planning` via `git mv`, and update frontmatter `name:`, trigger snippets, and managed-block markers (`<!-- supernature-skills:start/end -->`).
-4. Update all repository references (`README.md`, `AGENTS.md`, `docs/skill-review.md` §4 leak grep, `docs/releasing.md`, `CHANGELOG.md`, `CONCEPT.md`, open Plans `P02`, `P11`, `P12`, `.planning/README.md`).
-5. Rename local branch `master` -> `main` (or update docs to `master`) per Step 1 decision and attach any confirmed `origin` remote URL.
-6. Run all Section 4 deterministic checks and commit in-repo changes atomically (`refactor(repo): rename repository and skills to supernature-* (P16)`).
-7. With user confirmation, rename `../supernature-skills` -> `../supernature-skills-legacy` and `../from-scratch-skills` -> `../supernature-skills`.
-8. Reopen workspace at `../supernature-skills`, verify `check_plan_index.py` + tests + `git status --short`, archive `.planning/P16-replace-supernature-skills-with-renamed-repo.md` into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, and commit archival atomically (`docs(plans): archive P16 replace supernature-skills`).
+1. Pre-flight inspect `../supernature-skills` (`git status`, `git remote -v`, branches, recent commits) and confirm any `origin` remote transfer with the user.
+2. Rename `skills/from-scratch-*` -> `skills/supernature-*` and `.agents/skills/from-scratch-planning` -> `.agents/skills/supernature-planning` via `git mv`, and update frontmatter `name:`, trigger snippets, and managed-block markers (`<!-- supernature-skills:start/end -->`).
+3. Update all repository references (`README.md`, `AGENTS.md`, `docs/skill-review.md` §4 leak grep, `docs/releasing.md`, `CHANGELOG.md`, `CONCEPT.md`, open Plans `P02`, `P11`, `P12`, `.planning/README.md`).
+4. Rename local branch `master` -> `main` (`git branch -m master main`) and attach any confirmed `origin` remote URL.
+5. Run all Section 4 deterministic checks and commit in-repo changes atomically (`refactor(repo): rename repository and skills to supernature-* (P16)`).
+6. With user confirmation, rename `../supernature-skills` -> `../supernature-skills-legacy` and `../from-scratch-skills` -> `../supernature-skills`.
+7. Reopen workspace at `../supernature-skills`, verify `check_plan_index.py` + tests + `git status --short`, archive `.planning/P16-replace-supernature-skills-with-renamed-repo.md` into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, and commit archival atomically (`docs(plans): archive P16 replace supernature-skills`).
 
 ## Verification & Doc-Sync
 
