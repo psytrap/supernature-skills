@@ -10,4 +10,4 @@ _None._
 
 - [P02-evaluate-sdlc-doc-manifest.md](./P02-evaluate-sdlc-doc-manifest.md) — Evaluate project-level SDLC documentation manifests, discovery mechanisms, and alignment with standard repository documentation conventions.
 - [P03-evaluate-governance-concepts.md](./P03-evaluate-governance-concepts.md) — Evaluate core governance concepts, enforcement layers, and boundaries separating Governance, Planning, and SDLC for agentic coding.
-- [P05-create-execution-hygiene-skill.md](./P05-create-execution-hygiene-skill.md) — Create a standalone `execution-hygiene` skill under `skills/execution-hygiene/` covering atomic writes, incremental checks, narration caps, step tracking, and advisory context/model cues.
+- [P05-create-best-practices-skill.md](./P05-create-best-practices-skill.md) — Create a standalone best-practices skill merging `project-contract` and `execution-hygiene` under one clear operating mode.
