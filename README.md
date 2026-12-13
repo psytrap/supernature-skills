@@ -1,6 +1,6 @@
 # 🧭 from-scratch-skills
 
-Modular planning and governance skills for agentic coding, built from scratch.
+Modular, lightweight planning and governance skills for agentic coding, built from scratch.
 
 ## 🧩 Skills
 
