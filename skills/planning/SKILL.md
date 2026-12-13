@@ -27,7 +27,7 @@ Keeping only this gate in `AGENTS.md` keeps always-on instructions small while l
 - **Plan-First Gate:** Create a Plan before implementing non-trivial features, multi-file refactorings, architectural changes, or changes touching 3+ files; skip `.planning/` for trivial single-file edits, typos, or pure questions.
 - **Explicit Implementation Trigger:** Creating, refining, or updating a Plan never authorizes implementation; start execution only upon an explicit user request (e.g., `execute P09`).
 - **Stateless Plans:** Active/pending Plans in `.planning/P<NN>-<ascii-kebab-slug>.md` MUST contain zero internal lifecycle metadata (`Status:`, `Progress:`, `% done`, or current phase tags). Plan state is derived solely from file location (`.planning/` = open; `.planning/archive/<YYYY>-W<NN>/` = archived).
-- **Single Flat Index (`.planning/README.md`):** Maintain one flat Markdown list of open Plans in `.planning/README.md` matching `.planning/P<NN>-*.md` 1:1. Do not split into Active/Pending sections and never link archived Plans in `.planning/README.md`.
+- **Single Flat Index (`.planning/README.md`):** Maintain one flat Markdown table (`| Plan | Summary |`) of open Plans in `.planning/README.md` matching `.planning/P<NN>-*.md` 1:1. Do not split into Active/Pending sections and never link archived Plans in `.planning/README.md`.
 - **Mandatory Doc-Sync (DoD):** Sync all affected repository docs (`README.md`, `docs/*.md`, concept/architecture docs) — or record `No documentation affected` with rationale — before finishing implementation or archiving.
 - **Atomic Commits:** Separate Plan creation, implementation (+ Doc-Sync), and archival into distinct atomic commits with a clean working tree.
 
@@ -45,7 +45,7 @@ Every `.planning/P<NN>-<ascii-kebab-slug>.md` file MUST use these four sections:
 - **Create & Register Plan:**
   1. Pick the next zero-padded sequence number `P<NN>` across `.planning/` and `.planning/archive/`.
   2. Write `.planning/P<NN>-<ascii-kebab-slug>.md` using the 4-section stateless format.
-  3. Add `- [P<NN>-<ascii-kebab-slug>.md](./P<NN>-<ascii-kebab-slug>.md) — <short summary>` to the flat list in `.planning/README.md`.
+  3. Add `| [P<NN>](./P<NN>-<ascii-kebab-slug>.md) | <short summary> |` to the flat table in `.planning/README.md`.
   4. Verify parity (`check_plan_index.py`) and commit the Plan atomically before stopping.
 - **Execute & Doc-Sync:**
   1. Wait for explicit user execution approval; execute checklist items in order and report exact commands/outputs.
