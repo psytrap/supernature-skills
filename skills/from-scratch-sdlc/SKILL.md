@@ -34,3 +34,7 @@ Document all five aspects below, or record an explicit `N/A` rationale where an 
 - **No Silent Omissions:** Never silently skip an aspect or fabricate boilerplate for inactive capabilities; record a concrete `N/A` rationale instead.
 - **Delegation:** If a specialized skill covering one of the five aspects is installed, defer that aspect's detailed format and workflow to it; otherwise enforce the baseline documentation contract directly.
 - **Boundary Separation:** Keep task-sizing, fast-path heuristics, and work-tracking mechanics out of this skill (those belong to planning, not SDLC documentation).
+
+## 🔗 AGENTS.md Trigger
+
+None required. This skill activates on demand via its frontmatter `description` when setting up, auditing, or updating software project lifecycle documentation.

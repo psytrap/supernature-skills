@@ -20,7 +20,8 @@ Read https://raw.githubusercontent.com/<owner>/from-scratch-skills/main/skills/f
 
 ## 📂 Repository Structure
 
-- [docs/](./docs/) — Project documentation, including [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria).
+- [docs/](./docs/) — Project documentation: [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria) and [releasing.md](./docs/releasing.md) (`vX.Y` release checklist and managed `AGENTS.md` block contract).
+- [CHANGELOG.md](./CHANGELOG.md) — Release history (`vX.Y`) and breaking (`X`) migration steps.
 - [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
 - [.agents/skills/](./.agents/skills/) — Repo-local runtime skills (thin forwarding shim for `from-scratch-planning` -> `skills/from-scratch-planning/SKILL.md`; never symlinked).
 - [.planning/README.md](./.planning/README.md) — Flat list of open project Plans (`P<NN>`).

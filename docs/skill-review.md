@@ -81,7 +81,7 @@ python3 -B -m unittest discover -s skills/from-scratch-planning/tests -p 'test_*
 
 ## 🔄 5. Review Cadence & Dispositions
 
-- **When to Review:** Before archiving any Plan that adds a skill, after substantial edits to an existing skill, and periodically across the full [skills/](../skills/) catalog.
+- **When to Review:** Before archiving any Plan that adds a skill, after substantial edits to an existing skill, before cutting a release per [releasing.md](./releasing.md), and periodically across the full [skills/](../skills/) catalog.
 - **Dispositions:**
   - **🟢 Pass:** Meets Goal & Layer Alignment and all hard invariants.
   - **🟡 Revise:** Scope fits, but concrete fixes are required (trigger clarity, portability, boundary overlap, or bloat).

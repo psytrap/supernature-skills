@@ -49,3 +49,7 @@ Install these standing habits into global rules or `AGENTS.md` (per Section 1) s
 - **Minimal narration & resume:** Cap pre-tool narration to `1` sentence; cite file paths and symbols instead of pasting code just written or immediately re-reading a file after a successful edit; on interruption, resume at the next incomplete unit with zero recap.
 - **Progress tracking (`3+` steps):** Track tasks with `3+` distinct steps using the harness's native progress tool if available, or a compact `3–8` item checklist (skip for Q&A, lookups, and trivial edits); resolve every item before finishing.
 - **Subagent summary caps:** Cap subagent handoffs to concise verified findings (`<= ~200` tokens), never raw logs.
+
+## 🔗 AGENTS.md Trigger
+
+No trigger line is required for bootstrap or audit (activates on demand via frontmatter `description`). When Section 5 standing session-hygiene rules are scoped to `AGENTS.md` per Section 1, place them inside the managed `AGENTS.md` block (`<!-- from-scratch-skills:start -->` ... `<!-- from-scratch-skills:end -->`).
