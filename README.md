@@ -8,6 +8,7 @@ Modular planning and governance skills for agentic coding, built from scratch.
 | :--- | :--- | :--- |
 | `planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, index parity (`check_plan_index.py`), mandatory Doc-Sync, and ISO calendar-week archival. | [skills/planning/SKILL.md](./skills/planning/SKILL.md) |
 | `agentic-sdlc` | Mandates documenting 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flags Security as an explicit gap. | [skills/agentic-sdlc/SKILL.md](./skills/agentic-sdlc/SKILL.md) |
+| `agent-best-practices` | Bootstrap and audit repository `AGENTS.md` contracts (SSoT hierarchy, hard invariants, canonical commands) and standing session-hygiene rules (harness-agnostic). | [skills/agent-best-practices/SKILL.md](./skills/agent-best-practices/SKILL.md) |
 
 ## 📂 Repository Structure
 
