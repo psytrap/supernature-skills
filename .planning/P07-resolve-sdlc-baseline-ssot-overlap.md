@@ -7,15 +7,14 @@
   2. **Third-party dependency policy** (`agentic-sdlc` Aspect 3 vs. `agentic-baseline` Section 3 Hard Invariants in `AGENTS.md`).
   Without a clear non-duplication rule, agents risk copying command matrices and dependency rules into both `AGENTS.md` and lifecycle docs, causing SSoT drift.
 - **Goals:**
-  - Establish Option A SSoT ownership across `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md`: executable configs and project lifecycle docs hold the full setup, multi-tier test strategy, and dependency rules, while `AGENTS.md` links to those SSoT files (or lists concise quick-run commands only) without duplicating prose policies.
-  - Preserve full standalone usability when either skill is adopted without the other.
-  - Preserve the hard modularity invariant in `docs/skill-review.md` (zero hard cross-skill dependencies).
+  - Establish **Option A** SSoT ownership across `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md`: executable configs and project lifecycle docs hold the full setup, multi-tier test strategy, and dependency rules, while `AGENTS.md` links to those SSoT files (or lists concise quick-run commands only) without duplicating prose policies.
+  - Express the de-duplication rule via **generic artifact referencing** (`docs/`, `CONTRIBUTING.md`, `AGENTS.md`, executable configs) inside `skills/`—zero hardcoded sibling skill names—preserving full standalone usability and the modularity invariant in `docs/skill-review.md`.
+  - Document the cross-skill **Skill Boundary & SSoT Ownership Matrix** inside `docs/skill-review.md` (§1 `Goal & Layer Alignment`) so repository maintainers and future skill reviews prevent boundary drift without coupling downstream skills.
 - **Boundaries & Non-Goals:**
   - Do not merge `agentic-sdlc` and `agentic-baseline` or alter their distinct trigger modes.
   - Do not decide broader project-level SDLC manifest/discovery conventions (owned by `P02`).
   - Do not modify `skills/planning/` or `.agents/skills/`.
-- **Open Design Decisions:**
-  1. **Generic vs. Named Cross-Referencing:** Confirm expressing the de-duplication rule generically (*"link to existing repository docs, `AGENTS.md`, or executable configs rather than duplicating"*) rather than naming the sibling skill directly (preserving strict cross-skill decoupling).
+- **Open Design Decisions:** None (all decisions resolved).
 
 ---
 
@@ -26,20 +25,22 @@
   - `skills/agentic-sdlc/SKILL.md` (lines 21–22, 32–35)
   - `skills/agentic-baseline/SKILL.md` (lines 35, 39)
 - **Target Files:**
-  - `skills/agentic-sdlc/SKILL.md` — clarify SSoT linking for build/verification commands and dependency rules.
-  - `skills/agentic-baseline/SKILL.md` — clarify SSoT linking vs. inline command/policy authoring inside `AGENTS.md`.
-- **Affected Documentation:** `No documentation affected` (rationale: `README.md` skill summaries and `docs/skill-review.md` remain accurate; update `README.md` only if a skill's summary scope changes).
+  - `skills/agentic-sdlc/SKILL.md` — clarify generic SSoT linking for build/verification commands and dependency rules.
+  - `skills/agentic-baseline/SKILL.md` — clarify generic SSoT linking vs. concise quick-run commands inside `AGENTS.md` (never duplicating prose policies already documented in repo docs/configs).
+  - `docs/skill-review.md` — add a **Skill Boundary & SSoT Ownership Matrix** under `## 🎯 1. Goal & Layer Alignment` documenting primary SSoT owners and boundary/linking rules across `planning`, `agentic-sdlc`, `agentic-baseline`, and the Security gap.
+- **Affected Documentation:**
+  - `docs/skill-review.md` — updated directly as part of this Plan to persist the catalog boundary & SSoT ownership matrix.
+  - `README.md` — no changes required (skill summaries remain accurate).
 
 ---
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decision 1 (Generic vs. Named Cross-Referencing) with the user before editing either skill.
-2. Update `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md` to enforce Option A SSoT ownership (project docs/executable configs as primary SSoT; `AGENTS.md` links rather than duplicating prose policies) while keeping both skills self-contained and harness-agnostic.
-3. Run all Section 4 verification checks (including `docs/skill-review.md` deterministic shell checks and `check_plan_index.py`).
-4. Doc-Sync check: confirm `README.md` summaries remain accurate (or sync if changed) and record verification before archival.
-5. Commit implementation atomically (`fix(skills): resolve SSoT overlap between agentic-sdlc and agentic-baseline (P07)`).
-6. Archive `.planning/P07-resolve-sdlc-baseline-ssot-overlap.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P07 resolve sdlc baseline SSoT overlap`).
+1. Update `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md` to enforce Option A SSoT ownership using generic artifact referencing (zero sibling skill names) while keeping both skills self-contained and harness-agnostic.
+2. Add the **Skill Boundary & SSoT Ownership Matrix** to `docs/skill-review.md` under `## 🎯 1. Goal & Layer Alignment`.
+3. Run all Section 4 verification checks (including `docs/skill-review.md` deterministic shell checks, cross-skill name-decoupling grep, and `check_plan_index.py`).
+4. Commit implementation atomically (`fix(skills): resolve SSoT overlap between agentic-sdlc and agentic-baseline (P07)`).
+5. Archive `.planning/P07-resolve-sdlc-baseline-ssot-overlap.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P07 resolve sdlc baseline SSoT overlap`).
 
 ---
 
@@ -51,10 +52,13 @@
     - `grep -rnE '/home/|psytrap|supernature|update_steps|update_focus|/compact|/clear' skills/ || true` (empty)
     - `grep -rn '\.planning/' skills/ --exclude-dir=planning || true` (empty)
     - `find .agents/skills -type l || true` (empty)
+  - Confirm zero sibling skill name coupling:
+    - `grep -rn 'agentic-baseline' skills/agentic-sdlc/ || true` (empty)
+    - `grep -rn 'agentic-sdlc' skills/agentic-baseline/ || true` (empty)
   - Run `python3 .agents/skills/planning/scripts/check_plan_index.py --root .` (exits `0`).
   - Run `git status --short` after atomic commits to confirm a clean working tree.
 - **Edge Cases:**
   - **Standalone adoption:** Each skill must still ensure build/verification commands and dependency policy are covered when adopted alone without the other skill.
   - **Combined adoption:** When both skills are active, neither should force duplicating the same command table or dependency rules in both `AGENTS.md` and `docs/`.
   - **Executable configs as SSoT:** Both skills must accept linking `Makefile`, `justfile`, `package.json`, or CI configs instead of copying command lists into prose.
-- **Mandatory Doc-Sync Check:** Confirm `README.md` remains accurate (or synced) prior to archival.
+- **Mandatory Doc-Sync Check:** Verify `docs/skill-review.md` records the Skill Boundary & SSoT Ownership Matrix with valid relative links and `README.md` remains accurate prior to archival.
