@@ -6,15 +6,16 @@
 - **Goals:**
   - Author a single, standalone best-practices skill under `skills/agent-best-practices/SKILL.md` merging `project-contract` and `execution-hygiene` under one clear primary mode (defaulting to **Bootstrap & Audit** per Open Design Decision 1):
     - **Repository Contract Baseline:** `AGENTS.md` (plus optional `docs/AGENTS.md` / `CLAUDE.md` forwarding shim), ordered Source of Truth (SSoT) hierarchy, hard invariants (non-destructive defaults, epistemic honesty, offline deterministic test baseline, no secrets/personal paths), canonical verification commands, and optional glossary/scratch-directory hygiene.
-    - **Standing Session Hygiene Rules:** Compact rule blocks ready to install into `AGENTS.md` or global user rules covering atomic writes, incremental narrow verification checks, minimal narration/clean resume, `3+` step progress tracking, subagent summary caps, and optional advisory compaction/model-fit cues.
+    - **Standing Session Hygiene Rules:** Compact rule blocks ready to install into `AGENTS.md` or global user rules covering atomic writes, incremental narrow verification checks, minimal narration/clean resume, `3+` step progress tracking, and subagent summary caps.
+  - Keep all rules **harness-agnostic**: use generic phrasing instead of hardcoded harness tool names or slash commands (mention shims like `CLAUDE.md` only as optional examples).
   - Keep the skill self-contained with zero hard coupling to `.planning/` or sibling skills.
 - **Boundaries & Non-Goals:**
   - Do not create a muddy dual-purpose trigger that fires on both routine coding turns and `AGENTS.md` scaffolding (lock one primary mode via Open Design Decision 1).
+  - Exclude harness-specific advisory compaction and model-fit heuristic cues from v1.
   - Do not duplicate plan-lifecycle mechanics (`skills/planning/`) or SDLC documentation mandates (`skills/agentic-sdlc/`).
   - Do not symlink `skills/agent-best-practices/` into `.agents/skills/`.
 - **Open Design Decisions:**
   1. **Primary Operating Mode:** Confirm **Mode 1 — Bootstrap & Audit** *(recommended: triggers on repo setup/audit and installs both repo contract and standing session-hygiene rules into `AGENTS.md` / global rules)* vs. **Mode 2 — Standing Best-Practices Skill** *(drops `AGENTS.md`/`CLAUDE.md` scaffolding and keeps only active invariants + session habits)*.
-  2. **Harness Portability & Optional Cues:** Confirm keeping rules strictly harness-agnostic (generic phrasing instead of tool-specific names like `update_steps`/`update_focus` or `/clear`/`/compact`, or keeping them only as optional examples) and whether advisory compaction / model-fit cues stay in v1.
 
 ---
 
@@ -33,8 +34,8 @@
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decisions 1–2 with the user before writing any skill files.
-2. Create `skills/agent-best-practices/SKILL.md` merging the agreed repository-contract and session-hygiene best practices under the confirmed operating mode, with zero `.planning/` coupling.
+1. Resolve Open Design Decision 1 (Primary Operating Mode) with the user before writing any skill files.
+2. Create `skills/agent-best-practices/SKILL.md` merging the agreed repository-contract and session-hygiene best practices under the confirmed operating mode, using harness-agnostic wording and zero `.planning/` coupling.
 3. Run all Section 4 verification checks (YAML frontmatter, single clear trigger mode, leak/coupling grep, product-vs-runtime isolation, plan index check).
 4. Doc-Sync: register `skills/agent-best-practices/SKILL.md` in `README.md` (`## 🧩 Skills`) and update `CONCEPT.md`.
 5. Commit implementation atomically (`feat(skills): add agent-best-practices skill (P05)`).
@@ -47,12 +48,13 @@
 - **Verification Commands:**
   - Validate YAML frontmatter (`name` matches directory, single-mode trigger `description`) in `skills/agent-best-practices/SKILL.md`.
   - Confirm zero hard `.planning/` coupling or personal/source-repo leaks: `grep -rnE '\.planning/|/home/|psytrap|supernature' skills/agent-best-practices/ || true` (must return empty).
+  - Confirm no hardcoded harness tool or slash-command names (`update_steps`, `update_focus`, `/compact`, `/clear`) leak into `skills/agent-best-practices/SKILL.md`.
   - Confirm product-vs-runtime isolation: `test ! -e .agents/skills/agent-best-practices` exits `0`.
   - Run `python3 .agents/skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
   - Run `git status --short` after atomic commits to confirm a clean working tree.
 - **Edge Cases:**
   - **Single trigger focus:** Trigger description must not conflate routine coding turns with repo-contract scaffolding.
   - **Always-on token budget:** Generated `AGENTS.md` / standing rule blocks must stay compact (e.g., `<= 150` lines total for root `AGENTS.md`) to prevent instruction dilution.
-  - **User-owned session controls:** Any compaction, clearing, or model-switch cues must remain strictly advisory—never auto-executed by the agent.
+  - **Optional harness shims:** Optional shims (e.g., `CLAUDE.md`) must remain strictly opt-in rather than mandatory.
   - **Cross-harness portability:** Must remain usable in harnesses without native step-tracking tools, `CLAUDE.md`, or `/compact` slash commands.
 - **Mandatory Doc-Sync Check:** Verify `README.md` (`## 🧩 Skills`) and `CONCEPT.md` reflect `skills/agent-best-practices/SKILL.md` with valid relative links before archival.
