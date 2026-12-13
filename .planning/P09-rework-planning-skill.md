@@ -7,14 +7,14 @@
   - Rework `skills/planning/SKILL.md` into a clean, from-scratch, harness-agnostic planning skill aligned with `docs/skill-review.md` (Goal & Layer Alignment, hard invariants, and soft targets), stripping the three inherited leftovers (`1 vertical slice -> 1 Plan`, external `GSD` link, and `Pre-Dispatch Sizing` subagent/model-tier rules).
   - Ditch `.planning/index.md` and move the plan index directly into `.planning/README.md` as a **single flat list of open plans** (dropping the `Active Plans` / `Pending Plans` split while keeping `.planning/P<NN>-<slug>.md`, the 4-section Plan format, and ISO week archival `.planning/archive/<YYYY>-W<NN>/`).
   - Update `skills/planning/scripts/check_plan_index.py` and `skills/planning/tests/test_check_plan_index.py` to validate `.planning/README.md` (1:1 parity, zero archive links, zero `Status:`/`Progress:` metadata).
-  - Sync `.agents/skills/planning/SKILL.md` frontmatter `description` and trim `AGENTS.md` lines 7–11 down to a minimal `1–2` line always-on trigger gate pointing to `skills/planning/SKILL.md`.
+  - Add a compact `## 🔗 Minimal AGENTS.md Trigger` section inside `skills/planning/SKILL.md` specifying the exact `1–2` line always-on trigger adopting repositories must state in `AGENTS.md` (invoke `planning` before multi-file/architectural edits; never implement a Plan without an explicit user trigger).
+  - Sync `.agents/skills/planning/SKILL.md` frontmatter `description` and trim `AGENTS.md` lines 5–11 down to that minimal `1–2` line trigger gate pointing to `skills/planning/SKILL.md`.
 - **Boundaries & Non-Goals:**
   - Do not merge `agentic-sdlc` or `agentic-baseline` concerns into `skills/planning/`.
   - Do not remove the thin forwarding shim at `.agents/skills/planning/SKILL.md` or introduce symlinks.
   - Do not modify archived plans under `.planning/archive/`.
 - **Open Design Decisions:**
-  1. **`AGENTS.md` Minimal Trigger Snippet:** Confirm adding a compact `1–2` line `AGENTS.md` trigger snippet inside `skills/planning/SKILL.md` for adopting repos and trimming this repo's `AGENTS.md` to match.
-  2. **Baseline-vs-Skill Dry Run:** Confirm running a dry run per `docs/skill-review.md` §3 on the reworked `planning` skill prior to archival.
+  1. **Baseline-vs-Skill Dry Run:** Confirm running a dry run per `docs/skill-review.md` §3 on the reworked `planning` skill prior to archival (or skipping since `planning` is already live-tested across `P01`–`P08`).
 
 ---
 
@@ -42,12 +42,12 @@
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decisions 1–2 with the user before editing `skills/planning/`, `.planning/`, or `AGENTS.md`.
-2. Rework `skills/planning/SKILL.md` (stripping the 3 inherited leftovers, switching to flat `.planning/README.md`, and adding the `AGENTS.md` trigger snippet if confirmed in Decision 1) and sync `.agents/skills/planning/SKILL.md` frontmatter `description`.
+1. Resolve Open Design Decision 1 (Baseline-vs-Skill Dry Run) with the user before editing `skills/planning/`, `.planning/`, or `AGENTS.md`.
+2. Rework `skills/planning/SKILL.md` (stripping the 3 inherited leftovers, switching to flat `.planning/README.md`, and adding `## 🔗 Minimal AGENTS.md Trigger` specifying what adopting repos must state in `AGENTS.md`) and sync `.agents/skills/planning/SKILL.md` frontmatter `description`.
 3. Update `skills/planning/scripts/check_plan_index.py` and `skills/planning/tests/test_check_plan_index.py` to validate `.planning/README.md` (1:1 parity, zero archive links, zero status metadata).
 4. Migrate this repository's index: `git mv .planning/index.md .planning/README.md`, simplify it to a single flat plan index, and update `.planning/index.md` references in `P02` and `P03` to `.planning/README.md`.
 5. Trim `AGENTS.md` lines 7–11 to the minimal always-on trigger gate referencing `skills/planning/SKILL.md`, and Doc-Sync `README.md`, `docs/skill-review.md`, and `CONCEPT.md`.
-6. Run all Section 4 verification checks (`docs/skill-review.md` shell checks, `check_plan_index.py`, offline `unittest` suite, stale `index.md` grep, and dry run if selected in Decision 2).
+6. Run all Section 4 verification checks (`docs/skill-review.md` shell checks, `check_plan_index.py`, offline `unittest` suite, stale `index.md` grep, and dry run if selected in Decision 1).
 7. Commit implementation atomically (`refactor(skills): rework planning skill to flat README index and trim AGENTS.md (P09)`).
 8. Archive `.planning/P09-rework-planning-skill.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/README.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P09 rework planning skill`).
 
