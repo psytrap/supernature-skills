@@ -14,9 +14,7 @@ Mandates living, non-rotting documentation across five software project aspects 
 
 ## 📋 Mandated Project Aspects
 
-Execute method selection **human-in-the-loop**: inspect existing repository practices first, present concise options and trade-offs for undefined aspects, and confirm the chosen methods, formats, and `N/A` boundaries with the user before authoring or locking aspect documentation.
-
-Every software project must document all five aspects (or record an explicit `N/A` rationale where an aspect or sub-part does not apply):
+Document all five aspects below, or record an explicit `N/A` rationale where an aspect or sub-part does not apply. Keep method selection **human-in-the-loop**: inspect existing repository practices first, present concise options with trade-offs for undefined aspects, and confirm the choices with the user before writing documentation.
 
 1. **Specification** — problem scope, requirements, non-goals, and external contracts/interfaces.
 2. **Architecture & Structure** — repository layout, component boundaries, data flow, and key design decisions/ADRs.
