@@ -16,3 +16,4 @@
 - **Breaking Migrations (`X` Releases):** `from-scratch-sync` reads the `CHANGELOG.md` entries between the installed `X.Y` and the target, shows the migration steps, and runs each step only after the user confirms it. `Y` releases need no migration step, only the file update and the normal drift review.
 - **Per-Project Configuration:** Deferred (to be decided later).
 - **Post-Sync Verification & Commit Convention:** Out of scope for the first version of `from-scratch-sync` (no post-sync check, no prescribed commit format). Deferred to Plan `P11`.
+- **Implementation Status:** Rename (`P13`), release surface (`P14`), and `from-scratch-sync` v1 (`P15`) are implemented; per-project configuration, `P11`, and `P12` remain open.

@@ -10,7 +10,7 @@ Evaluate portfolio fit before reviewing internal skill prose:
 
 - **Mission Fit:** Does the skill directly address planning, lifecycle documentation, or agentic-coding governance (rather than domain/language-specific coding or framework runtime tooling)?
 - **Layer Fit:** Does this genuinely belong in an **on-demand skill** (`SKILL.md`), or is it better placed in **always-on rules** (`AGENTS.md` / global rules) or a **deterministic script**?
-- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([from-scratch-planning](../skills/from-scratch-planning/SKILL.md), [from-scratch-sdlc](../skills/from-scratch-sdlc/SKILL.md), [from-scratch-baseline](../skills/from-scratch-baseline/SKILL.md))?
+- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([from-scratch-planning](../skills/from-scratch-planning/SKILL.md), [from-scratch-sdlc](../skills/from-scratch-sdlc/SKILL.md), [from-scratch-baseline](../skills/from-scratch-baseline/SKILL.md), [from-scratch-sync](../skills/from-scratch-sync/SKILL.md))?
 - **Failure-Mode Justification:** Does the skill counter a real, observed agent failure mode rather than introducing speculative multi-phase ceremony?
 
 ### 🗺️ Skill Boundary & SSoT Ownership
@@ -20,6 +20,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 - **[from-scratch-planning](../skills/from-scratch-planning/SKILL.md):** Plan lifecycle, pacing, and task sizing.
 - **[from-scratch-sdlc](../skills/from-scratch-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
 - **[from-scratch-baseline](../skills/from-scratch-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
+- **[from-scratch-sync](../skills/from-scratch-sync/SKILL.md):** Installs/updates vendored skills under `.agents/skills/` via `VERSION`, OS `diff` drift checks, human-gated breaking migrations, and managed `AGENTS.md` triggers; v1 excludes post-sync checks, commit format, and offline sources.
 
 ---
 

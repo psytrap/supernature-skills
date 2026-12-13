@@ -19,6 +19,9 @@ Upstream `SKILL.md` frontmatter intentionally carries no version field; installe
 ### `from-scratch-baseline`
 - Renamed from `agentic-baseline`; documented `AGENTS.md` trigger disposition for Section 5 standing rules.
 
+### `from-scratch-sync`
+- Added agent-driven downstream setup and update skill (`VERSION` tracking, `diff` drift backup/merge/dump, breaking `X` migrations, managed `AGENTS.md` trigger block).
+
 ---
 
 ## Release Template
