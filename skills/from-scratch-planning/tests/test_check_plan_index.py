@@ -170,6 +170,27 @@ class CheckPlanIndexTest(unittest.TestCase):
         finally:
             shutil.rmtree(root)
 
+    def test_roadmap_coexists_with_flat_table_index(self):
+        root = make_repo(
+            index_body=(
+                "# Plans\n\n"
+                "See [ROADMAP.md](./ROADMAP.md).\n\n"
+                "| Plan | Summary |\n"
+                "| :--- | :--- |\n"
+                "| [P02](./P02-first.md) | First |\n"
+                "| [P03](./P03-second.md) | Second |\n"
+            )
+        )
+        try:
+            write(os.path.join(root, ".planning", "ROADMAP.md"), "# Roadmap\n\n- `Now`: `P02`, `P03`\n")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                rc = cpi.check(root)
+            self.assertEqual(rc, 0, out.getvalue())
+            self.assertIn("2 plan(s)", out.getvalue())
+        finally:
+            shutil.rmtree(root)
+
     def test_cli_help_exits_zero(self):
         cp = subprocess.run([sys.executable, SCRIPT_PATH, "--help"], capture_output=True, text=True, check=False)
         self.assertEqual(cp.returncode, 0, cp.stderr)

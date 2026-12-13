@@ -2,9 +2,10 @@
 name: from-scratch-planning
 description: >-
   Standardized stateless Plan creation, scope/pacing governance, flat plan index
-  synchronization (`.planning/README.md`), mandatory documentation sync, and ISO
-  calendar-week archival under `.planning/`. Use when creating, updating,
-  executing, or archiving project plans (`P<NN>`) or synchronizing `.planning/README.md`.
+  synchronization (`.planning/README.md`), optional roadmapping (`.planning/ROADMAP.md`),
+  mandatory documentation sync, and ISO calendar-week archival under `.planning/`.
+  Use when creating, updating, executing, or archiving project plans (`P<NN>`),
+  synchronizing `.planning/README.md`, or creating or maintaining an opt-in `.planning/ROADMAP.md`.
 ---
 
 # 🧭 Plan Lifecycle & Execution
@@ -28,7 +29,7 @@ Keeping only this gate in `AGENTS.md` keeps always-on instructions small while l
 - **Explicit Implementation Trigger:** Creating, refining, or updating a Plan never authorizes implementation; start execution only upon an explicit user request (e.g., `execute P09`).
 - **Stateless Plans:** Active/pending Plans in `.planning/P<NN>-<ascii-kebab-slug>.md` MUST contain zero internal lifecycle metadata (`Status:`, `Progress:`, `% done`, or current phase tags). Plan state is derived solely from file location (`.planning/` = open; `.planning/archive/<YYYY>-W<NN>/` = archived).
 - **Single Flat Index (`.planning/README.md`):** Maintain one flat Markdown table (`| Plan | Summary |`) of open Plans in `.planning/README.md` matching `.planning/P<NN>-*.md` 1:1. Do not split into Active/Pending sections and never link archived Plans in `.planning/README.md`.
-- **Mandatory Doc-Sync (DoD):** Sync all affected repository docs (`README.md`, `docs/*.md`, concept/architecture docs) — or record `No documentation affected` with rationale — before finishing implementation or archiving.
+- **Mandatory Doc-Sync (DoD):** Sync all affected repository docs (`README.md`, `docs/*.md`, concept/architecture docs, and `.planning/ROADMAP.md` if present) — or record `No documentation affected` with rationale — before finishing implementation or archiving.
 - **Atomic Commits:** Separate Plan creation, implementation (+ Doc-Sync), and archival into distinct atomic commits with a clean working tree.
 
 ## 📋 4-Section Plan Format
@@ -56,6 +57,13 @@ Every `.planning/P<NN>-<ascii-kebab-slug>.md` file MUST use these four sections:
   2. Move the completed Plan into `.planning/archive/<YYYY>-W<NN>/P<NN>-<ascii-kebab-slug>.md` (`git mv`).
   3. Remove its link from `.planning/README.md` (never add archive links to `.planning/README.md`).
   4. Verify `check_plan_index.py` passes and commit archival separately from implementation.
+
+## 🗺️ Optional Roadmapping
+
+- **Opt-In by Convention:** Roadmapping is strictly optional and active if and only if `.planning/ROADMAP.md` exists (never force roadmapping on small repositories; confirm with the user before creating it).
+- **Separated from Index:** Keep `.planning/ROADMAP.md` separate from `.planning/README.md` (if creating `.planning/ROADMAP.md` in a fresh repo, ensure `.planning/README.md` exists with an empty `| Plan | Summary |` table so `check_plan_index.py` passes; place any optional `[ROADMAP.md](./ROADMAP.md)` pointer outside the table, which remains a strict 1:1 flat table of open `P<NN>` Plans).
+- **Human-Confirmed Structure:** Confirm whether to use horizon buckets (`Now` / `Next` / `Later`) or ordered milestones (`M1`, `M2`, ...) during opt-in. Record goal/outcome, coarse dependencies, and optional bare Plan IDs (e.g., `` `P02` `` — never relative Plan links that break on archival).
+- **Stateless & Approval Invariants:** Creating or updating `.planning/ROADMAP.md` never authorizes Plan execution and never introduces `Status:`/`Progress:` metadata into open `P<NN>` Plans. Sync `.planning/ROADMAP.md` when completing or archiving a Plan if the file exists.
 
 ## 🛡️ Verification Gate
 

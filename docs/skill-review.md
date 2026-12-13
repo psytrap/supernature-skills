@@ -17,7 +17,7 @@ Evaluate portfolio fit before reviewing internal skill prose:
 
 Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL.md`) so product skills stay decoupled via generic artifact links while maintainers and reviews prevent boundary or SSoT drift:
 
-- **[from-scratch-planning](../skills/from-scratch-planning/SKILL.md):** Plan lifecycle, pacing, and task sizing.
+- **[from-scratch-planning](../skills/from-scratch-planning/SKILL.md):** Plan lifecycle, pacing, task sizing, and optional `.planning/ROADMAP.md`.
 - **[from-scratch-sdlc](../skills/from-scratch-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
 - **[from-scratch-baseline](../skills/from-scratch-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
 - **[from-scratch-sync](../skills/from-scratch-sync/SKILL.md):** Installs/updates vendored skills under `.agents/skills/` via `VERSION`, OS `diff` drift checks, human-gated breaking migrations, and managed `AGENTS.md` triggers; v1 excludes post-sync checks, commit format, and offline sources.

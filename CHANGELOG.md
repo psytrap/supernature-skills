@@ -12,6 +12,7 @@ Upstream `SKILL.md` frontmatter intentionally carries no version field; installe
 
 ### `from-scratch-planning`
 - Renamed from `planning`; standardized flat table index in `.planning/README.md` and minimal 2-line `AGENTS.md` trigger.
+- Added opt-in roadmapping convention (`.planning/ROADMAP.md`) and coexistence test.
 
 ### `from-scratch-sdlc`
 - Renamed from `agentic-sdlc`; documented `AGENTS.md` trigger disposition (none required).
