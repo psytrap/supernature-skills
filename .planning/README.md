@@ -15,3 +15,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P26](./P26-add-method-catalog-to-supernature-scope.md) | Curate established outcome-definition and detail-deduction methods with domain-fit trade-offs for human-in-the-loop selection in `supernature-scope`. |
 | [P27](./P27-review-skills-for-method-differentiation.md) | Review all five `supernature-*` skills and `docs/skill-review.md` for method differentiation (e.g., review vs. audit vs. verification) and open follow-up Plans for findings. |
 | [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
+| [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` to suggest creating follow-up plans (generically, without `.planning/` coupling) when auditing uncovers missing aspect documents. |
