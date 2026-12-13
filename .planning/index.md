@@ -10,3 +10,4 @@ _None._
 
 - [P02-evaluate-sdlc-doc-manifest.md](./P02-evaluate-sdlc-doc-manifest.md) — Evaluate project-level SDLC documentation manifests, discovery mechanisms, and alignment with standard repository documentation conventions.
 - [P03-evaluate-governance-concepts.md](./P03-evaluate-governance-concepts.md) — Evaluate core governance concepts, enforcement layers, and boundaries separating Governance, Planning, and SDLC for agentic coding.
+- [P07-resolve-sdlc-baseline-ssot-overlap.md](./P07-resolve-sdlc-baseline-ssot-overlap.md) — Resolve SSoT overlap on build/verification commands and dependency policy between `agentic-sdlc` and `agentic-baseline`.
