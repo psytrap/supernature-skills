@@ -11,7 +11,7 @@
   - Do not cut a release or create a tag in this Plan.
   - Do not add `metadata.version` or any version field to `SKILL.md` (decision in `CONCEPT.md`).
   - Do not write `from-scratch-sync` (see `P15`).
-- **Codebase Anchors:** `CONCEPT.md`, `docs/skill-review.md`, `skills/planning/SKILL.md` (existing "Minimal AGENTS.md Trigger" section), `skills/agentic-baseline/SKILL.md` (session-hygiene rules), `skills/agentic-sdlc/SKILL.md`, `README.md`.
+- **Codebase Anchors:** `CONCEPT.md`, `docs/skill-review.md`, `skills/from-scratch-planning/SKILL.md` (existing "Minimal AGENTS.md Trigger" section), `skills/from-scratch-baseline/SKILL.md` (session-hygiene rules), `skills/from-scratch-sdlc/SKILL.md`, `README.md`.
 
 ## Technical Plan & Constraints
 
@@ -21,7 +21,7 @@
 - **Constraint:** `SKILL.md` size targets from `docs/skill-review.md` (~30-60 lines) still apply, so snippets must stay short.
 - **Open Design Decisions:**
   1. Release checklist in `docs/skill-review.md` vs. a new `docs/releasing.md`.
-  2. Which of `agentic-sdlc` and `agentic-baseline` need a trigger snippet (`agentic-baseline` has session-hygiene rules that must be always-on).
+  2. Which of `from-scratch-sdlc` and `from-scratch-baseline` need a trigger snippet (`from-scratch-baseline` has session-hygiene rules that must be always-on).
   3. Exact marker text of the managed block, to be fixed here so the sync skill uses it.
 
 ## Implementation Checklist
@@ -35,7 +35,7 @@
 
 ## Verification & Doc-Sync
 
-- `python3 skills/planning/scripts/check_plan_index.py --root .` exits `0`.
+- `python3 skills/from-scratch-planning/scripts/check_plan_index.py --root .` exits `0`.
 - `grep -rnE 'metadata:|^version:' skills/*/SKILL.md || true` returns empty (no version fields in frontmatter).
 - A manual read-through confirms every installable skill either has a trigger snippet or states that it needs none.
 - Doc-Sync targets: `README.md`, `CONCEPT.md`, `docs/skill-review.md`.

@@ -1,5 +1,5 @@
 ---
-name: agentic-sdlc
+name: from-scratch-sdlc
 description: >-
   Mandates documenting five core software project aspects (Specification;
   Architecture & Structure; Coding & Implementation; Testing & Code Review;

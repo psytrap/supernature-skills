@@ -2,12 +2,12 @@
 
 ## Context
 
-- **Problem:** This repository develops the `from-scratch-*` skills but only dogfoods `planning`, through a thin shim in `.agents/skills/planning/SKILL.md`. The planned install and update flow (`from-scratch-sync`, `VERSION` files, managed `AGENTS.md` block) is not exercised on the project itself, so `main` could break the sync without anyone noticing.
+- **Problem:** This repository develops the `from-scratch-*` skills but only dogfoods `from-scratch-planning`, through a thin shim in `.agents/skills/from-scratch-planning/SKILL.md`. The planned install and update flow (`from-scratch-sync`, `VERSION` files, managed `AGENTS.md` block) is not exercised on the project itself, so `main` could break the sync without anyone noticing.
 - **Scope (placeholder):** Apply the released skill set to this repository the same way a downstream project would, as the first real test of the sync flow.
 - **Non-Goals:**
   - Do not start before the skills are renamed to `from-scratch-*` and `from-scratch-sync` exists.
   - Do not symlink `skills/` into `.agents/skills/` (project rule).
-- **Codebase Anchors:** `AGENTS.md` (product vs. runtime boundary), `.agents/skills/planning/SKILL.md`, `CONCEPT.md`, `README.md`.
+- **Codebase Anchors:** `AGENTS.md` (product vs. runtime boundary), `.agents/skills/from-scratch-planning/SKILL.md`, `CONCEPT.md`, `README.md`.
 
 ## Technical Plan & Constraints
 
@@ -29,7 +29,7 @@
 
 ## Verification & Doc-Sync
 
-- `python3 skills/planning/scripts/check_plan_index.py --root .` exits `0`.
+- `python3 skills/from-scratch-planning/scripts/check_plan_index.py --root .` exits `0`.
 - `find .agents/skills -type l || true` returns empty.
 - `git status --short` is empty after the commits.
 - Doc-Sync targets: `AGENTS.md`, `README.md`, `CONCEPT.md`.

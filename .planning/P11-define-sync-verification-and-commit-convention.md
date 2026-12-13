@@ -11,11 +11,11 @@
   - Do not build or change `from-scratch-sync` in this Plan; it only produces the decision.
   - Do not add a sync CLI script (the sync stays agent-driven).
   - Do not decide drift handling (overwrite, keep, merge) or skill selection; those are separate topics in `CONCEPT.md`.
-- **Codebase Anchors:** `CONCEPT.md`, `skills/planning/SKILL.md` (Verification Gate and atomic commit rules), `docs/skill-review.md`.
+- **Codebase Anchors:** `CONCEPT.md`, `skills/from-scratch-planning/SKILL.md` (Verification Gate and atomic commit rules), `docs/skill-review.md`.
 
 ## Technical Plan & Constraints
 
-- **Inputs to evaluate:** which installed skills ship deterministic checks today (only `planning`), whether a skill-level `check` entry should be a documented convention, and how other tools report sync results.
+- **Inputs to evaluate:** which installed skills ship deterministic checks today (only `from-scratch-planning`), whether a skill-level `check` entry should be a documented convention, and how other tools report sync results.
 - **Constraints:** harness-agnostic; stdlib and OS tools only; no network needed for the check itself; human confirmation stays required before writes.
 - **Open Design Decisions:**
   1. Per-skill check convention (documented command in each `SKILL.md`) vs. no checks.
@@ -32,6 +32,6 @@
 
 ## Verification & Doc-Sync
 
-- `python3 skills/planning/scripts/check_plan_index.py --root .` exits `0`.
+- `python3 skills/from-scratch-planning/scripts/check_plan_index.py --root .` exits `0`.
 - `git status --short` is empty after the commits.
 - Doc-Sync targets: `CONCEPT.md`; `README.md` only if a user-facing instruction changes.

@@ -10,16 +10,16 @@ Evaluate portfolio fit before reviewing internal skill prose:
 
 - **Mission Fit:** Does the skill directly address planning, lifecycle documentation, or agentic-coding governance (rather than domain/language-specific coding or framework runtime tooling)?
 - **Layer Fit:** Does this genuinely belong in an **on-demand skill** (`SKILL.md`), or is it better placed in **always-on rules** (`AGENTS.md` / global rules) or a **deterministic script**?
-- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([planning](../skills/planning/SKILL.md), [agentic-sdlc](../skills/agentic-sdlc/SKILL.md), [agentic-baseline](../skills/agentic-baseline/SKILL.md))?
+- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([from-scratch-planning](../skills/from-scratch-planning/SKILL.md), [from-scratch-sdlc](../skills/from-scratch-sdlc/SKILL.md), [from-scratch-baseline](../skills/from-scratch-baseline/SKILL.md))?
 - **Failure-Mode Justification:** Does the skill counter a real, observed agent failure mode rather than introducing speculative multi-phase ceremony?
 
 ### 🗺️ Skill Boundary & SSoT Ownership
 
 Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL.md`) so product skills stay decoupled via generic artifact links while maintainers and reviews prevent boundary or SSoT drift:
 
-- **[planning](../skills/planning/SKILL.md):** Plan lifecycle, pacing, and task sizing.
-- **[agentic-sdlc](../skills/agentic-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
-- **[agentic-baseline](../skills/agentic-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
+- **[from-scratch-planning](../skills/from-scratch-planning/SKILL.md):** Plan lifecycle, pacing, and task sizing.
+- **[from-scratch-sdlc](../skills/from-scratch-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
+- **[from-scratch-baseline](../skills/from-scratch-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
 
 ---
 
@@ -30,7 +30,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 | Criterion | Requirement | Scope / Exemption |
 | :--- | :--- | :--- |
 | **Frontmatter & Trigger** | Valid YAML frontmatter; `name` matches `skills/<name>/`; `description` defines a clear single-mode trigger (`Use when ...`) without conflating unrelated modes. | All skills. |
-| **Modularity & Coupling** | Zero hard `.planning/` coupling and zero hard cross-skill runtime dependencies. | `planning` skill is exempt from the `.planning/` exclusion. |
+| **Modularity & Coupling** | Zero hard `.planning/` coupling and zero hard cross-skill runtime dependencies. | `from-scratch-planning` skill is exempt from the `.planning/` exclusion. |
 | **Harness Portability** | Generic phrasing by default; zero hardcoded harness tool names or slash commands (`update_steps`, `update_focus`, `/compact`, `/clear`); harness shims (e.g., `CLAUDE.md`) strictly opt-in. | All skills. |
 | **Boundaries & Human Gates** | Intentional gaps/non-goals stated explicitly (never silently omitted); subjective method choices and destructive mutations require human-in-the-loop confirmation. | All skills. |
 | **Hygiene & Isolation** | Registered in [README.md](../README.md) (`## 🧩 Skills`); zero personal paths or source-repo leaks; never symlinked into `.agents/skills/`. | All skills. |
@@ -66,15 +66,15 @@ wc -lw skills/*/SKILL.md
 # Leaks and hardcoded harness tools/commands (expect empty)
 grep -rnE '/home/|psytrap|supernature|update_steps|update_focus|/compact|/clear' skills/ || true
 
-# Unintended .planning/ coupling outside skills/planning (expect empty)
-grep -rn '\.planning/' skills/ --exclude-dir=planning || true
+# Unintended .planning/ coupling outside skills/from-scratch-planning (expect empty)
+grep -rn '\.planning/' skills/ --exclude-dir=from-scratch-planning || true
 
 # Product-vs-runtime symlink isolation (expect empty)
 find .agents/skills -type l || true
 
 # Plan index parity and bundled skill unit tests (expect exit 0)
-python3 skills/planning/scripts/check_plan_index.py --root .
-python3 -B -m unittest discover -s skills/planning/tests -p 'test_*.py'
+python3 skills/from-scratch-planning/scripts/check_plan_index.py --root .
+python3 -B -m unittest discover -s skills/from-scratch-planning/tests -p 'test_*.py'
 ```
 
 ---

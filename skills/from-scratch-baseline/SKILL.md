@@ -1,5 +1,5 @@
 ---
-name: agentic-baseline
+name: from-scratch-baseline
 description: >-
   Bootstrap and audit repository agent contracts (`AGENTS.md`, optional
   `docs/AGENTS.md` and forwarding shims) alongside standing session-hygiene

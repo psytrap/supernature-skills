@@ -5,7 +5,7 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | Plan | Summary |
 | :--- | :--- |
 | [P02](./P02-evaluate-sdlc-doc-manifest.md) | Evaluate project-level SDLC documentation manifests, discovery mechanisms, and alignment with standard repository documentation conventions. |
-| [P10](./P10-add-roadmapping-option-to-planning-skill.md) | Add an optional, lightweight roadmapping capability to `skills/planning/` without compromising stateless Plans or flat `.planning/README.md` parity. |
+| [P10](./P10-add-roadmapping-option-to-planning-skill.md) | Add an optional, lightweight roadmapping capability to `skills/from-scratch-planning/` without compromising stateless Plans or flat `.planning/README.md` parity. |
 | [P11](./P11-define-sync-verification-and-commit-convention.md) | Define the post-sync verification and commit convention for a later version of `from-scratch-sync` (deferred from the first version). |
 | [P12](./P12-dogfood-from-scratch-skills.md) | Stub: apply the `from-scratch-*` skills to this repository itself via the planned sync flow, once the prerequisites exist. |
 | [P13](./P13-rename-skills-to-from-scratch-prefix.md) | Rename `planning`, `agentic-sdlc` and `agentic-baseline` to the `from-scratch-*` convention and update all references. |
