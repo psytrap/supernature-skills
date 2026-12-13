@@ -2,7 +2,7 @@
 
 ## 📋 Planning & Execution Governance
 
-This project is strictly managed according to the repo-local `planning` skill (`.agents/skills/planning/SKILL.md`):
+This project is strictly managed according to the `planning` skill ([skills/planning/SKILL.md](./skills/planning/SKILL.md), loaded via the thin repo-local shim `.agents/skills/planning/SKILL.md`):
 
 - **Plan-Driven Execution:** Specify non-trivial features, cross-file refactorings, and architectural changes as a stateless Plan in `.planning/P<NN>-<ascii-kebab-slug>.md` (4-section Plan format, zero internal status fields) before implementation.
 - **Explicit Implementation Trigger:** Creating or updating a plan never authorizes implementation; start implementation only upon explicit user request.
@@ -12,5 +12,5 @@ This project is strictly managed according to the repo-local `planning` skill (`
 
 ## 🧩 Product vs. Runtime Skills Boundary
 
-- **Product Under Development:** `skills/` contains product skill artifacts (e.g., [skills/planning/SKILL.md](./skills/planning/SKILL.md)) and must not be treated as active runtime instructions unless explicitly invoked for testing.
-- **Repo-Local Runtime:** `.agents/skills/` is reserved exclusively for verified repo-local runtime skills (manually promoted snapshots); never symlink `skills/` into `.agents/skills/`.
+- **Product Under Development:** `skills/` contains product skill artifacts and must not be treated as active runtime instructions unless explicitly invoked for testing (exception: [skills/planning/SKILL.md](./skills/planning/SKILL.md) is dogfooded directly via its thin repo-local shim).
+- **Repo-Local Runtime:** `.agents/skills/` holds verified repo-local runtime skills or thin forwarding shims; never symlink `skills/` into `.agents/skills/`.

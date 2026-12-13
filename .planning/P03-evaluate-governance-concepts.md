@@ -48,7 +48,7 @@
 
 - **Verification Commands:**
   - Confirm the deliverable explicitly separates Governance, Planning, and SDLC, compares enforcement layers (always-on rules, skills, deterministic scripts), and accounts for deferred items in `CONCEPT.md`.
-  - Run `python3 .agents/skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
+  - Run `python3 skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
   - Run `git status --short` after atomic commits to confirm a clean working tree.
 - **Edge Cases:**
   - **Instruction dilution / prompt bloat:** Always-on `AGENTS.md` rules must be weighed against context-window degradation as rule volume grows.

@@ -49,7 +49,7 @@
 
 - **Verification Commands:**
   - Verify all six alternatives and standard repo conventions (`README.md`, `CONTRIBUTING.md`, `ARCHITECTURE.md`, `RELEASING.md`, `SECURITY.md`, `AGENTS.md`, executable configs) are explicitly evaluated.
-  - Run `python3 .agents/skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
+  - Run `python3 skills/planning/scripts/check_plan_index.py --root .` (must exit `0`).
   - Run `git status --short` after atomic commits to confirm a clean working tree.
 - **Edge Cases:**
   - **Executable configs as SSoT:** Recommended approach must not force prose duplication of `Makefile`, CI workflows, linter configs, or API schemas.

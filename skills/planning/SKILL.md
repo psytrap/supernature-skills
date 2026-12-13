@@ -29,5 +29,5 @@ Domain-agnostic Plan orchestrator under `.planning/P<NN>-<ascii-kebab-slug>.md` 
 - **Execute & Archive:** Follow steps in order -> verify all checks -> Doc-Sync -> commit implementation (`<type>: <summary> (P<NN>)`) -> `git mv` Plan to `.planning/archive/$(date +%G-W%V)/`, remove from `.planning/index.md`, commit archival (`docs(plans): archive P<NN> <summary>`).
 
 ## 🛡️ Verification Gate
-- `python3 skills/planning/scripts/check_plan_index.py --root . --allow-missing-planning` exits `0` (`1:1` index parity, zero archive links, zero status metadata).
+- `python3 <skill-dir>/scripts/check_plan_index.py --root . --allow-missing-planning` (resolving `scripts/check_plan_index.py` relative to the installed `planning` skill directory) exits `0` (`1:1` index parity, zero archive links, zero status metadata).
 - Confirm clean working tree (`git status --short` empty) after separate creation, implementation, and archival commits.
