@@ -10,17 +10,17 @@ Upstream `SKILL.md` frontmatter intentionally carries no version field; installe
 
 ## Unreleased
 
-### `from-scratch-planning`
+### `supernature-planning`
 - Renamed from `planning`; standardized flat table index in `.planning/README.md` and minimal 2-line `AGENTS.md` trigger.
 - Added opt-in roadmapping convention (`.planning/ROADMAP.md`) and coexistence test.
 
-### `from-scratch-sdlc`
+### `supernature-sdlc`
 - Renamed from `agentic-sdlc`; documented `AGENTS.md` trigger disposition (none required).
 
-### `from-scratch-baseline`
+### `supernature-baseline`
 - Renamed from `agentic-baseline`; documented `AGENTS.md` trigger disposition for Section 5 standing rules.
 
-### `from-scratch-sync`
+### `supernature-sync`
 - Added agent-driven downstream setup and update skill (`VERSION` tracking, `diff` drift backup/merge/dump, breaking `X` migrations, managed `AGENTS.md` trigger block).
 
 ---
@@ -30,7 +30,7 @@ Upstream `SKILL.md` frontmatter intentionally carries no version field; installe
 ```markdown
 ## vX.Y (YYYY-MM-DD)
 
-### `from-scratch-<skill>`
+### `supernature-<skill>`
 - <Concise summary of added, changed, or fixed behavior.>
 
 #### Migration (Breaking `X` Releases Only)

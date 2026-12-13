@@ -1,3 +1,3 @@
 # 🧭 Concept Notes
 
-- **Post-Sync Verification & Commit Convention:** Out of scope for the first version of `from-scratch-sync` (no post-sync check, no prescribed commit format). Deferred to Plan `P11`.
+- **Post-Sync Verification & Commit Convention:** Out of scope for the first version of `supernature-sync` (no post-sync check, no prescribed commit format). Deferred to Plan `P11`.

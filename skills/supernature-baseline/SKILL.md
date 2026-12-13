@@ -1,5 +1,5 @@
 ---
-name: from-scratch-baseline
+name: supernature-baseline
 description: >-
   Bootstrap and audit repository agent contracts (`AGENTS.md`, optional
   `docs/AGENTS.md` and forwarding shims) alongside standing session-hygiene
@@ -52,4 +52,4 @@ Install these standing habits into global rules or `AGENTS.md` (per Section 1) s
 
 ## 🔗 AGENTS.md Trigger
 
-No trigger line is required for bootstrap or audit (activates on demand via frontmatter `description`). When Section 5 standing session-hygiene rules are scoped to `AGENTS.md` per Section 1, place them inside the managed `AGENTS.md` block (`<!-- from-scratch-skills:start -->` ... `<!-- from-scratch-skills:end -->`).
+No trigger line is required for bootstrap or audit (activates on demand via frontmatter `description`). When Section 5 standing session-hygiene rules are scoped to `AGENTS.md` per Section 1, place them inside the managed `AGENTS.md` block (`<!-- supernature-skills:start -->` ... `<!-- supernature-skills:end -->`).

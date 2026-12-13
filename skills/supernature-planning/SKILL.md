@@ -1,5 +1,5 @@
 ---
-name: from-scratch-planning
+name: supernature-planning
 description: >-
   Standardized stateless Plan creation, scope/pacing governance, flat plan index
   synchronization (`.planning/README.md`), optional roadmapping (`.planning/ROADMAP.md`),
@@ -17,7 +17,7 @@ Lightweight, domain-agnostic Plan workflow under `.planning/P<NN>-<ascii-kebab-s
 Adopting repositories should keep `AGENTS.md` minimal by adding only a 2-line always-on trigger gate instead of duplicating skill rules:
 
 ```markdown
-- Before multi-file edits, features, or architectural changes, invoke the `from-scratch-planning` skill (`.planning/`).
+- Before multi-file edits, features, or architectural changes, invoke the `supernature-planning` skill (`.planning/`).
 - Never implement a Plan without an explicit user trigger.
 ```
 
