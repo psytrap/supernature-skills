@@ -34,6 +34,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 | **Modularity & Coupling** | Zero hard `.planning/` coupling and zero hard cross-skill runtime dependencies. | `from-scratch-planning` skill is exempt from the `.planning/` exclusion. |
 | **Harness Portability** | Generic phrasing by default; zero hardcoded harness tool names or slash commands (`update_steps`, `update_focus`, `/compact`, `/clear`); harness shims (e.g., `CLAUDE.md`) strictly opt-in. | All skills. |
 | **Boundaries & Human Gates** | Intentional gaps/non-goals stated explicitly (never silently omitted); subjective method choices and destructive mutations require human-in-the-loop confirmation. | All skills. |
+| **Convention Over Config** | Skills derive state from existing repository artifacts/conventions or runtime user prompts; never introduce dedicated per-project skill config files or schemas (rare local tweaks use direct edits to vendored `SKILL.md`, handled via `from-scratch-sync` drift-merge). | All skills. |
 | **Hygiene & Isolation** | Registered in [README.md](../README.md) (`## 🧩 Skills`); zero personal paths or source-repo leaks; never symlinked into `.agents/skills/`. | All skills. |
 | **Scripts & Offline Tests** | Stdlib-first, `chmod +x`, `--help` exits `0`, and offline `unittest` suite under `tests/test_*.py` passing with zero network/credential dependencies. | Script-bearing skills only (`N/A` for instruction-only skills). |
 
