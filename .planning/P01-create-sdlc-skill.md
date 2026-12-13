@@ -2,7 +2,7 @@
 
 ## 1. 🎯 Objective & Scope
 
-- **Problem:** `from-scratch-skills` currently contains only the repo-local `planning` governance skill and lacks a product SDLC skill that mandates documenting the core lifecycle aspects of a software project for agentic coding.
+- **Problem:** `from-scratch-skills` currently lacks a product SDLC skill that mandates documenting the core lifecycle aspects of a software project for agentic coding.
 - **Goals:**
   - Author a concise, standalone SDLC skill under `skills/agentic-sdlc/SKILL.md` that mandates documenting five core software project aspects:
     1. **Specification** — scope, requirements, non-goals, and external contracts/interfaces.
@@ -11,10 +11,9 @@
     4. **Testing & Code Review** — test strategy, exact verification commands, and review/merge criteria.
     5. **Release, CI/CD & Operations** — CI pipelines, versioning/release flow, and deployment/runtime operations where applicable (explicit `N/A` rationale when an aspect like Operations does not apply).
   - Explicitly document **Security** as an intentional gap not covered by the SDLC skill that must be addressed separately (e.g., via a dedicated security skill or process).
-  - Suggest (do not mandate) a default documentation layout (e.g., per-aspect `docs/*.md` files indexed from `README.md`), allowing projects to choose their own file paths.
+  - Suggest (do not mandate) a default documentation layout (e.g., per-aspect `docs/*.md` files), allowing projects to choose their own file paths.
   - Define documentation sync expectations so aspect docs stay aligned whenever changes alter behavior, structure, conventions, verification, or release/ops flows.
   - Keep the skill self-contained and modular with zero hard runtime coupling to `.planning/` or sibling skills.
-  - Establish the `skills/` product directory convention separate from repo-local runtime skills in `.agents/skills/`.
 - **Boundaries & Non-Goals:**
   - Do not cover **Security** inside the SDLC skill beyond explicitly stating it as an unfilled gap requiring separate coverage.
   - Do not embed task-size ceremony routing, fast-path heuristics, or pacing rules (these belong to planning, not the SDLC skill).
@@ -31,17 +30,17 @@
 - **Target Files:**
   - `skills/agentic-sdlc/SKILL.md` — SDLC skill definition (YAML frontmatter `name` + trigger `description`, mandatory documentation contract across the 5 aspects, explicit Security gap notice, and sync/verification gates).
 - **Affected Documentation:**
-  - `AGENTS.md` — document the `skills/` (product under development) vs. `.agents/skills/` (repo-local runtime) boundary once `skills/` is introduced.
-  - `README.md` — currently absent; either create a minimal skill catalog entry or explicitly record `No documentation affected` if deferred (confirm with user before implementation).
+  - `README.md` — Doc-Sync only: register `skills/agentic-sdlc/SKILL.md` in the existing `## 🧩 Skills` table (creating/structuring `README.md` is out of scope for `P01`).
+  - `AGENTS.md` — no changes required (the `skills/` vs. `.agents/skills/` boundary is already documented).
 
 ---
 
 ## 3. 🛠️ Implementation Steps
 
 1. Resolve Open Design Decision 1 (Sub-Skill Integration) with the user before writing any skill files.
-2. Create `skills/agentic-sdlc/SKILL.md` mandating documentation across the 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD & Operations`), suggesting (not mandating) `docs/*.md` indexed from `README.md`, explicitly stating **Security** as an out-of-scope gap to be filled separately, and applying the agreed modularity boundary.
+2. Create `skills/agentic-sdlc/SKILL.md` mandating documentation across the 5 aspects (`1. Specification`, `2. Architecture & Structure`, `3. Coding & Implementation`, `4. Testing & Code Review`, `5. Release, CI/CD & Operations`), suggesting (not mandating) `docs/*.md`, explicitly stating **Security** as an out-of-scope gap to be filled separately, and applying the agreed modularity boundary.
 3. Run all Section 4 verification checks (YAML frontmatter, 5-aspect coverage, explicit Security gap statement, zero hard `.planning/` coupling, zero personal/source-repo leaks).
-4. Doc-Sync: update `AGENTS.md` with the `skills/` vs. `.agents/skills/` boundary (and `README.md` if adopted) using SSoT links.
+4. Doc-Sync: register `skills/agentic-sdlc/SKILL.md` in `README.md` (`## 🧩 Skills`) via SSoT link.
 5. Commit implementation atomically (`feat(skills): add agentic-sdlc skill (P01)`).
 6. Archive `.planning/P01-create-sdlc-skill.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P01 create SDLC skill`).
 
@@ -61,4 +60,4 @@
   - **Planning boundary:** The skill must not duplicate planning concerns (task-size ceremony routing, fast-path heuristics, or plan-tracking mechanics).
   - **Standalone adoption:** The skill must work in repositories that do not use `.planning/` or any companion skills.
   - **Product vs. runtime isolation:** `skills/` artifacts must never be symlinked into `.agents/skills/` or alter active repo-local governance unintentionally.
-- **Mandatory Doc-Sync Check:** Verify `AGENTS.md` (and `README.md` if created) references `skills/agentic-sdlc/SKILL.md` with valid relative links before archival.
+- **Mandatory Doc-Sync Check:** Verify `README.md` (`## 🧩 Skills`) links to `skills/agentic-sdlc/SKILL.md` with a valid relative link before archival.
