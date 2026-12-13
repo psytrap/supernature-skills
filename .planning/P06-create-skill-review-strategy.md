@@ -6,9 +6,10 @@
 - **Goals:**
   - Establish the repository `docs/` directory.
   - Author a concrete, actionable **Skill Review Strategy & Quality Criteria** document at `docs/skill-review.md` covering:
-    1. **Skill-to-Project-Goal Alignment Review:** Verify each skill fits the project's modular, lightweight planning/governance mission, sits in the right layer (always-on rule vs. on-demand skill vs. deterministic script), maintains a crisp non-overlapping boundary with sibling skills (`planning`, `agentic-sdlc`, `agentic-baseline`), and avoids speculative bloat.
+    1. **Goal & Layer Alignment (Human Rubric):** Verify each skill fits the project's modular, lightweight planning/governance mission, sits in the right layer (always-on rule vs. on-demand skill vs. deterministic script), maintains zero overlap with sibling skills (`planning`, `agentic-sdlc`, `agentic-baseline`), and avoids speculative bloat.
     2. **Skill Quality Criteria (Audit Rubric):** Concrete review dimensions distinguishing **soft targets** for size/style (line/token economy, phrasing) from **hard pass/fail invariants** (valid YAML frontmatter & single-mode trigger precision, modularity & zero unintended `.planning/` or cross-skill coupling, harness portability, explicit scope boundaries/gaps and human-in-the-loop gates, script/test hygiene when scripts exist, `README.md` registration, and leak/symlink isolation checks).
-    3. **Review Workflow & Outcomes:** Define when reviews run (new skill, substantial edit, periodic catalog audit), exact deterministic command checks, and explicit review dispositions (`Pass`, `Revise`, `Merge / Re-layer`, `Drop / Out of Scope`).
+    3. **Baseline-vs-Skill Dry Run (New / Major Skills):** Run a realistic task in a fresh session *without* vs. *with* the skill to confirm it fixes a real failure mode the bare model misses, preventing unnecessary rule bloat.
+    4. **Review Workflow & Outcomes:** Define when reviews run (new skill, substantial edit, periodic catalog audit), exact deterministic command checks, and explicit review dispositions (`Pass`, `Revise`, `Merge / Re-layer`, `Drop / Out of Scope`).
   - Register `docs/` in `README.md` (`## 📂 Repository Structure`).
 - **Boundaries & Non-Goals:**
   - Do not author a new runtime skill under `skills/` in this Plan (this Plan defines repository documentation under `docs/`).
@@ -28,7 +29,7 @@
   - `CONCEPT.md` (`Skill-Authoring Governance` deferred topic)
   - Existing product skills: `skills/planning/SKILL.md`, `skills/agentic-sdlc/SKILL.md`, `skills/agentic-baseline/SKILL.md`
 - **Target Files:**
-  - `docs/skill-review.md` — goal-alignment review strategy, skill quality criteria rubric, verification commands, and review workflow/dispositions.
+  - `docs/skill-review.md` — Goal & Layer Alignment rubric, Skill Quality Criteria, Baseline-vs-Skill Dry Run protocol, deterministic verification commands, and review workflow/dispositions.
   - Optional (only if selected in Open Design Decision 1): lightweight stdlib audit script + offline unit test.
 - **Affected Documentation:**
   - `README.md` — add `docs/` (and link to `docs/skill-review.md`) under `## 📂 Repository Structure`.
@@ -39,7 +40,7 @@
 ## 3. 🛠️ Implementation Steps
 
 1. Resolve Open Design Decisions 1–2 with the user before creating `docs/`.
-2. Create `docs/skill-review.md` defining the Project-Goal Alignment checklist, Skill Quality Criteria rubric, deterministic command checks, and review dispositions.
+2. Create `docs/skill-review.md` defining the Goal & Layer Alignment rubric, Skill Quality Criteria, Baseline-vs-Skill Dry Run protocol, deterministic command checks, and review dispositions.
 3. If Decision 1 selects a helper script, implement a stdlib-only check script with offline tests; if Decision 2 selects a pilot review, audit `planning`, `agentic-sdlc`, and `agentic-baseline` against the new criteria and record findings.
 4. Run all Section 4 verification checks (relative links, leak grep, `check_plan_index.py`, and script tests if added).
 5. Doc-Sync: update `README.md` (`## 📂 Repository Structure`) to list `docs/` and `docs/skill-review.md`, and cross-reference `docs/skill-review.md` in `CONCEPT.md`.
@@ -58,5 +59,5 @@
 - **Edge Cases:**
   - **Script-bearing vs. instruction-only skills:** Quality criteria must cleanly conditionalize script/test requirements so instruction-only skills (`agentic-sdlc`, `agentic-baseline`) are not penalized for having no `scripts/` folder.
   - **Intentional `.planning/` ownership:** The modularity check (`zero hard .planning/ coupling`) must explicitly exempt the `planning` skill itself.
-  - **False-positive bureaucracy:** Review criteria must stay concrete and verifiable (avoid subjective fluff that slows down lightweight skill iteration).
+  - **False-positive bureaucracy:** Review criteria must stay concrete and verifiable (avoid subjective fluff that slows down lightweight skill iteration); Baseline-vs-Skill Dry Runs apply to new or substantially revised skills (not trivial typo or link edits).
 - **Mandatory Doc-Sync Check:** Verify both `README.md` (`## 📂 Repository Structure`) and `CONCEPT.md` are synced with valid relative links before archival.
