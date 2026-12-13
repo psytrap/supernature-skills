@@ -7,7 +7,7 @@
   2. **Third-party dependency policy** (`agentic-sdlc` Aspect 3 vs. `agentic-baseline` Section 3 Hard Invariants in `AGENTS.md`).
   Without a clear non-duplication rule, agents risk copying command matrices and dependency rules into both `AGENTS.md` and lifecycle docs, causing SSoT drift.
 - **Goals:**
-  - Establish a crisp SSoT boundary and linking rule across `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md` so combined adoption produces zero duplicated command lists or dependency policies.
+  - Establish Option A SSoT ownership across `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md`: executable configs and project lifecycle docs hold the full setup, multi-tier test strategy, and dependency rules, while `AGENTS.md` links to those SSoT files (or lists concise quick-run commands only) without duplicating prose policies.
   - Preserve full standalone usability when either skill is adopted without the other.
   - Preserve the hard modularity invariant in `docs/skill-review.md` (zero hard cross-skill dependencies).
 - **Boundaries & Non-Goals:**
@@ -15,10 +15,7 @@
   - Do not decide broader project-level SDLC manifest/discovery conventions (owned by `P02`).
   - Do not modify `skills/planning/` or `.agents/skills/`.
 - **Open Design Decisions:**
-  1. **SSoT Ownership Split:** Confirm which layer holds the primary definition when both skills apply:
-     - **Option A — Executable Configs / Project Docs as SSoT; `AGENTS.md` Links or Holds Quick-Run Commands Only** *(recommended)*: `agentic-sdlc` documents full setup, multi-tier test strategy, and dependency rules (linking executable configs where present); `agentic-baseline` keeps `AGENTS.md` to concise runnable commands or SSoT links to existing docs/configs without duplicating prose policies.
-     - **Option B — `AGENTS.md` as Command & Policy SSoT; SDLC Docs Link to `AGENTS.md`**: `agentic-baseline` owns canonical commands and dependency invariants in `AGENTS.md`, while `agentic-sdlc` references `AGENTS.md` instead of restating them.
-  2. **Generic vs. Named Cross-Referencing:** Confirm expressing the de-duplication rule generically (*"link to existing repository docs, `AGENTS.md`, or executable configs rather than duplicating"*) rather than naming the sibling skill directly (preserving strict cross-skill decoupling).
+  1. **Generic vs. Named Cross-Referencing:** Confirm expressing the de-duplication rule generically (*"link to existing repository docs, `AGENTS.md`, or executable configs rather than duplicating"*) rather than naming the sibling skill directly (preserving strict cross-skill decoupling).
 
 ---
 
@@ -37,8 +34,8 @@
 
 ## 3. 🛠️ Implementation Steps
 
-1. Resolve Open Design Decisions 1–2 with the user before editing either skill.
-2. Update `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md` with the confirmed SSoT ownership and non-duplication linking rules while keeping both skills self-contained and harness-agnostic.
+1. Resolve Open Design Decision 1 (Generic vs. Named Cross-Referencing) with the user before editing either skill.
+2. Update `skills/agentic-sdlc/SKILL.md` and `skills/agentic-baseline/SKILL.md` to enforce Option A SSoT ownership (project docs/executable configs as primary SSoT; `AGENTS.md` links rather than duplicating prose policies) while keeping both skills self-contained and harness-agnostic.
 3. Run all Section 4 verification checks (including `docs/skill-review.md` deterministic shell checks and `check_plan_index.py`).
 4. Doc-Sync check: confirm `README.md` summaries remain accurate (or sync if changed) and record verification before archival.
 5. Commit implementation atomically (`fix(skills): resolve SSoT overlap between agentic-sdlc and agentic-baseline (P07)`).
