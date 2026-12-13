@@ -41,7 +41,7 @@
 3. Document the trade-off matrix, edge-case handling (tiny repos, non-service repos, legacy doc layouts), and concrete recommendation.
 4. Doc-Sync: update any affected docs listed in Section 2 (or record `No documentation affected` with rationale).
 5. Commit evaluation atomically (`docs(sdlc): evaluate SDLC documentation manifest and conventions (P02)`).
-6. Archive `.planning/P02-evaluate-sdlc-doc-manifest.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P02 evaluate SDLC doc manifest`).
+6. Archive `.planning/P02-evaluate-sdlc-doc-manifest.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/README.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P02 evaluate SDLC doc manifest`).
 
 ---
 

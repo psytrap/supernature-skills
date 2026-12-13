@@ -40,7 +40,7 @@
 4. Incorporate deferred governance topics from `CONCEPT.md` (including skill-authoring governance) and document explicit non-goals.
 5. Write the evaluation deliverable and Doc-Sync affected docs (`CONCEPT.md`, or record `No documentation affected` with rationale).
 6. Commit evaluation atomically (`docs(governance): evaluate agentic coding governance concepts (P03)`).
-7. Archive `.planning/P03-evaluate-governance-concepts.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/index.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P03 evaluate governance concepts`).
+7. Archive `.planning/P03-evaluate-governance-concepts.md` via `git mv` into `.planning/archive/$(date +%G-W%V)/`, remove its entry from `.planning/README.md`, verify `check_plan_index.py` exits `0`, and commit archival atomically (`docs(plans): archive P03 evaluate governance concepts`).
 
 ---
 

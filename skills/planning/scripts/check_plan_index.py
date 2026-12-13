@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Optional deterministic sanity check for `.planning/index.md` vs `.planning/P*.md`.
+"""Optional deterministic sanity check for `.planning/README.md` vs `.planning/P*.md`.
 
-Verifies 1:1 parity between active/pending `P<NN>-<slug>.md` Plan files and
-`.planning/index.md`, checks that `.planning/index.md` contains no archive
-links, and verifies every active/pending Plan is stateless (zero `Status:` or
-`Progress:` metadata lines).
+Verifies 1:1 parity between open `P<NN>-<slug>.md` Plan files and `.planning/README.md`
+(or `--index-file`), checks that the index file contains no archive links, and
+verifies every open Plan is stateless (zero `Status:` or `Progress:` metadata lines).
 """
 
 import argparse
@@ -31,7 +30,7 @@ def find_plans(planning_dir: str) -> dict:
 
 
 def find_index_links(index_path: str) -> tuple[dict, list]:
-    """Return `({plan_filename: count}, archive_links)` parsed from `index.md`."""
+    """Return `({plan_filename: count}, archive_links)` parsed from the index file."""
     counts = {}
     with open(index_path, encoding="utf-8") as f:
         text = f.read()
@@ -52,7 +51,12 @@ def find_status_metadata(plans: dict) -> list:
     return violations
 
 
-def check(root: str, planning_dir: str = ".planning", allow_missing: bool = False) -> int:
+def check(
+    root: str,
+    planning_dir: str = ".planning",
+    allow_missing: bool = False,
+    index_file: str = "README.md",
+) -> int:
     """Run all plan-index and statelessness checks; return 0 on pass/skip, 1 on failure."""
     resolved_dir = planning_dir if os.path.isabs(planning_dir) else os.path.join(root, planning_dir)
     if not os.path.isdir(resolved_dir):
@@ -62,9 +66,9 @@ def check(root: str, planning_dir: str = ".planning", allow_missing: bool = Fals
         print(f"FAIL: planning directory not found: {resolved_dir}")
         return 1
 
-    index_path = os.path.join(resolved_dir, "index.md")
+    index_path = os.path.join(resolved_dir, index_file)
     if not os.path.isfile(index_path):
-        print(f"FAIL: index.md missing inside {resolved_dir}")
+        print(f"FAIL: {index_file} missing inside {resolved_dir}")
         return 1
 
     plans = find_plans(resolved_dir)
@@ -73,16 +77,16 @@ def check(root: str, planning_dir: str = ".planning", allow_missing: bool = Fals
 
     for fname in sorted(plans):
         if fname not in links:
-            problems.append(f"MISSING FROM INDEX: {fname} exists in {resolved_dir} but is missing from index.md")
+            problems.append(f"MISSING FROM INDEX: {fname} exists in {resolved_dir} but is missing from {index_file}")
 
     for fname, count in sorted(links.items()):
         if fname not in plans:
-            problems.append(f"STALE INDEX ENTRY: index.md references {fname}, which does not exist in {resolved_dir}")
+            problems.append(f"STALE INDEX ENTRY: {index_file} references {fname}, which does not exist in {resolved_dir}")
         if count > 1:
-            problems.append(f"DUPLICATE INDEX ENTRY: {fname} appears {count} times in index.md")
+            problems.append(f"DUPLICATE INDEX ENTRY: {fname} appears {count} times in {index_file}")
 
     for arc in archive_links:
-        problems.append(f"FORBIDDEN ARCHIVE ENTRY: index.md must not link to archive ({arc})")
+        problems.append(f"FORBIDDEN ARCHIVE ENTRY: {index_file} must not link to archive ({arc})")
 
     for fname, lineno, text in find_status_metadata(plans):
         problems.append(f"FORBIDDEN STATUS METADATA: {fname}:{lineno}: {text}")
@@ -93,7 +97,7 @@ def check(root: str, planning_dir: str = ".planning", allow_missing: bool = Fals
             print(f"  - {p}")
         return 1
 
-    print(f"OK: {len(plans)} plan(s) in {resolved_dir} match index.md 1:1 (stateless)")
+    print(f"OK: {len(plans)} plan(s) in {resolved_dir} match {index_file} 1:1 (stateless)")
     return 0
 
 
@@ -103,12 +107,17 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default=".", help="repository root (default: current directory)")
     ap.add_argument("--planning-dir", default=".planning", help="planning directory relative to --root or absolute (default: .planning)")
     ap.add_argument(
+        "--index-file",
+        default="README.md",
+        help="index filename inside --planning-dir (default: README.md)",
+    )
+    ap.add_argument(
         "--allow-missing-planning",
         action="store_true",
         help="exit 0 with SKIP if --planning-dir does not exist (optional sanity-check mode)",
     )
     args = ap.parse_args(argv)
-    return check(os.path.abspath(args.root), args.planning_dir, args.allow_missing_planning)
+    return check(os.path.abspath(args.root), args.planning_dir, args.allow_missing_planning, args.index_file)
 
 
 if __name__ == "__main__":

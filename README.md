@@ -6,7 +6,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 
 | Skill | Description | Entry Point |
 | :--- | :--- | :--- |
-| `planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, index parity (`check_plan_index.py`), mandatory Doc-Sync, and ISO calendar-week archival. | [skills/planning/SKILL.md](./skills/planning/SKILL.md) |
+| `planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, flat `.planning/README.md` index parity (`check_plan_index.py`), mandatory Doc-Sync, and ISO calendar-week archival. | [skills/planning/SKILL.md](./skills/planning/SKILL.md) |
 | `agentic-sdlc` | Mandates documenting 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flags Security as an explicit gap. | [skills/agentic-sdlc/SKILL.md](./skills/agentic-sdlc/SKILL.md) |
 | `agentic-baseline` | Bootstrap and audit repository `AGENTS.md` contracts (SSoT hierarchy, hard invariants, canonical commands) and standing session-hygiene rules (harness-agnostic). | [skills/agentic-baseline/SKILL.md](./skills/agentic-baseline/SKILL.md) |
 
@@ -15,7 +15,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 - [docs/](./docs/) — Project documentation, including [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria).
 - [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
 - [.agents/skills/](./.agents/skills/) — Repo-local runtime skills (thin forwarding shim for `planning` -> `skills/planning/SKILL.md`; never symlinked).
-- [.planning/index.md](./.planning/index.md) — Active and pending project Plans (`P<NN>`).
+- [.planning/README.md](./.planning/README.md) — Flat list of open project Plans (`P<NN>`).
 - [AGENTS.md](./AGENTS.md) — Project planning governance and product-vs-runtime boundary rules.
 - [CONCEPT.md](./CONCEPT.md) — Open concept topics deferred for later evaluation.
 

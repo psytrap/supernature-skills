@@ -1,33 +1,68 @@
 ---
 name: planning
 description: >-
-  Standardized Plan creation, scope/pacing governance, pre-dispatch execution
-  sizing, index synchronization, mandatory documentation sync, and ISO
+  Standardized stateless Plan creation, scope/pacing governance, flat plan index
+  synchronization (`.planning/README.md`), mandatory documentation sync, and ISO
   calendar-week archival under `.planning/`. Use when creating, updating,
-  executing, or archiving project plans (`P<NN>`) or synchronizing `.planning/index.md`.
+  executing, or archiving project plans (`P<NN>`) or synchronizing `.planning/README.md`.
 ---
 
 # 🧭 Plan Lifecycle & Execution
 
-Domain-agnostic Plan orchestrator under `.planning/P<NN>-<ascii-kebab-slug>.md` (heavyweight alternative: [GSD (`open-gsd/gsd-core`)](https://github.com/open-gsd/gsd-core)).
+Lightweight, domain-agnostic Plan workflow under `.planning/P<NN>-<ascii-kebab-slug>.md`.
+
+## 🔗 Minimal AGENTS.md Trigger (For Adopting Repos)
+
+Adopting repositories should keep `AGENTS.md` minimal by adding only a 2-line always-on trigger gate instead of duplicating skill rules:
+
+```markdown
+- Before multi-file edits, features, or architectural changes, invoke the `planning` skill (`.planning/`).
+- Never implement a Plan without an explicit user trigger.
+```
+
+Keeping only this gate in `AGENTS.md` keeps always-on instructions small while loading full Plan structure, index parity, Doc-Sync, and archival rules on demand from this skill.
 
 ## 🎯 Policy, Scope & Stateless Lifecycle
-- **Scope Boundary & Pacing:** Answer questions, status checks, and read-only lookups directly without a Plan; require a `.planning/P<NN>-<slug>.md` Plan before multi-file edits, features, or architectural changes. The user owns pacing—never invent speculative multi-phase scope; surface open design choices in Section 1 and resolve before implementing.
-- **Explicit Implementation Trigger:** Creating or updating a Plan never authorizes implementation; implement only upon explicit user request. Map **1 vertical slice -> 1 Plan** when using slice development (no extra technical-planning layer).
-- **Stateless Location Tracking:** Zero `Status:`/`Progress:` lines inside any active `.planning/*.md`. Track active (`Active Plans`) and pending (`Pending Plans`) 1:1 in `.planning/index.md` (zero archive entries). Archive completed Plans via `git mv` to `.planning/archive/<YYYY>-W<NN>/` (`date +%G-W%V`).
-- **Mandatory Doc-Sync DoD:** Every Plan lists affected docs (`docs/*.md`, `README.md`) or records `No documentation affected` with rationale; never archive before affected docs sync via SSoT links.
+
+- **Plan-First Gate:** Create a Plan before implementing non-trivial features, multi-file refactorings, architectural changes, or changes touching 3+ files; skip `.planning/` for trivial single-file edits, typos, or pure questions.
+- **Explicit Implementation Trigger:** Creating, refining, or updating a Plan never authorizes implementation; start execution only upon an explicit user request (e.g., `execute P09`).
+- **Stateless Plans:** Active/pending Plans in `.planning/P<NN>-<ascii-kebab-slug>.md` MUST contain zero internal lifecycle metadata (`Status:`, `Progress:`, `% done`, or current phase tags). Plan state is derived solely from file location (`.planning/` = open; `.planning/archive/<YYYY>-W<NN>/` = archived).
+- **Single Flat Index (`.planning/README.md`):** Maintain one flat Markdown list of open Plans in `.planning/README.md` matching `.planning/P<NN>-*.md` 1:1. Do not split into Active/Pending sections and never link archived Plans in `.planning/README.md`.
+- **Mandatory Doc-Sync (DoD):** Sync all affected repository docs (`README.md`, `docs/*.md`, concept/architecture docs) — or record `No documentation affected` with rationale — before finishing implementation or archiving.
+- **Atomic Commits:** Separate Plan creation, implementation (+ Doc-Sync), and archival into distinct atomic commits with a clean working tree.
 
 ## 📋 4-Section Plan Format
-1. `## 1. 🎯 Objective & Scope` — problem, goals, boundaries/non-goals, open design decisions.
-2. `## 2. 🧭 Design & Target Files` — design/approach (when non-trivial), target files/symbols, and explicit Affected Documentation.
-3. `## 3. 🛠️ Implementation Steps` — ordered steps ending with Doc-Sync, atomic commits, and archival.
-4. `## 4. 🛡️ Verification & Edge Cases` — exact commands, edge cases, and Doc-Sync check.
+
+Every `.planning/P<NN>-<ascii-kebab-slug>.md` file MUST use these four sections:
+
+1. `## Context` — Problem statement, scope boundaries, non-goals, and concrete codebase/file anchors.
+2. `## Technical Plan & Constraints` — Target architecture, invariants, edge cases, and design rationale.
+3. `## Implementation Checklist` — Concrete, file-scoped actionable items (ordered; checkable `[ ]`/`[x]` during execution or clean steps before archival).
+4. `## Verification & Doc-Sync` — Exact commands/tests to run, expected outcomes, and explicit Doc-Sync targets (or N/A rationale).
 
 ## ⚙️ Operational Procedures
-- **Create / Update:** Pick next unused `P<NN>` across `.planning/` and `.planning/archive/**` -> write stateless 4-section Plan -> sync `.planning/index.md` -> commit atomically (`docs(plans): add P<NN> <summary>`), then stop.
-- **Pre-Dispatch Sizing:** Default to single linear agent (`<5` files or tightly coupled edits); use parallel disjoint subagents only for non-overlapping write scopes (never 2 concurrent writers on one file/index); never delegate code/spec authoring or verification to lightweight routing tiers.
-- **Execute & Archive:** Follow steps in order -> verify all checks -> Doc-Sync -> commit implementation (`<type>: <summary> (P<NN>)`) -> `git mv` Plan to `.planning/archive/$(date +%G-W%V)/`, remove from `.planning/index.md`, commit archival (`docs(plans): archive P<NN> <summary>`).
+
+- **Create & Register Plan:**
+  1. Pick the next zero-padded sequence number `P<NN>` across `.planning/` and `.planning/archive/`.
+  2. Write `.planning/P<NN>-<ascii-kebab-slug>.md` using the 4-section stateless format.
+  3. Add `- [P<NN>-<ascii-kebab-slug>.md](./P<NN>-<ascii-kebab-slug>.md) — <short summary>` to the flat list in `.planning/README.md`.
+  4. Verify parity (`check_plan_index.py`) and commit the Plan atomically before stopping.
+- **Execute & Doc-Sync:**
+  1. Wait for explicit user execution approval; execute checklist items in order and report exact commands/outputs.
+  2. Update affected documentation (`README.md`, `docs/*.md`, etc.) or record why none applies.
+  3. Run all Plan verification commands plus `check_plan_index.py`; commit implementation + Doc-Sync cleanly.
+- **Archive (ISO Calendar Week):**
+  1. Determine `<YYYY>-W<NN>` (ISO 8601 week, e.g., `date +%G-W%V`).
+  2. Move the completed Plan into `.planning/archive/<YYYY>-W<NN>/P<NN>-<ascii-kebab-slug>.md` (`git mv`).
+  3. Remove its link from `.planning/README.md` (never add archive links to `.planning/README.md`).
+  4. Verify `check_plan_index.py` passes and commit archival separately from implementation.
 
 ## 🛡️ Verification Gate
-- `python3 <skill-dir>/scripts/check_plan_index.py --root . --allow-missing-planning` (resolving `scripts/check_plan_index.py` relative to the installed `planning` skill directory) exits `0` (`1:1` index parity, zero archive links, zero status metadata).
-- Confirm clean working tree (`git status --short` empty) after separate creation, implementation, and archival commits.
+
+Run the deterministic sanity check before committing Plan changes, implementations, or archival:
+
+```bash
+python3 <skill-dir>/scripts/check_plan_index.py --root . --allow-missing-planning
+```
+
+The script verifies 1:1 link parity between `.planning/README.md` and `.planning/P*.md`, rejects archive links in `.planning/README.md`, and fails on any `Status:` or `Progress:` metadata line inside open Plans.
