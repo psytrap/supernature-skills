@@ -19,7 +19,7 @@ Domain-agnostic Plan orchestrator under `.planning/P<NN>-<ascii-kebab-slug>.md` 
 
 ## 📋 4-Section Plan Format
 1. `## 1. 🎯 Objective & Scope` — problem, goals, boundaries/non-goals, open design decisions.
-2. `## 2. 🧭 Architecture & Target Files` — target files/symbols + explicit Affected Documentation.
+2. `## 2. 🧭 Design & Target Files` — design/approach (when non-trivial), target files/symbols, and explicit Affected Documentation.
 3. `## 3. 🛠️ Implementation Steps` — ordered steps ending with Doc-Sync, atomic commits, and archival.
 4. `## 4. 🛡️ Verification & Edge Cases` — exact commands, edge cases, and Doc-Sync check.
 
