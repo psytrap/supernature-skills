@@ -1,35 +1,38 @@
-# 🧭 P12 — Dogfood: Apply `supernature-skills` to This Repository
+# 🧭 P12 — Dogfood: Reference `supernature-*` Skills via Thin Repo-Local Shims
 
 ## Context
 
-- **Problem:** This repository develops the `supernature-*` skills but only dogfoods `supernature-planning`, through a thin shim in `.agents/skills/supernature-planning/SKILL.md`. The planned install and update flow (`supernature-sync`, `VERSION` files, managed `AGENTS.md` block) is not exercised on the project itself, so `main` could break the sync without anyone noticing.
-- **Scope (placeholder):** Apply the released skill set to this repository the same way a downstream project would, as the first real test of the sync flow.
+- **Problem:** This repository develops the `supernature-*` skills under `skills/` but currently only dogfoods `supernature-planning` via a thin forwarding shim in `.agents/skills/supernature-planning/SKILL.md`. The other workflow skills (`supernature-baseline`, `supernature-sdlc`, `supernature-scope`) are not yet active as repo-local runtime skills.
+- **Scope:** Dogfood the applicable `supernature-*` skills in this repository by creating thin Markdown forwarding shims under `.agents/skills/supernature-<name>/SKILL.md` that reference `../../../skills/supernature-<name>/SKILL.md` directly (matching the existing `.agents/skills/supernature-planning/SKILL.md` pattern), and update `AGENTS.md` and `README.md` accordingly.
 - **Non-Goals:**
-  - Do not start before the skills are renamed to `supernature-*` and `supernature-sync` exists.
-  - Do not symlink `skills/` into `.agents/skills/` (project rule).
-- **Codebase Anchors:** `AGENTS.md` (product vs. runtime boundary), `.agents/skills/supernature-planning/SKILL.md`, `CONCEPT.md`, `README.md`.
+  - Do **not** use the `supernature-sync` vendoring workflow in this upstream repository (avoids duplicating `skills/` into `.agents/skills/` and avoids `VERSION` drift noise).
+  - Do not symlink `skills/` into `.agents/skills/` (prohibited by `AGENTS.md` and `docs/skill-review.md` §4).
+  - Do not add a repo-local shim for `supernature-sync` unless explicitly requested (this repo is the upstream catalog, not a downstream sync target).
+- **Codebase Anchors:** `AGENTS.md` (Product vs. Runtime Skills Boundary), `.agents/skills/supernature-planning/SKILL.md` (reference shim pattern), `skills/supernature-*/SKILL.md`, `README.md`, `docs/skill-review.md` (§4 symlink check).
 
 ## Technical Plan & Constraints
 
-- **Dummy Plan:** This is a stub. Details are filled in once the prerequisites exist.
-- **Key tension:** Repository rule says `skills/` holds product artifacts and `.agents/skills/` holds repo-local runtime skills or shims. A real sync would vendor copies into `.agents/skills/supernature-*/`, which duplicates the product files. The Plan must decide how dogfooding fits that rule.
+- **Settled Design Decisions:**
+  1. **Thin Forwarding Shims (No Sync Workflow):** Create thin Markdown shims under `.agents/skills/supernature-<name>/SKILL.md` with matching frontmatter (`name` + `description`) that forward directly to `../../../skills/supernature-<name>/SKILL.md` as SSoT. Never vendor copies via `supernature-sync` and never use filesystem symlinks.
 - **Open Design Decisions:**
-  1. Vendor full copies (exercises the real flow, duplicates files) vs. keep thin shims (no duplication, tests less).
-  2. Whether this repository installs from its own `main` (tests the bootstrap prompt) or from a separate checkout.
-  3. How the managed `AGENTS.md` block coexists with the repository's own trigger lines.
+  1. **Which Skills to Shim:** Confirm shimming `supernature-baseline`, `supernature-sdlc`, and `supernature-scope` (alongside existing `supernature-planning`), excluding `supernature-sync` for this upstream repo.
+  2. **`AGENTS.md` Updates:** Confirm whether to also apply `supernature-baseline` / `supernature-sdlc` to this repo's `AGENTS.md` and `docs/` in this Plan or only wire up the `.agents/skills/` shims here.
+- **Constraints:**
+  - Every shim must stay minimal (frontmatter + 1–2 line forwarding link to `../../../skills/supernature-<name>/SKILL.md`), with zero duplicated skill rules.
+  - `find .agents/skills -type l || true` must remain empty.
 
 ## Implementation Checklist
 
-1. Wait for the prerequisites: skills renamed to `supernature-*`, `supernature-sync` written, remote published.
-2. Resolve the three open design decisions with the user and expand this Plan.
-3. Run the bootstrap prompt from `README.md` in this repository and record what breaks.
-4. Fix the findings in follow-up Plans.
-5. Doc-Sync `AGENTS.md` and `README.md` if the boundary rule or install instructions change, or record `No documentation affected` with rationale.
-6. Commit atomically, then archive this Plan and remove it from `.planning/README.md`.
+1. Resolve Open Design Decisions 1–2 with the user (target skill list and whether `AGENTS.md`/`docs/` adoption is included or deferred).
+2. Create thin forwarding shims under `.agents/skills/supernature-<name>/SKILL.md` referencing `../../../skills/supernature-<name>/SKILL.md` (matching `.agents/skills/supernature-planning/SKILL.md`).
+3. Update `AGENTS.md` (Product vs. Runtime Skills Boundary exception list) and `README.md` (`.agents/skills/` description) to reflect all dogfooded shims.
+4. Run all `docs/skill-review.md` §4 deterministic checks (`check_plan_index.py`, `unittest`, symlink check, leak grep, `.planning/` coupling grep).
+5. Commit implementation + Doc-Sync atomically, then archive this Plan into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, and commit archival atomically.
 
 ## Verification & Doc-Sync
 
-- `python3 skills/supernature-planning/scripts/check_plan_index.py --root .` exits `0`.
-- `find .agents/skills -type l || true` returns empty.
-- `git status --short` is empty after the commits.
-- Doc-Sync targets: `AGENTS.md`, `README.md`, `CONCEPT.md`.
+- `find .agents/skills -type l || true` returns empty (zero symlinks).
+- Every `.agents/skills/supernature-*/SKILL.md` shim references an existing `skills/supernature-*/SKILL.md` target with valid YAML frontmatter matching its folder name.
+- `python3 skills/supernature-planning/scripts/check_plan_index.py --root .` exits `0` and `unittest` exits `0`.
+- `git status --short` is empty after commits.
+- Doc-Sync targets: `AGENTS.md`, `README.md`.
