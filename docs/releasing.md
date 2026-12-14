@@ -37,11 +37,12 @@ Each workflow skill (`supernature-planning`, `supernature-scope`, `supernature-s
 
 ```markdown
 <!-- supernature-skills:start (managed by supernature-setup) -->
+## 🔗 Supernature Skills
 _Ask for "configure supernature" to trigger `supernature-setup`._
 - **Plan-first:** invoke `supernature-planning` (`.planning/`) before multi-file/feature/architectural edits; never implement a Plan without an explicit user trigger.
 - **Scope-first:** invoke `supernature-scope` when framing an abstract goal or decomposing an initiative into slices.
 - **SDLC docs:** invoke `supernature-sdlc` when bootstrapping, auditing, or syncing 5-aspect docs after contract/arch/CI changes.
-- **Session hygiene:** ... — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
+- **Baseline & hygiene:** ... — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
 <!-- supernature-skills:end -->
 ```
 

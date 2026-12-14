@@ -50,5 +50,5 @@ Embed these standing habits in repository `AGENTS.md` inside the managed block s
 ## 🔗 AGENTS.md Trigger
 
 ```markdown
-- **Session hygiene:** atomic edits (`1` primary file/module per step); narrowest deterministic verification per unit (`1` root cause/step); `1`-sentence pre-tool narration, cite paths/symbols, resume without recap; track `3+` step tasks; cap subagent handoffs (`<= ~200` tokens) — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
+- **Baseline & hygiene:** non-destructive defaults, epistemic honesty, offline deterministic tests, no secrets; atomic edits (`1` file/module per step), narrowest deterministic verification (`1` root cause/step), `1`-sentence pre-tool narration (cite paths/symbols, no recap), track `3+` steps, cap subagent handoffs (`<= ~200` tokens) — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
 ```

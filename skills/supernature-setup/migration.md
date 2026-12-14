@@ -28,11 +28,13 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 - Separated explicit Bootstrap and Audit modes in §1 and sharpened §5 `Incremental verification` wording.
 - Restructured into two explicit top-level parts: Part 1 (Repository Contract) and Part 2 (Standing Session-Hygiene Rules).
 - Scoped Part 2 session hygiene to repository `AGENTS.md` (managed block) and added a 1-line `## 🔗 AGENTS.md Trigger` summary referencing `supernature-baseline`.
+- Expanded the 1-line `## 🔗 AGENTS.md Trigger` snippet (`Baseline & hygiene`) to emit generic baseline invariants alongside standing session hygiene.
 
 ### `supernature-setup`
 - Renamed from `supernature-sync` to reflect its role as the catalog's primary setup and update entry point.
 - Updated Step 7 to collect 1-line `## 🔗 AGENTS.md Trigger` flat bullets from installed workflow skills (re-run Step 7 on `AGENTS.md` to refresh the managed block).
 - Added a unified Step 3 configuration overview (`Skill | Installed (VERSION) | AGENTS.md Line (ON/OFF) | Options`), per-line `AGENTS.md` activation toggles, a local status/configure fast-path (skipping upstream clone), and a portable 1-line `AGENTS.md` header (`_Ask for "configure supernature" to trigger supernature-setup._`) inside a self-documenting start marker.
+- Made the managed `AGENTS.md` block self-contained by placing `## 🔗 Supernature Skills` inside the managed markers.
 
 #### Migration
 1. If `.agents/skills/supernature-sync/` exists from `v0.1`, remove it after confirming `.agents/skills/supernature-setup/` is installed with a valid `VERSION` file.
