@@ -9,7 +9,7 @@ High-level execution horizon for `supernature-skills` (goals, coarse dependencie
 Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 - **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
-- **Method Differentiation Review (`P27`):** Read-only editorial pass over all 5 skills + `docs/skill-review.md` to prevent baking conflated terms (`review` vs. `audit` vs. `verification`) into upcoming edits.
+- **Harmonized Method-Differentiation Review (`P27` -> `P32`):** Master review program (`P27`) starting with `P32` (initial general evaluation & harmonized review approach across `docs/skill-review.md`) to drive consistent per-skill review & rework sub-plans.
 - **Staged Gap Remediation (`P29`):** Refine `supernature-sdlc` and `supernature-baseline` to suggest follow-up plans for audit gaps without `.planning/` coupling.
 - **Unified `AGENTS.md` Triggers (`P25`):** Evaluate and specify compact activation triggers across all 5 skills in `supernature-sync` Step 7 (prerequisite for `P22`).
 
@@ -43,7 +43,8 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P22](./P22-trigger-and-boundary-precision-testing.md) | Run a near-miss and false-positive prompt matrix across all four `supernature-*` skills to verify trigger precision and sibling boundaries. |
 | [P23](./P23-secondary-harness-and-sonnet-smoke-check.md) | Run a token-frugal 2-prompt portability smoke check (plan-first stop gate + sync drift gate) on Claude Sonnet and/or a secondary harness. |
 | [P25](./P25-evaluate-unified-skill-activation-triggers.md) | Evaluate and specify unified, compact `AGENTS.md` activation triggers across all `supernature-*` skills inside the `supernature-sync` managed block. |
-| [P27](./P27-review-skills-for-method-differentiation.md) | Review all five `supernature-*` skills and `docs/skill-review.md` for method differentiation (e.g., review vs. audit vs. verification) and open follow-up Plans for findings. |
+| [P27](./P27-review-skills-for-method-differentiation.md) | Master plan coordinating a harmonized method-differentiation review & rework across `docs/skill-review.md` and all five `supernature-*` skills (Phase 1: `P32`; Phase 2: per-skill sub-plans). |
 | [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P30](./P30-decide-baseline-section5-placement-in-agents-md.md) | Decide whether to embed `supernature-baseline` §5 standing session-hygiene rules in `AGENTS.md` or keep them in user-global rules only (deferred from `P12`). |
+| [P32](./P32-initial-evaluation-and-harmonized-review-approach.md) | Sub-plan of `P27`: run initial general evaluation across `docs/skill-review.md` and all five skills to establish a harmonized review approach and spawn per-skill review & rework plans. |
