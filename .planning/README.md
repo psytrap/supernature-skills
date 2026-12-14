@@ -4,18 +4,12 @@
 
 High-level execution horizon for `supernature-skills` (goals, coarse dependencies, and bare Plan IDs).
 
-### 🟢 Now — Public Release
-
-Goal: publish `supernature-skills` to GitHub (`psytrap/supernature-skills`).
-
-- **Publish to GitHub (`P18`):** Ready (`P17` privacy audit passed; all skill refinements completed; `v0.2` tagged locally and ready to push `main` + tags).
-
-### 🟡 Next — Validation & Repo Self-Adoption
+### 🟢 Now — Validation & Repo Self-Adoption
 
 Goal: empirically validate the stabilized 5-skill catalog and finish self-adoption in this repository.
 
 - **Trigger & Boundary Precision Matrix (`P22`):** Unblocked (`P25` and `P27` completed).
-- **End-to-End Lifecycle Walkthrough (`P21`):** Unblocked (`P25`, `P27`, `P29` completed; ideally after `P18` to exercise the live GitHub bootstrap prompt).
+- **End-to-End Lifecycle Walkthrough (`P21`):** Unblocked (`P18` published; `P25`, `P27`, `P29` completed).
 - **SDLC Adoption in `docs/` (`P28`):** Map all 5 SDLC aspects to existing docs with `N/A` rationales and explicit Security gap notice (independent of `P21`/`P22`).
 
 ### 🔵 Later — Portability Spot-Check & v2+ Research
@@ -36,7 +30,6 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | :--- | :--- |
 | [P02](./P02-evaluate-sdlc-doc-manifest.md) | Evaluate project-level SDLC documentation manifests, discovery mechanisms, and alignment with standard repository documentation conventions. |
 | [P11](./P11-define-sync-verification-and-commit-convention.md) | Define the post-sync verification and commit convention for a later version of `supernature-setup` (deferred from the first version). |
-| [P18](./P18-publish-to-github.md) | Create/configure the `psytrap/supernature-skills` GitHub remote, finalize `README.md`, optionally cut an initial `vX.Y` release, and push `main` after `P17` passes. |
 | [P21](./P21-lifecycle-walkthrough-skill-testing.md) | Run an end-to-end synthetic project lifecycle walkthrough exercising all four `supernature-*` skills (install, baseline, SDLC, planning, drift/migration update) to surface defects and friction. |
 | [P22](./P22-trigger-and-boundary-precision-testing.md) | Run a near-miss and false-positive prompt matrix across all four `supernature-*` skills to verify trigger precision and sibling boundaries. |
 | [P23](./P23-secondary-harness-and-sonnet-smoke-check.md) | Run a token-frugal 2-prompt portability smoke check (plan-first stop gate + sync drift gate) on Claude Sonnet and/or a secondary harness. |
