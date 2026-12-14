@@ -16,7 +16,11 @@
 
 - **Program Architecture (Two-Phase Harmonized Rollout):**
   1. **Sub-Plan `P32` (Initial General Evaluation & Harmonized Approach):** Perform a cross-catalog scan, lock the shared method taxonomy (`Review` vs. `Audit` vs. `Verification/Testing`, `Validation` vs. `Verification`, `Bootstrap` vs. `Audit`, `Framing` vs. `Decomposition`), update `docs/skill-review.md` as the harmonized baseline, and create the per-skill review & rework sub-plans.
-  2. **Subsequent Per-Skill Sub-Plans (Spawned by `P32`):** One dedicated Plan per skill (`supernature-baseline`, `supernature-planning`, `supernature-scope`, `supernature-sdlc`, `supernature-sync`) applying the exact same rubric, running `docs/skill-review.md` §4 checks, and syncing `skills/supernature-sync/migration.md`.
+  2. **Subsequent Per-Skill & Conclusions Sub-Plans (Spawned by `P32`):**
+     - `P33` — Codify the harmonized 5-method taxonomy in `docs/skill-review.md` (`Review`, `Audit`, `Verification/Testing`, `Validation`, `Bootstrap vs. Maintenance`).
+     - `P34` — Rework `supernature-sdlc` for Bootstrap/Audit/Maintenance, Verification vs. Code Review, and Security audit differentiation.
+     - `P35` — Rework `supernature-baseline` to separate explicit Audit mode from Bootstrap and sharpen §5 verification wording.
+     - (`supernature-planning`, `supernature-scope`, and `supernature-sync` passed initial evaluation with no rework sub-plans needed.)
 - **Constraints:**
   - Keep every sub-plan atomic, stateless, and independently verifiable.
   - Reference sub-plans by bare Plan IDs (e.g., `` `P32` ``) rather than relative links that break on archival.
@@ -24,8 +28,8 @@
 
 ## Implementation Checklist
 
-1. Execute `P32` (initial general evaluation, harmonized review approach in `docs/skill-review.md`, and creation of per-skill review & rework sub-plans).
-2. Execute and archive each per-skill review & rework sub-plan spawned by `P32`.
+1. Execute `P32` (initial general evaluation, harmonized review approach, and spawning `P33`–`P35`) — completed.
+2. Execute and archive `P33` (codify 5-method taxonomy in `docs/skill-review.md`), then `P34` (`supernature-sdlc` rework) and `P35` (`supernature-baseline` rework).
 3. Run a final catalog-wide verification pass (`docs/skill-review.md` §4 checks + `check_plan_index.py` + `unittest`) confirming harmonized terminology across all five skills and `docs/skill-review.md`.
 4. Archive `P27` into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, sync `## 🗺️ Roadmap`, and commit archival atomically.
 
