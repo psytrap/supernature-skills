@@ -14,7 +14,7 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 - Moved optional roadmapping from a separate `.planning/ROADMAP.md` file into a top `## 🗺️ Roadmap` section inside `.planning/README.md` (if an adopting repository already has `.planning/ROADMAP.md`, merge it into `.planning/README.md` above the open-Plans table and delete `.planning/ROADMAP.md`).
 
 ### `supernature-scope`
-- Added domain-agnostic goal-framing and deductive detail-decomposition skill with human-in-the-loop method selection (`README.md` primary location, plus existing roadmap/spec skeletons).
+- Added domain-agnostic two-round goal-framing and deductive detail-decomposition skill (Round 1 Idea Interview -> Round 2 Informed Method Selection via `references/methods.md`; `README.md` primary location, plus existing roadmap/spec skeletons).
 
 ---
 

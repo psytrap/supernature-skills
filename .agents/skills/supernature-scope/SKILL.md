@@ -3,9 +3,9 @@ name: supernature-scope
 description: >-
   Capture an abstract goal or vision and deductively decompose it into concrete
   behaviors, ordered vertical slices, acceptance criteria, and open decisions
-  via human-in-the-loop method selection before technical specs or
-  implementation planning. Use when framing a project's goal and non-goals or
-  breaking an abstract idea or initiative into concrete slices.
+  via a two-round interview and human-in-the-loop method selection before
+  technical specs or implementation planning. Use when framing a project's goal
+  and non-goals or breaking an abstract idea or initiative into concrete slices.
 ---
 
 # 🔭 Repo-Local Scope Skill Shim
