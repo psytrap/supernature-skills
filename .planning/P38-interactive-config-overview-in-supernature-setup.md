@@ -6,7 +6,7 @@
 - **Scope:** Upgrade `supernature-setup` to present a live configuration overview (derived from `.agents/skills/` and `AGENTS.md` with zero config files), allow per-skill toggling of `AGENTS.md` activation lines, support a local-only status/configure path (skipping upstream clone when no install/update is requested), broaden frontmatter `description` for natural status/configuration prompts, and adopt a self-documenting start marker (`<!-- supernature-skills:start (managed by supernature-setup) -->`, acceptable as a `v0.1` breaking change).
 - **Non-Goals:**
   - Do not introduce any per-project config file or manifest (preserve `Convention Over Config` in `docs/skill-review.md`).
-  - Do not add a visible 5th `supernature-setup` bullet to `AGENTS.md`.
+  - Do not hardcode harness-specific slash commands or add a 5th workflow trigger bullet to `AGENTS.md` (only the 1-line portable note below).
   - Do not exceed the `~30–60` line soft target in `skills/supernature-setup/SKILL.md`.
 - **Codebase Anchors:** `skills/supernature-setup/SKILL.md`, `skills/supernature-setup/migration.md`, `docs/releasing.md` (§Managed `AGENTS.md` Trigger Block), `docs/skill-review.md` (§1 Boundary & §2 Convention Over Config), `README.md`.
 
@@ -15,6 +15,7 @@
 - **Natural Triggering (Frontmatter + Self-Documenting Marker):**
   - Broaden `skills/supernature-setup/SKILL.md` frontmatter `description` (`Use when installing, updating, configuring, checking status of, or removing supernature-* skills or toggling their AGENTS.md activation triggers in a repository.`).
   - Update the managed block start marker in `skills/supernature-setup/SKILL.md` and `docs/releasing.md` to `<!-- supernature-skills:start (managed by supernature-setup) -->` (keeping `<!-- supernature-skills:end -->`) so agents reading `AGENTS.md` immediately know which skill manages the block at zero visible line cost.
+  - Include one visible portable header line inside the managed block: `_Ask for "configure supernature" to trigger \`supernature-setup\`._`
 - **Local Configure/Status Fast-Path:**
   - When the user only asks to inspect status or toggle `AGENTS.md` trigger lines (no upstream install/update requested), skip Step 1 (`git clone`) and inspect `.agents/skills/supernature-*/VERSION` and `AGENTS.md` directly.
 - **Unified Configuration Overview (Step 3):**
