@@ -14,7 +14,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 
 ## 🚀 Install / Update in a Project
 
-Draft: the public remote is not published yet. Paste into your coding agent to install or update the skills into `.agents/skills/supernature-<name>/`:
+Paste into your coding agent to install or update the skills into `.agents/skills/supernature-<name>/`:
 
 ```text
 Read https://raw.githubusercontent.com/psytrap/supernature-skills/main/skills/supernature-setup/SKILL.md (latest on main) and follow it to install or update the supernature-* skills in this repository.
