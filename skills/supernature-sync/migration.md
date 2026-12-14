@@ -18,6 +18,7 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ### `supernature-sdlc`
 - Separated Bootstrap, Audit, and Maintenance modes, distinguished deterministic verification from qualitative code review in Aspect 4, and clarified Security audit/threat-modeling vs. general code review.
+- Clarified Aspect 3 to mandate literal coding style (configs + non-automated idioms) and implicit detailed design in code.
 
 ### `supernature-baseline`
 - Separated explicit Bootstrap and Audit modes in §1 and sharpened §5 `Incremental verification` wording.

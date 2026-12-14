@@ -25,7 +25,7 @@ Document all five aspects below, or record an explicit `N/A` rationale where an 
 
 1. **Specification** — problem scope, requirements, non-goals, and external contracts/interfaces.
 2. **Architecture & Structure** — repository layout, component boundaries, data flow, and key design decisions/ADRs.
-3. **Coding & Implementation** — local toolchain/setup, build/run commands, coding conventions, error handling, and dependency rules (never prose summaries of implementation code).
+3. **Coding & Implementation** — toolchain/setup, build/run commands, dependency/error rules, and **literal coding style** (configs + non-automated idioms); **detailed design stays implicit in code**, never prose summaries.
 4. **Testing & Code Review** — separate **deterministic verification** (multi-tier automated tests—unit, integration, and end-to-end/regression proportional to the project to catch AI-generated regressions and slop—with exact runnable commands) from **qualitative code review** (human/peer design, readability, and risk judgment) and explicit merge gates.
 5. **Release, CI/CD & Operations** — CI pipelines, versioning and release flow with explicit gates (e.g., clean-tree/CI checks, artifact verification, deployment guards, rollback), and deployment/runtime operations where applicable (record explicit `N/A` rationale when a sub-part such as runtime Operations does not apply, e.g., libraries or CLI tools).
 
