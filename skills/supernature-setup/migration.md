@@ -12,21 +12,26 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ### `supernature-planning`
 - Moved optional roadmapping from a separate `.planning/ROADMAP.md` file into a top `## 🗺️ Roadmap` section inside `.planning/README.md` (if an adopting repository already has `.planning/ROADMAP.md`, merge it into `.planning/README.md` above the open-Plans table and delete `.planning/ROADMAP.md`).
+- Compacted `## 🔗 AGENTS.md Trigger` to a unified 1-line flat bullet.
 
 ### `supernature-scope`
 - Added domain-agnostic two-round goal-framing and deductive detail-decomposition skill (Round 1 Idea Interview -> Round 2 Informed Method Selection via `references/methods.md`; `README.md` primary location, plus existing roadmap/spec skeletons).
 - Added a low-ceremony Round 2 fast-path proposing 1 lightweight default for simple, crisp scopes while keeping the 2–3 method trade-off menu for larger or ambiguous initiatives.
+- Added a 1-line `## 🔗 AGENTS.md Trigger` routing snippet (`Scope-first`).
 
 ### `supernature-sdlc`
 - Separated Bootstrap, Audit, and Maintenance modes, distinguished deterministic verification from qualitative code review in Aspect 4, and clarified Security audit/threat-modeling vs. general code review.
 - Clarified Aspect 3 to mandate literal coding style (configs + non-automated idioms) and implicit detailed design in code.
+- Added a 1-line `## 🔗 AGENTS.md Trigger` routing snippet (`SDLC docs`).
 
 ### `supernature-baseline`
 - Separated explicit Bootstrap and Audit modes in §1 and sharpened §5 `Incremental verification` wording.
 - Restructured into two explicit top-level parts: Part 1 (Repository Contract) and Part 2 (Standing Session-Hygiene Rules).
+- Scoped Part 2 session hygiene to repository `AGENTS.md` (managed block) and added a 1-line `## 🔗 AGENTS.md Trigger` summary referencing `supernature-baseline`.
 
 ### `supernature-setup`
 - Renamed from `supernature-sync` to reflect its role as the catalog's primary setup and update entry point.
+- Updated Step 7 to collect 1-line `## 🔗 AGENTS.md Trigger` flat bullets from installed workflow skills (re-run Step 7 on `AGENTS.md` to refresh the managed block).
 
 #### Migration
 1. If `.agents/skills/supernature-sync/` exists from `v0.1`, remove it after confirming `.agents/skills/supernature-setup/` is installed with a valid `VERSION` file.

@@ -43,4 +43,6 @@ Document all five aspects below, or record an explicit `N/A` rationale where an 
 
 ## 🔗 AGENTS.md Trigger
 
-None required. This skill activates on demand via its frontmatter `description` when bootstrapping, auditing, or updating software project lifecycle documentation.
+```markdown
+- **SDLC docs:** invoke `supernature-sdlc` when bootstrapping, auditing, or syncing 5-aspect docs after contract/arch/CI changes.
+```

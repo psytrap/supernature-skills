@@ -23,7 +23,7 @@ Downstream repositories sync directly from `HEAD` of `main` (`latest on main`). 
 ## ✅ Release Checklist
 
 1. Run all deterministic checks from [docs/skill-review.md](./skill-review.md) §4 and verify no `metadata:`/`version:` keys exist in `skills/*/SKILL.md`.
-2. Verify every installable skill has a documented `## 🔗 AGENTS.md Trigger` (or `## 🔗 Minimal AGENTS.md Trigger`) section.
+2. Verify every installable skill has a documented `## 🔗 AGENTS.md Trigger` section.
 3. Move completed `## Unreleased` entries in [skills/supernature-setup/migration.md](../skills/supernature-setup/migration.md) into `## vX.Y (YYYY-MM-DD)` grouped by skill; if downstream action beyond copying skill files is required, include a numbered `#### Migration` checklist.
 4. Commit the release notes update cleanly (`docs(release): prepare vX.Y`).
 5. Create an annotated Git tag: `git tag -a vX.Y -m "Release vX.Y"`.
@@ -33,11 +33,14 @@ Downstream repositories sync directly from `HEAD` of `main` (`latest on main`). 
 
 ## 🔗 Managed `AGENTS.md` Trigger Block
 
-Installable skills that require always-on rules or triggers document them in a short trigger section inside `SKILL.md` (skills needing no trigger state so explicitly). `supernature-setup` maintains one managed block inside downstream `AGENTS.md` files:
+Each workflow skill (`supernature-planning`, `supernature-scope`, `supernature-sdlc`, `supernature-baseline`) provides a 1-line flat-bullet snippet under `## 🔗 AGENTS.md Trigger` (while `supernature-setup` remains frontmatter/prompt-only with `None required`). `supernature-setup` Step 7 maintains one flat-bullet block inside downstream `AGENTS.md` files:
 
 ```markdown
 <!-- supernature-skills:start -->
-...collected snippets for installed skills...
+- **Plan-first:** invoke `supernature-planning` (`.planning/`) before multi-file/feature/architectural edits; never implement a Plan without an explicit user trigger.
+- **Scope-first:** invoke `supernature-scope` when framing an abstract goal or decomposing an initiative into slices.
+- **SDLC docs:** invoke `supernature-sdlc` when bootstrapping, auditing, or syncing 5-aspect docs after contract/arch/CI changes.
+- **Session hygiene:** ... — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
 <!-- supernature-skills:end -->
 ```
 

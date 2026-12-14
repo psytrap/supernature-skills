@@ -3,7 +3,7 @@ name: supernature-baseline
 description: >-
   Establishes two baseline layers: (1) a repository `AGENTS.md` contract
   (Bootstrap & Audit modes, SSoT hierarchy, hard invariants, canonical commands)
-  and (2) standing session-hygiene rules (global vs. repo placement, atomic
+  and (2) standing session-hygiene rules (repo-scoped in `AGENTS.md`, atomic
   writes, incremental verification, minimal narration, and step tracking). Use
   when bootstrapping a repository's agent rules or auditing an existing
   `AGENTS.md` contract.
@@ -15,7 +15,7 @@ Covers two distinct layers without duplicating rules across files: **(1) Reposit
 
 ## 🏛️ Part 1 — Repository Contract (`AGENTS.md`)
 
-- **Bootstrap (Greenfield):** Author root `AGENTS.md` covering the contract below (and confirm Part 2 global-vs-repo placement).
+- **Bootstrap (Greenfield):** Author root `AGENTS.md` covering the contract below and embed Part 2 session hygiene in the managed block.
 - **Audit (Compliance Check):** Inspect an existing `AGENTS.md` against the budget, SSoT, invariant, and command rules below; report pass/fail gaps first and confirm remediation before editing.
 - **Token Budget & Harness Shims:** Keep root `AGENTS.md` `<= 150` lines; move deep domain rules to `docs/AGENTS.md` (linked from root) only in complex repos. Add forwarding shims only when a harness requires one (e.g., `CLAUDE.md` containing `@AGENTS.md` for Claude Code); never duplicate prose rules.
 
@@ -39,7 +39,7 @@ Document this conflict-resolution hierarchy in `AGENTS.md`—when artifacts disa
 
 ## ⚡ Part 2 — Standing Session-Hygiene Rules
 
-Install these habits into **user-global rules** (personal multi-repo workflows, preventing double-loading) or **repo `AGENTS.md`** (self-contained team, OSS, or cloud repos)—confirm placement with the user and never duplicate rules already loaded globally:
+Embed these standing habits in repository `AGENTS.md` inside the managed block so every contributor and agent shares the same execution discipline (never duplicate them across files):
 
 - **Atomic writes:** Keep edits small and surgical (`1` primary file/module per step; split large new modules before writing; prefer targeted edits over full rewrites).
 - **Incremental verification:** Run the narrowest deterministic test, syntax, or lint check with bounded output after each unit; fix `1` root cause per step; delegate only disjoint write scopes to subagents.
@@ -49,4 +49,6 @@ Install these habits into **user-global rules** (personal multi-repo workflows, 
 
 ## 🔗 AGENTS.md Trigger
 
-No trigger line is required for bootstrap or audit (activates on demand via frontmatter `description`). When Part 2 standing session-hygiene rules are scoped to `AGENTS.md`, place them inside the managed `AGENTS.md` block (`<!-- supernature-skills:start -->` ... `<!-- supernature-skills:end -->`).
+```markdown
+- **Session hygiene:** atomic edits (`1` primary file/module per step); narrowest deterministic verification per unit (`1` root cause/step); `1`-sentence pre-tool narration, cite paths/symbols, resume without recap; track `3+` step tasks; cap subagent handoffs (`<= ~200` tokens) — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
+```

@@ -12,16 +12,11 @@ description: >-
 
 Lightweight, domain-agnostic Plan workflow under `.planning/P<NN>-<ascii-kebab-slug>.md`.
 
-## 🔗 Minimal AGENTS.md Trigger (For Adopting Repos)
-
-Adopting repositories should keep `AGENTS.md` minimal by adding only a 2-line always-on trigger gate instead of duplicating skill rules:
+## 🔗 AGENTS.md Trigger
 
 ```markdown
-- Before multi-file edits, features, or architectural changes, invoke the `supernature-planning` skill (`.planning/`).
-- Never implement a Plan without an explicit user trigger.
+- **Plan-first:** invoke `supernature-planning` (`.planning/`) before multi-file/feature/architectural edits; never implement a Plan without an explicit user trigger.
 ```
-
-Keeping only this gate in `AGENTS.md` keeps always-on instructions small while loading full Plan structure, index parity, Doc-Sync, and archival rules on demand from this skill.
 
 ## 🎯 Policy, Scope & Stateless Lifecycle
 

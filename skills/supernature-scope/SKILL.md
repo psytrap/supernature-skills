@@ -37,4 +37,6 @@ Domain-agnostic upstream workflow turning an abstract goal into concrete, user-o
 
 ## 🔗 AGENTS.md Trigger
 
-None required. This skill activates on demand via its frontmatter `description` when framing an abstract goal or decomposing an initiative into concrete details.
+```markdown
+- **Scope-first:** invoke `supernature-scope` when framing an abstract goal or decomposing an initiative into slices.
+```

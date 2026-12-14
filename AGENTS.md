@@ -1,9 +1,11 @@
 # 🧭 Project Rules — supernature-skills
 
-## 📋 Planning & Execution Governance
+## 🔗 Skill Triggers & Session Hygiene
 
-- Before multi-file edits, features, or architectural changes, invoke the `supernature-planning` skill ([skills/supernature-planning/SKILL.md](./skills/supernature-planning/SKILL.md), loaded via `.agents/skills/supernature-planning/SKILL.md`) and manage plans under `.planning/`.
-- Never implement a Plan without an explicit user trigger.
+- **Plan-first:** invoke `supernature-planning` (`.planning/`) before multi-file/feature/architectural edits; never implement a Plan without an explicit user trigger.
+- **Scope-first:** invoke `supernature-scope` when framing an abstract goal or decomposing an initiative into slices.
+- **SDLC docs:** invoke `supernature-sdlc` when bootstrapping, auditing, or syncing 5-aspect docs after contract/arch/CI changes.
+- **Session hygiene:** atomic edits (`1` primary file/module per step); narrowest deterministic verification per unit (`1` root cause/step); `1`-sentence pre-tool narration, cite paths/symbols, resume without recap; track `3+` step tasks; cap subagent handoffs (`<= ~200` tokens) — invoke `supernature-baseline` for full details or `AGENTS.md` bootstrap/audit.
 
 ## 🧩 Product vs. Runtime Skills Boundary
 
