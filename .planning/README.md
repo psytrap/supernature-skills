@@ -8,7 +8,7 @@ High-level execution horizon for `supernature-skills` (goals, coarse dependencie
 
 Goal: publish `supernature-skills` to GitHub (`psytrap/supernature-skills`).
 
-- **Publish to GitHub (`P18`):** Ready (`P17` privacy audit passed; all skill refinements completed; `v0.1` tagged in `P20`, with `## Unreleased` changes ready to cut as `v0.2` on publish if desired).
+- **Publish to GitHub (`P18`):** Ready (`P17` privacy audit passed; all skill refinements completed; `v0.2` tagged locally and ready to push `main` + tags).
 
 ### 🟡 Next — Validation & Repo Self-Adoption
 

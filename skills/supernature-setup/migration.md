@@ -10,6 +10,12 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ## Unreleased
 
+_No unreleased changes yet._
+
+---
+
+## v0.2 (2026-12-14)
+
 ### `supernature-planning`
 - Moved optional roadmapping from a separate `.planning/ROADMAP.md` file into a top `## 🗺️ Roadmap` section inside `.planning/README.md` (if an adopting repository already has `.planning/ROADMAP.md`, merge it into `.planning/README.md` above the open-Plans table and delete `.planning/ROADMAP.md`).
 - Compacted `## 🔗 AGENTS.md Trigger` to a unified 1-line flat bullet.
