@@ -9,7 +9,7 @@ High-level execution horizon for `supernature-skills` (goals, coarse dependencie
 Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 - **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
-- **Harmonized Method-Differentiation Review (`P27` -> `P33`, `P35`):** Master review program (`P27`); `P32` evaluation and `P34` (`supernature-sdlc` rework) completed, leaving `P33` (codify 5-method taxonomy in `docs/skill-review.md`) and `P35` (`supernature-baseline` rework).
+- **Harmonized Method-Differentiation Review (`P27` -> `P35`):** Master review program (`P27`); `P32` evaluation, `P33` (`docs/skill-review.md` 5-method taxonomy), and `P34` (`supernature-sdlc` rework) completed, leaving `P35` (`supernature-baseline` rework).
 - **Staged Gap Remediation (`P29`):** Refine `supernature-sdlc` and `supernature-baseline` to suggest follow-up plans for audit gaps without `.planning/` coupling.
 - **Unified `AGENTS.md` Triggers (`P25`):** Evaluate and specify compact activation triggers across all 5 skills in `supernature-sync` Step 7 (prerequisite for `P22`).
 
@@ -47,5 +47,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P30](./P30-decide-baseline-section5-placement-in-agents-md.md) | Decide whether to embed `supernature-baseline` §5 standing session-hygiene rules in `AGENTS.md` or keep them in user-global rules only (deferred from `P12`). |
-| [P33](./P33-harmonize-method-taxonomy-in-skill-review.md) | Sub-plan of `P27` (from `P32` conclusions): codify the harmonized 5-method taxonomy in `docs/skill-review.md` and add the Method Differentiation criterion. |
 | [P35](./P35-rework-supernature-baseline-method-differentiation.md) | Sub-plan of `P27` (after `P33`): rework `supernature-baseline` to separate explicit Audit mode from Bootstrap and sharpen §5 verification wording. |
