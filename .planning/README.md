@@ -10,6 +10,7 @@ Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 - **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
 - **Staged Gap Remediation (`P29`):** Refine `supernature-sdlc` and `supernature-baseline` to suggest follow-up plans for audit gaps without `.planning/` coupling.
+- **Interactive Setup Configuration (`P38`):** Show a unified skill + `AGENTS.md` trigger overview in `supernature-setup`, support per-line toggles and local status/config fast-path, and adopt a self-documenting managed block marker.
 
 ### 🟡 Next — Validation & Repo Self-Adoption
 
@@ -43,3 +44,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P36](./P36-catalog-skill-review-round-2.md) | Deferred Round 2 periodic full-catalog review and compliance audit across all five `supernature-*` skills against `docs/skill-review.md` after real-world usage and `Now`/`Next` refinements. |
+| [P38](./P38-interactive-config-overview-in-supernature-setup.md) | Add live skill + `AGENTS.md` trigger configuration overview, per-line activation toggles, local status/config path, and self-documenting marker to `supernature-setup`. |
