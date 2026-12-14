@@ -15,6 +15,7 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ### `supernature-scope`
 - Added domain-agnostic two-round goal-framing and deductive detail-decomposition skill (Round 1 Idea Interview -> Round 2 Informed Method Selection via `references/methods.md`; `README.md` primary location, plus existing roadmap/spec skeletons).
+- Added a low-ceremony Round 2 fast-path proposing 1 lightweight default for simple, crisp scopes while keeping the 2–3 method trade-off menu for larger or ambiguous initiatives.
 
 ### `supernature-sdlc`
 - Separated Bootstrap, Audit, and Maintenance modes, distinguished deterministic verification from qualitative code review in Aspect 4, and clarified Security audit/threat-modeling vs. general code review.

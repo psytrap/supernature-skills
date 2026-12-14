@@ -1,6 +1,6 @@
 # 📚 Method Catalog — Goal Framing & Detail Deduction
 
-On-demand reference for `supernature-scope` Round 2. After Round 1's idea interview, pick `2–3` methods below that match the project's domain and uncertainty level, present concise trade-offs, and confirm the choice with the user before elaborating scope.
+On-demand reference for `supernature-scope` Round 2. After Round 1's idea interview, propose `1` lightweight default directly for simple, crisp scopes, or pick `2–3` domain-matched methods with concise trade-offs for larger/ambiguous initiatives, and confirm with the user before elaborating scope.
 
 ## 🎯 Outcome-Definition Methods (Problem & Boundary Framing)
 

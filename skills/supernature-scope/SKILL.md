@@ -25,7 +25,7 @@ Domain-agnostic upstream workflow turning an abstract goal into concrete, user-o
    - Interview the user about the basic idea, desired outcome, target audience/context, hard constraints, explicit **non-goals**, key assumptions, and observable success signals—without prematurely forcing methodology jargon.
    - Optionally track Round 1 as its own initial plan/work item via the repository's planning workflow (if present) before moving to Round 2.
 2. **Round 2 — Informed Method Selection & Scope Elaboration (Scope Space):**
-   - Using Round 1's concrete insights, read [references/methods.md](./references/methods.md), present `2–3` domain-matched established methods with concise trade-offs, and confirm the chosen approach with the user before writing.
+   - Using Round 1's concrete insights, read [references/methods.md](./references/methods.md): for simple, crisp scopes propose `1` lightweight default directly (e.g., `Problem-Outcome Brief` + `Contract-First` or `SPIDR`) for quick confirmation; for larger or ambiguous initiatives present `2–3` domain-matched methods with concise trade-offs and confirm before writing.
    - Elaborate the scope using the confirmed method: deduce required behaviors/scenarios, partition into ordered self-contained vertical slices with explicit cut-lines (in-scope vs. deferred), define concrete acceptance criteria and edge cases, and surface unresolved scope/UX decisions for user confirmation.
    - Optionally track Round 2 as a second follow-up plan/work item via the repository's planning workflow.
 
