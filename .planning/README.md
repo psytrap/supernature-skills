@@ -10,6 +10,7 @@ Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 - **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
 - **Staged Gap Remediation (`P29`):** Refine `supernature-sdlc` and `supernature-baseline` to suggest follow-up plans for audit gaps without `.planning/` coupling.
+- **Self-Contained Managed Block (`P40`):** Move the `## 🔗 Supernature Skills` heading inside the managed markers and emit generic baseline invariants + session hygiene from `supernature-baseline`.
 
 ### 🟡 Next — Validation & Repo Self-Adoption
 
@@ -45,3 +46,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P36](./P36-catalog-skill-review-round-2.md) | Deferred Round 2 periodic full-catalog review and compliance audit across all five `supernature-*` skills against `docs/skill-review.md` after real-world usage and `Now`/`Next` refinements. |
 | [P39](./P39-reevaluate-canonical-commands-in-agents-md.md) | Deferred re-evaluation of whether `AGENTS.md` needs a `Canonical commands` line or `supernature-baseline` Part 1 should make it optional. |
+| [P40](./P40-self-contained-managed-block-and-generic-baseline-invariants.md) | Make the managed `AGENTS.md` block self-contained (`## 🔗 Supernature Skills` inside markers) and emit generic baseline invariants + session hygiene from `supernature-baseline`. |
