@@ -3,15 +3,19 @@
 ## Context
 
 - **Problem:** [skills/supernature-scope/SKILL.md](../skills/supernature-scope/SKILL.md) currently mandates human-in-the-loop method selection but only names a few bare examples (`Compact Goal Brief`, `Jobs-to-be-Done`, `Story Mapping`, etc.) without selection criteria, domain fit, or trade-offs. Without a curated method guide, agents either fall back to generic prose or suggest ill-fitting frameworks for the project type.
-- **Scope:** Curate a concise, domain-matched set of established methods and strategies for both stages of `supernature-scope` — **Stage 1 (Defining Desired Outcome & Boundaries)** and **Stage 2 (Deducing Concrete Details & Vertical Slices)** — with clear "best for" criteria and trade-offs so the agent recommends `2–3` tailored options during human-in-the-loop selection.
+- **Scope:** Restructure `supernature-scope` around a **two-round workflow** — **Round 1 (Idea Interview)** to capture the basic project idea and context first, followed by **Round 2 (Informed Approach Selection & Scope Elaboration)** where the AI uses that insight to discuss and select an established approach with the user (optionally capturing Round 1 and Round 2 as two sequential plans via the repository's planning workflow) — and curate a concise, domain-matched set of established methods and strategies (including evaluating **Double Diamond** fit) for both stages with clear "best for" criteria and trade-offs.
 - **Non-Goals:**
   - Do not make any single method mandatory (method selection remains human-in-the-loop per project).
   - Do not bloat `skills/supernature-scope/SKILL.md` past `docs/skill-review.md` §2 soft size targets (`~30–60` lines) or introduce heavyweight PM templates.
-  - Do not cross into technical architecture/testing (`supernature-sdlc`) or `.planning/` execution plans (`supernature-planning`).
+  - Do not cross into technical architecture/testing (`supernature-sdlc`) or `.planning/` execution plans (`supernature-planning`) — any optional two-plan split wording inside `skills/supernature-scope/` must refer generically to the repository's planning workflow without hard `.planning/` coupling.
 - **Codebase Anchors:** `skills/supernature-scope/SKILL.md` (lines 20–32), `docs/skill-review.md` (§2 Token Economy & §4 Deterministic Checks), `skills/supernature-sync/SKILL.md` (vendors full skill folder excluding `tests/`), `skills/supernature-sync/migration.md` (`## Unreleased`).
 
 ## Technical Plan & Constraints
 
+- **Two-Round Interaction Model (Settled):**
+  1. **Round 1 — Idea Interview (Problem Space):** Interview the user first about the basic idea, intent, context, constraints, and non-goals without prematurely forcing methodology choices. Optionally track Round 1 as its own initial plan/work item in the repo's planning workflow.
+  2. **Round 2 — Informed Approach Selection & Scope Elaboration (Scope Space):** Using Round 1's concrete insights, propose `2–3` tailored established methods with trade-offs, confirm the approach with the user, and elaborate scope/vertical slices/acceptance criteria (optionally as a second follow-up plan).
+- **Double Diamond Fit:** The Double Diamond (*Discover -> Define* in Problem Space; *Develop -> Deliver* in Scope Space) aligns closely with the two-round rhythm as a lightweight diverge-then-converge meta-pattern that concrete methods (JTBD, Story Mapping, Example Mapping, SPIDR, Contract-First, Event Storming) can plug into.
 - **Candidate Curated Method Catalog (With Domain Fit):**
   - **Stage 1 — Defining Desired Outcome & Boundaries:**
     1. **Problem-Outcome Brief** — Small tools, CLIs, libraries, refactors (fast, minimal ceremony: problem, desired outcome, non-goals, constraints, success signals).
@@ -33,11 +37,12 @@
 - **Open Design Decisions:**
   1. **Placement & Token Economy:** Inline compact domain-fit cues directly in `skills/supernature-scope/SKILL.md` (stays `<= 60` lines, single file) vs. add an on-demand companion reference `skills/supernature-scope/references/methods.md` (richer trade-off table, zero bloat in `SKILL.md`, vendored automatically by `supernature-sync`).
   2. **Curated Method Subset:** Keep all 6+6 methods above or trim to a tighter 4+4 core set.
+  3. **Double Diamond Role:** Adopt Double Diamond's lightweight diverge->converge rhythm (*Discover->Define* in Round 1; *Develop->Deliver* in Round 2) as the overarching meta-flow of `supernature-scope` vs. list Double Diamond solely as one optional method in the catalog.
 
 ## Implementation Checklist
 
-1. Resolve Open Design Decisions 1–2 with the user (inline vs. `references/methods.md`, and final curated method list).
-2. Update `skills/supernature-scope/SKILL.md` (and create `skills/supernature-scope/references/methods.md` if chosen) so the agent maps project context to `2–3` established Stage 1 and Stage 2 method options with concise trade-offs before writing.
+1. Resolve Open Design Decisions 1–3 with the user (inline vs. `references/methods.md`, final curated method list, and Double Diamond role).
+2. Update `skills/supernature-scope/SKILL.md` (and create `skills/supernature-scope/references/methods.md` if chosen) around the two-round workflow (Round 1 Idea Interview -> Round 2 Informed Method Selection & Scope Elaboration, including optional two-plan split via the repo's generic planning workflow) and the curated Stage 1/Stage 2 method catalog with concise trade-offs.
 3. Run a Baseline-vs-Skill dry run per `docs/skill-review.md` §3 on two contrasting repo types (e.g., a CLI tool vs. a user-facing web workflow) to verify domain-appropriate method recommendations without over-prescribing.
 4. Doc-Sync `skills/supernature-sync/migration.md` (`## Unreleased`) and `README.md` if the skill summary changes (or record `No documentation affected` with rationale).
 5. Run all `docs/skill-review.md` §4 deterministic checks (`wc -lw`, leak grep, `.planning/` coupling grep, symlink check, `check_plan_index.py`, `unittest`) and commit implementation + Doc-Sync atomically.
