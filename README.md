@@ -9,7 +9,7 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 | `supernature-planning` | Stateless `.planning/P<NN>-<slug>.md` lifecycle, flat `.planning/README.md` index parity (`check_plan_index.py`), optional inline `## 🗺️ Roadmap` in `.planning/README.md`, mandatory Doc-Sync, and ISO calendar-week archival. | [skills/supernature-planning/SKILL.md](./skills/supernature-planning/SKILL.md) |
 | `supernature-sdlc` | Mandates documenting 5 software project aspects (Specification; Architecture & Structure; Coding & Implementation; Testing & Code Review; Release, CI/CD & Operations) and flags Security as an explicit gap. | [skills/supernature-sdlc/SKILL.md](./skills/supernature-sdlc/SKILL.md) |
 | `supernature-baseline` | Bootstrap and audit repository `AGENTS.md` contracts (SSoT hierarchy, hard invariants, canonical commands) and standing session-hygiene rules (harness-agnostic). | [skills/supernature-baseline/SKILL.md](./skills/supernature-baseline/SKILL.md) |
-| `supernature-sync` | Agent-driven downstream setup and update from upstream `main` (`VERSION`, `diff` drift backup/merge/dump, optional per-release migrations via `migration.md`, managed `AGENTS.md` block). | [skills/supernature-sync/SKILL.md](./skills/supernature-sync/SKILL.md) |
+| `supernature-setup` | Agent-driven downstream setup and update from upstream `main` (`VERSION`, `diff` drift backup/merge/dump, optional per-release migrations via `migration.md`, managed `AGENTS.md` block). | [skills/supernature-setup/SKILL.md](./skills/supernature-setup/SKILL.md) |
 | `supernature-scope` | Domain-agnostic two-round goal framing (`README.md` primary) and deductive decomposition via human-in-the-loop method selection (`references/methods.md`). | [skills/supernature-scope/SKILL.md](./skills/supernature-scope/SKILL.md) |
 
 ## 🚀 Install / Update in a Project
@@ -17,14 +17,14 @@ Modular, lightweight planning and governance skills for agentic coding, built fr
 Draft: the public remote is not published yet. Paste into your coding agent to install or update the skills into `.agents/skills/supernature-<name>/`:
 
 ```text
-Read https://raw.githubusercontent.com/psytrap/supernature-skills/main/skills/supernature-sync/SKILL.md (latest on main) and follow it to install or update the supernature-* skills in this repository.
+Read https://raw.githubusercontent.com/psytrap/supernature-skills/main/skills/supernature-setup/SKILL.md (latest on main) and follow it to install or update the supernature-* skills in this repository.
 ```
 
 ## 📂 Repository Structure
 
 - [docs/](./docs/) — Project documentation: [skill-review.md](./docs/skill-review.md) (5-method evaluation taxonomy, audit criteria, dry-run validation, and deterministic checks) and [releasing.md](./docs/releasing.md) (`vX.Y` release checklist and managed `AGENTS.md` block contract).
 - [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
-- [.agents/skills/](./.agents/skills/) — Repo-local runtime skills (thin forwarding shims for `supernature-planning`, `supernature-baseline`, `supernature-sdlc`, and `supernature-scope` -> `skills/`, plus a no-op guard for `supernature-sync`; never symlinked).
+- [.agents/skills/](./.agents/skills/) — Repo-local runtime skills (thin forwarding shims for `supernature-planning`, `supernature-baseline`, `supernature-sdlc`, and `supernature-scope` -> `skills/`, plus a no-op guard for `supernature-setup`; never symlinked).
 - [.planning/README.md](./.planning/README.md) — Flat list of open project Plans (`P<NN>`).
 - [AGENTS.md](./AGENTS.md) — Project planning governance and product-vs-runtime boundary rules.
 - [CONCEPT.md](./CONCEPT.md) — Open concept topics deferred for later evaluation.

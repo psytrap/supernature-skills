@@ -8,7 +8,7 @@
   - Do **not** introduce any hard `.planning/` path or `supernature-planning` skill name inside `skills/supernature-sdlc/SKILL.md` or `skills/supernature-baseline/SKILL.md` (must preserve `docs/skill-review.md` §2 Modularity & Coupling invariant).
   - Do not turn `supernature-sdlc` or `supernature-baseline` into planning/work-tracking skills.
   - Do not modify other skills in this Plan.
-- **Codebase Anchors:** `skills/supernature-sdlc/SKILL.md` (lines 17, 30–36), `skills/supernature-baseline/SKILL.md` (lines 15–19, 37–41), `docs/skill-review.md` (§2 Modularity & Coupling, §4 Deterministic Checks), `skills/supernature-sync/migration.md` (`## Unreleased`).
+- **Codebase Anchors:** `skills/supernature-sdlc/SKILL.md` (lines 17, 30–36), `skills/supernature-baseline/SKILL.md` (lines 15–19, 37–41), `docs/skill-review.md` (§2 Modularity & Coupling, §4 Deterministic Checks), `skills/supernature-setup/migration.md` (`## Unreleased`).
 
 ## Technical Plan & Constraints
 
@@ -24,7 +24,7 @@
 
 1. Resolve Open Design Decision 1 with the user (any gap vs. multi-item / non-trivial threshold).
 2. Update `skills/supernature-sdlc/SKILL.md` and `skills/supernature-baseline/SKILL.md` with the concise staged-remediation rule (keeping both files compact and zero-coupled to `.planning/`).
-3. Doc-Sync `skills/supernature-sync/migration.md` (`## Unreleased`) and check whether `README.md` or `docs/skill-review.md` need updates (or record `No documentation affected` with rationale).
+3. Doc-Sync `skills/supernature-setup/migration.md` (`## Unreleased`) and check whether `README.md` or `docs/skill-review.md` need updates (or record `No documentation affected` with rationale).
 4. Run all `docs/skill-review.md` §4 deterministic checks (`wc -lw`, leak grep, `.planning/` coupling grep, symlink check, `check_plan_index.py`, `unittest`) and commit implementation + Doc-Sync atomically.
 5. Archive this Plan into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, and commit archival atomically.
 
@@ -35,4 +35,4 @@
 - `grep -rnE '/home/|psytrap|from-scratch|update_steps|update_focus|/compact|/clear' skills/ || true` returns empty.
 - `python3 skills/supernature-planning/scripts/check_plan_index.py --root .` exits `0` and `unittest` exits `0`.
 - `git status --short` is empty after commits.
-- Doc-Sync targets: `skills/supernature-sdlc/SKILL.md`, `skills/supernature-baseline/SKILL.md`, `skills/supernature-sync/migration.md`.
+- Doc-Sync targets: `skills/supernature-sdlc/SKILL.md`, `skills/supernature-baseline/SKILL.md`, `skills/supernature-setup/migration.md`.

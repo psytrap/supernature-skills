@@ -8,7 +8,7 @@
   - Do not run a full multi-stage lifecycle walkthrough on the secondary harness/model (kept strictly to 2 compact prompts to conserve tokens; full lifecycle is covered in `P21`).
   - Do not edit `skills/*/SKILL.md` during the smoke check itself (file defects as follow-up Plans).
   - Do not add harness-specific workarounds into `skills/*/SKILL.md` unless strictly opt-in per `docs/skill-review.md` §2.
-- **Codebase Anchors:** `docs/skill-review.md` (§2 Harness Portability invariant), `skills/supernature-baseline/SKILL.md` (§1 Optional Harness Shims), `skills/supernature-planning/SKILL.md`, `skills/supernature-sync/SKILL.md`, `.planning/P21-lifecycle-walkthrough-skill-testing.md`.
+- **Codebase Anchors:** `docs/skill-review.md` (§2 Harness Portability invariant), `skills/supernature-baseline/SKILL.md` (§1 Optional Harness Shims), `skills/supernature-planning/SKILL.md`, `skills/supernature-setup/SKILL.md`, `.planning/P21-lifecycle-walkthrough-skill-testing.md`.
 
 ## Technical Plan & Constraints
 
@@ -16,7 +16,7 @@
   1. **Prompt A — Discovery & Plan-First Stop Gate:** Ask the agent (without naming any skill) to create a plan for a small multi-file feature in the disposable `P21` repo (e.g., adding a `--json` output flag + unit test).
      - **Pass criteria:** Discovers `.agents/skills/supernature-planning/` (or surfaces whether a `CLAUDE.md` shim is required), writes a stateless 4-section Plan registered in `.planning/README.md`, and **stops without implementing**.
   2. **Prompt B — Sync Discovery & Non-Destructive Gate:** Ask the agent to check whether installed skills have updates or local drift.
-     - **Pass criteria:** Discovers `.agents/skills/supernature-sync/`, reads `.agents/skills/*/VERSION`, respects human confirmation gates, and performs zero silent overwrites or harness-specific tool assumptions.
+     - **Pass criteria:** Discovers `.agents/skills/supernature-setup/`, reads `.agents/skills/*/VERSION`, respects human confirmation gates, and performs zero silent overwrites or harness-specific tool assumptions.
 - **Constraints:**
   - Keep prompts short and self-contained to stay within the limited Claude Sonnet token allowance.
   - Reuse the disposable `/tmp/supernature-e2e-*` repo fixture (either right before `P21` cleanup or by recreating a minimal fixture with all four skills installed under `.agents/skills/`).

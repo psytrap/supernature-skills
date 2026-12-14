@@ -20,7 +20,7 @@ Evaluate portfolio fit before reviewing internal skill prose:
 
 - **Mission Fit:** Does the skill directly address planning, lifecycle documentation, or agentic-coding governance (rather than domain/language-specific coding or framework runtime tooling)?
 - **Layer Fit:** Does this genuinely belong in an **on-demand skill** (`SKILL.md`), or is it better placed in **always-on rules** (`AGENTS.md` / global rules) or a **deterministic script**?
-- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([supernature-planning](../skills/supernature-planning/SKILL.md), [supernature-sdlc](../skills/supernature-sdlc/SKILL.md), [supernature-baseline](../skills/supernature-baseline/SKILL.md), [supernature-sync](../skills/supernature-sync/SKILL.md), [supernature-scope](../skills/supernature-scope/SKILL.md))?
+- **Zero Sibling Overlap:** Does the skill maintain a clean, non-overlapping boundary against existing skills ([supernature-planning](../skills/supernature-planning/SKILL.md), [supernature-sdlc](../skills/supernature-sdlc/SKILL.md), [supernature-baseline](../skills/supernature-baseline/SKILL.md), [supernature-setup](../skills/supernature-setup/SKILL.md), [supernature-scope](../skills/supernature-scope/SKILL.md))?
 - **Failure-Mode Justification:** Does the skill counter a real, observed agent failure mode rather than introducing speculative multi-phase ceremony?
 
 ### 🗺️ Skill Boundary & SSoT Ownership
@@ -30,7 +30,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 - **[supernature-planning](../skills/supernature-planning/SKILL.md):** Plan lifecycle, pacing, task sizing, and optional top `## 🗺️ Roadmap` section in `.planning/README.md`.
 - **[supernature-sdlc](../skills/supernature-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
 - **[supernature-baseline](../skills/supernature-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
-- **[supernature-sync](../skills/supernature-sync/SKILL.md):** Installs/updates vendored skills under `.agents/skills/` via `VERSION`, OS `diff` drift checks, human-gated per-release migrations (`migration.md`), and managed `AGENTS.md` triggers; v1 excludes post-sync checks, commit format, and offline sources.
+- **[supernature-setup](../skills/supernature-setup/SKILL.md):** Installs/updates vendored skills under `.agents/skills/` via `VERSION`, OS `diff` drift checks, human-gated per-release migrations (`migration.md`), and managed `AGENTS.md` triggers; v1 excludes post-sync checks, commit format, and offline sources.
 - **[supernature-scope](../skills/supernature-scope/SKILL.md):** Upstream abstract goal framing (`README.md` primary, plus existing roadmap/spec skeletons) and human-in-the-loop deductive decomposition into vertical slices, acceptance criteria, and open decisions; stops before technical architecture (`supernature-sdlc`) and execution planning (`supernature-planning`).
 
 ---
@@ -46,7 +46,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 | **Harness Portability** | Generic phrasing by default; zero hardcoded harness tool names or slash commands (`update_steps`, `update_focus`, `/compact`, `/clear`); harness shims (e.g., `CLAUDE.md`) strictly opt-in. | All skills. |
 | **Boundaries & Human Gates** | Intentional gaps/non-goals stated explicitly (never silently omitted); subjective method choices and destructive mutations require human-in-the-loop confirmation. | All skills. |
 | **Method Differentiation** | Distinguishes qualitative review, compliance audit, deterministic verification/testing, empirical validation, and bootstrap vs. maintenance modes without conflating them. | All skills. |
-| **Convention Over Config** | Skills derive state from existing repository artifacts/conventions or runtime user prompts; never introduce dedicated per-project skill config files or schemas (rare local tweaks use direct edits to vendored `SKILL.md`, handled via `supernature-sync` drift-merge). | All skills. |
+| **Convention Over Config** | Skills derive state from existing repository artifacts/conventions or runtime user prompts; never introduce dedicated per-project skill config files or schemas (rare local tweaks use direct edits to vendored `SKILL.md`, handled via `supernature-setup` drift-merge). | All skills. |
 | **Hygiene & Isolation** | Registered in [README.md](../README.md) (`## 🧩 Skills`); zero personal paths or source-repo leaks; never symlinked into `.agents/skills/`. | All skills. |
 | **Scripts & Offline Tests** | Stdlib-first, `chmod +x`, `--help` exits `0`, and offline `unittest` suite under `tests/test_*.py` passing with zero network/credential dependencies. | Script-bearing skills only (`N/A` for instruction-only skills). |
 
