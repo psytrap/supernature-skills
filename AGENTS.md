@@ -9,7 +9,7 @@
 
 ## 🧩 Product vs. Runtime Skills Boundary
 
-- **Product Under Development:** `skills/` contains product skill artifacts and must not be treated as active runtime instructions unless explicitly invoked for testing (exception: `supernature-planning`, `supernature-baseline`, `supernature-sdlc`, and `supernature-scope` are dogfooded directly via thin forwarding shims under `.agents/skills/`; `.agents/skills/supernature-setup/` is a no-op guard).
+- **Product Under Development:** `skills/` contains product skill artifacts and must not be treated as active runtime instructions unless explicitly invoked for testing (exception: `supernature-planning`, `supernature-baseline`, `supernature-sdlc`, and `supernature-scope` are dogfooded directly via thin forwarding shims under `.agents/skills/`; `.agents/skills/supernature-setup/` is a vendoring guard that allows local `AGENTS.md` configuration).
 - **Repo-Local Runtime:** `.agents/skills/` holds verified repo-local runtime skills or thin forwarding shims; never symlink `skills/` into `.agents/skills/`.
 
 ## 🎯 Ordered Source of Truth (SSoT)
