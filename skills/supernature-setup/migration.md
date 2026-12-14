@@ -32,9 +32,11 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 ### `supernature-setup`
 - Renamed from `supernature-sync` to reflect its role as the catalog's primary setup and update entry point.
 - Updated Step 7 to collect 1-line `## 🔗 AGENTS.md Trigger` flat bullets from installed workflow skills (re-run Step 7 on `AGENTS.md` to refresh the managed block).
+- Added a unified Step 3 configuration overview (`Skill | Installed (VERSION) | AGENTS.md Line (ON/OFF) | Options`), per-line `AGENTS.md` activation toggles, a local status/configure fast-path (skipping upstream clone), and a portable 1-line `AGENTS.md` header (`_Ask for "configure supernature" to trigger supernature-setup._`) inside a self-documenting start marker.
 
 #### Migration
 1. If `.agents/skills/supernature-sync/` exists from `v0.1`, remove it after confirming `.agents/skills/supernature-setup/` is installed with a valid `VERSION` file.
+2. Re-run `supernature-setup` Step 7 on `AGENTS.md` to upgrade the legacy `<!-- supernature-skills:start -->` marker to `<!-- supernature-skills:start (managed by supernature-setup) -->` and insert the portable setup note.
 
 ---
 
