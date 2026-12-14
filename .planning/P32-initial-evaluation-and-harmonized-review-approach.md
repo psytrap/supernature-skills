@@ -26,16 +26,15 @@
   3. **Per-Skill Sub-Plans:** Spawn and register focused per-skill review & rework Plans under `.planning/` referencing the harmonized baseline.
 - **Settled Design Decisions:**
   1. **Read-Only Evaluation + Follow-Up Plans:** `P32` does not mutate `docs/skill-review.md` or `skills/` directly; it produces a follow-up Plan with the review conclusions (for `docs/skill-review.md`) plus the per-skill review & rework Plans.
-- **Open Design Decisions:**
-  1. **Per-Skill Plan Granularity:** Spawn one Plan per skill for all 5 skills (`5` sub-plans) vs. spawn sub-plans only for skills where the initial evaluation finds concrete method-differentiation issues.
+  2. **Evaluation-Driven Sub-Plan Spawning:** Run the initial cross-catalog evaluation first and decide which per-skill review & rework sub-plans to spawn based on the findings (confirmed with the user alongside the conclusions).
+- **Open Design Decisions:** None.
 
 ## Implementation Checklist
 
-1. Resolve Open Design Decision 1 with the user (all 5 skills vs. findings-only sub-plans).
-2. Perform the read-only cross-catalog evaluation of `docs/skill-review.md` and all five `skills/*/SKILL.md` files, recording recurring method conflations and mode-mixing patterns.
-3. Present the evaluation summary, conclusions, and proposed harmonized method-differentiation rubric to the user for confirmation.
-4. Create and register (a) the follow-up Plan capturing `P32`'s conclusions (for `docs/skill-review.md`) and (b) the per-skill review & rework Plans under `.planning/`, and sync `.planning/README.md` (`## 🗺️ Roadmap` + `## 📋 Open Plans`).
-5. Run `check_plan_index.py` and `unittest`, commit the spawned Plans atomically, then archive `P32` into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, and commit archival atomically.
+1. Perform the read-only cross-catalog evaluation of `docs/skill-review.md` and all five `skills/*/SKILL.md` files, recording recurring method conflations and mode-mixing patterns.
+2. Present the evaluation summary, conclusions, proposed harmonized method-differentiation rubric, and recommended per-skill sub-plan scope to the user for confirmation.
+3. Create and register (a) the follow-up Plan capturing `P32`'s conclusions (for `docs/skill-review.md`) and (b) the confirmed per-skill review & rework Plans under `.planning/`, and sync `.planning/README.md` (`## 🗺️ Roadmap` + `## 📋 Open Plans`).
+4. Run `check_plan_index.py` and `unittest`, commit the spawned Plans atomically, then archive `P32` into `.planning/archive/<YYYY>-W<NN>/`, remove its row from `.planning/README.md`, and commit archival atomically.
 
 ## Verification & Doc-Sync
 
