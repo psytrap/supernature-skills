@@ -26,6 +26,7 @@ Goal: empirically validate the stabilized 5-skill catalog and finish self-adopti
 Goal: verify cross-harness/model portability and evaluate deferred v2+ enhancements after real-world usage.
 
 - **Secondary Harness & Sonnet Smoke Check (`P23`):** Depends on `P21` fixture and stabilized skill prose (conserves limited Sonnet tokens).
+- **Catalog Skill Review — Round 2 (`P36`):** Periodic full-catalog qualitative review and compliance audit against `docs/skill-review.md` (all 5 methods) after `P18`, `P21`, `P22`, `P25`, and `P29` settle.
 - **Post-Sync Verification & Commit Convention (`P11`):** Deferred from `supernature-sync` v1; revisit after real downstream sync feedback (`P18` + `P21`).
 - **SDLC Doc Manifest & Discovery (`P02`):** Speculative research; lowest priority given the convention-over-config invariant in `docs/skill-review.md`.
 
@@ -45,3 +46,4 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P30](./P30-decide-baseline-section5-placement-in-agents-md.md) | Decide whether to embed `supernature-baseline` §5 standing session-hygiene rules in `AGENTS.md` or keep them in user-global rules only (deferred from `P12`). |
+| [P36](./P36-catalog-skill-review-round-2.md) | Deferred Round 2 periodic full-catalog review and compliance audit across all five `supernature-*` skills against `docs/skill-review.md` after real-world usage and `Now`/`Next` refinements. |
