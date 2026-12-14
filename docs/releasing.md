@@ -36,7 +36,7 @@ Downstream repositories sync directly from `HEAD` of `main` (`latest on main`). 
 Each workflow skill (`supernature-planning`, `supernature-scope`, `supernature-sdlc`, `supernature-baseline`) provides a 1-line flat-bullet snippet under `## 🔗 AGENTS.md Trigger` (while `supernature-setup` remains frontmatter/prompt-only as a workflow bullet). `supernature-setup` Step 7 maintains one flat-bullet block inside downstream `AGENTS.md` files (with per-line `ON`/`OFF` toggles confirmed in Step 3):
 
 ```markdown
-<!-- supernature-skills:start (managed by supernature-setup) -->
+<!-- supernature-skills:start -->
 ## 🔗 Supernature Skills
 _Ask for "configure supernature" to trigger `supernature-setup`._
 - **Plan-first:** invoke `supernature-planning` (`.planning/`) before multi-file/feature/architectural edits; never implement a Plan without an explicit user trigger.
@@ -46,5 +46,5 @@ _Ask for "configure supernature" to trigger `supernature-setup`._
 <!-- supernature-skills:end -->
 ```
 
-- **Markers:** `<!-- supernature-skills:start (managed by supernature-setup) -->` and `<!-- supernature-skills:end -->`.
+- **Markers:** `<!-- supernature-skills:start -->` and `<!-- supernature-skills:end -->`.
 - **Ownership:** Only lines inside the markers are managed by `supernature-setup`; text outside the markers is never modified, and all writes require explicit user confirmation.

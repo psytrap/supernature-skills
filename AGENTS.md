@@ -1,6 +1,6 @@
 # 🧭 Project Rules — supernature-skills
 
-<!-- supernature-skills:start (managed by supernature-setup) -->
+<!-- supernature-skills:start -->
 ## 🔗 Supernature Skills
 _Ask for "configure supernature" to trigger `supernature-setup`._
 - **Plan-first:** invoke `supernature-planning` (`.planning/`) before multi-file/feature/architectural edits; never implement a Plan without an explicit user trigger.
