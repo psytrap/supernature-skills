@@ -1,10 +1,20 @@
 # 🛡️ Skill Review Strategy & Quality Criteria
 
-Lightweight manual review rubric, deterministic shell checks, and baseline-vs-skill dry-run protocol to keep [skills/](../skills/) aligned with the project's mission: **modular, lightweight planning and governance skills for agentic coding**.
+Lightweight qualitative review rubric, compliance audit criteria, empirical baseline-vs-skill validation protocol, and deterministic verification checks to keep [skills/](../skills/) aligned with the project's mission: **modular, lightweight planning and governance skills for agentic coding**.
+
+## 🧭 Method Taxonomy
+
+Keep evaluation and lifecycle methods distinct across this catalog and inside all skills:
+
+1. **Review (Qualitative Critique):** Human/peer judgment on design clarity, mission fit, trade-offs, and proportional scope (§1).
+2. **Audit (Compliance Check):** Systematic inspection of existing artifacts against an explicit contract, invariant table, or checklist producing pass/fail gap findings (§2).
+3. **Validation (Goal/Problem Fit):** Confirming the right problem and outcome are targeted, including empirical Baseline-vs-Skill dry runs (§3).
+4. **Verification / Testing (Deterministic Execution):** Repeatable automated commands, scripts, or test suites proving specification/invariant compliance (§4).
+5. **Bootstrap / Authoring vs. Maintenance / Sync:** Creating greenfield contracts/docs vs. auditing or updating existing ones.
 
 ---
 
-## 🎯 1. Goal & Layer Alignment (Human Rubric)
+## 🎯 1. Qualitative Review: Goal & Layer Alignment
 
 Evaluate portfolio fit before reviewing internal skill prose:
 
@@ -25,7 +35,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 
 ---
 
-## 📋 2. Skill Quality Criteria
+## 📋 2. Compliance Audit Criteria
 
 ### 🔴 Hard Pass/Fail Invariants
 
@@ -35,6 +45,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 | **Modularity & Coupling** | Zero hard `.planning/` coupling and zero hard cross-skill runtime dependencies. | `supernature-planning` skill is exempt from the `.planning/` exclusion. |
 | **Harness Portability** | Generic phrasing by default; zero hardcoded harness tool names or slash commands (`update_steps`, `update_focus`, `/compact`, `/clear`); harness shims (e.g., `CLAUDE.md`) strictly opt-in. | All skills. |
 | **Boundaries & Human Gates** | Intentional gaps/non-goals stated explicitly (never silently omitted); subjective method choices and destructive mutations require human-in-the-loop confirmation. | All skills. |
+| **Method Differentiation** | Distinguishes qualitative review, compliance audit, deterministic verification/testing, empirical validation, and bootstrap vs. maintenance modes without conflating them. | All skills. |
 | **Convention Over Config** | Skills derive state from existing repository artifacts/conventions or runtime user prompts; never introduce dedicated per-project skill config files or schemas (rare local tweaks use direct edits to vendored `SKILL.md`, handled via `supernature-sync` drift-merge). | All skills. |
 | **Hygiene & Isolation** | Registered in [README.md](../README.md) (`## 🧩 Skills`); zero personal paths or source-repo leaks; never symlinked into `.agents/skills/`. | All skills. |
 | **Scripts & Offline Tests** | Stdlib-first, `chmod +x`, `--help` exits `0`, and offline `unittest` suite under `tests/test_*.py` passing with zero network/credential dependencies. | Script-bearing skills only (`N/A` for instruction-only skills). |
@@ -47,7 +58,7 @@ Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL
 
 ---
 
-## 🧪 3. Baseline-vs-Skill Dry Run (New & Major Skills)
+## 🧪 3. Empirical Validation: Baseline-vs-Skill Dry Run
 
 Required for **new skills** and **substantial behavioral edits** (skip for trivial typo, link, or minor wording fixes):
 
@@ -58,7 +69,7 @@ Required for **new skills** and **substantial behavioral edits** (skip for trivi
 
 ---
 
-## ⚙️ 4. Deterministic Shell Checks
+## ⚙️ 4. Deterministic Verification Checks
 
 Run these standard CLI checks during any skill or catalog review:
 
@@ -86,7 +97,7 @@ python3 -B -m unittest discover -s skills/supernature-planning/tests -p 'test_*.
 
 - **When to Review:** Before archiving any Plan that adds a skill, after substantial edits to an existing skill, before cutting a release per [releasing.md](./releasing.md), and periodically across the full [skills/](../skills/) catalog.
 - **Dispositions:**
-  - **🟢 Pass:** Meets Goal & Layer Alignment and all hard invariants.
+  - **🟢 Pass:** Meets Qualitative Review (§1) and all Compliance Audit hard invariants (§2).
   - **🟡 Revise:** Scope fits, but concrete fixes are required (trigger clarity, portability, boundary overlap, or bloat).
   - **🔵 Merge / Re-layer:** Overlaps a sibling skill or belongs in always-on rules (`AGENTS.md` / global rules) or a deterministic script instead of an on-demand skill.
   - **🔴 Drop / Out of Scope:** Fails mission fit or shows no measurable value over the bare model in a dry run.

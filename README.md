@@ -22,7 +22,7 @@ Read https://raw.githubusercontent.com/psytrap/supernature-skills/main/skills/su
 
 ## 📂 Repository Structure
 
-- [docs/](./docs/) — Project documentation: [skill-review.md](./docs/skill-review.md) (skill review strategy and quality criteria) and [releasing.md](./docs/releasing.md) (`vX.Y` release checklist and managed `AGENTS.md` block contract).
+- [docs/](./docs/) — Project documentation: [skill-review.md](./docs/skill-review.md) (5-method evaluation taxonomy, audit criteria, dry-run validation, and deterministic checks) and [releasing.md](./docs/releasing.md) (`vX.Y` release checklist and managed `AGENTS.md` block contract).
 - [skills/](./skills/) — Product skill artifacts under development (not active runtime instructions).
 - [.agents/skills/](./.agents/skills/) — Repo-local runtime skills (thin forwarding shims for `supernature-planning`, `supernature-baseline`, `supernature-sdlc`, and `supernature-scope` -> `skills/`, plus a no-op guard for `supernature-sync`; never symlinked).
 - [.planning/README.md](./.planning/README.md) — Flat list of open project Plans (`P<NN>`).
