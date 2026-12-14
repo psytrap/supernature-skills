@@ -17,7 +17,7 @@ Evaluate portfolio fit before reviewing internal skill prose:
 
 Recorded explicitly here (rather than cross-naming skills inside `skills/*/SKILL.md`) so product skills stay decoupled via generic artifact links while maintainers and reviews prevent boundary or SSoT drift:
 
-- **[supernature-planning](../skills/supernature-planning/SKILL.md):** Plan lifecycle, pacing, task sizing, and optional `.planning/ROADMAP.md`.
+- **[supernature-planning](../skills/supernature-planning/SKILL.md):** Plan lifecycle, pacing, task sizing, and optional top `## 🗺️ Roadmap` section in `.planning/README.md`.
 - **[supernature-sdlc](../skills/supernature-sdlc/SKILL.md):** 5-aspect project docs (SSoT for build/test commands & dependency rules alongside executable configs); flags Security as an unfilled gap.
 - **[supernature-baseline](../skills/supernature-baseline/SKILL.md):** `AGENTS.md` contract & standing session habits; links to project docs/configs for commands & dependency policy (no prose duplication) and covers only no-secrets-in-git hygiene.
 - **[supernature-sync](../skills/supernature-sync/SKILL.md):** Installs/updates vendored skills under `.agents/skills/` via `VERSION`, OS `diff` drift checks, human-gated per-release migrations (`migration.md`), and managed `AGENTS.md` triggers; v1 excludes post-sync checks, commit format, and offline sources.

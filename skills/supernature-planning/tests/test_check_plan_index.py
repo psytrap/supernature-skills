@@ -173,8 +173,10 @@ class CheckPlanIndexTest(unittest.TestCase):
     def test_roadmap_coexists_with_flat_table_index(self):
         root = make_repo(
             index_body=(
-                "# Plans\n\n"
-                "See [ROADMAP.md](./ROADMAP.md).\n\n"
+                "# Planning\n\n"
+                "## Roadmap\n\n"
+                "- **Now:** `P02`, `P03`\n\n"
+                "## Open Plans\n\n"
                 "| Plan | Summary |\n"
                 "| :--- | :--- |\n"
                 "| [P02](./P02-first.md) | First |\n"
@@ -182,7 +184,6 @@ class CheckPlanIndexTest(unittest.TestCase):
             )
         )
         try:
-            write(os.path.join(root, ".planning", "ROADMAP.md"), "# Roadmap\n\n- `Now`: `P02`, `P03`\n")
             out = io.StringIO()
             with redirect_stdout(out):
                 rc = cpi.check(root)
