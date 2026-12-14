@@ -16,7 +16,7 @@ Mandates living, non-rotting documentation across five software project aspects 
 ## 🔄 Modes: Bootstrap, Audit & Maintenance
 
 - **Bootstrap (Greenfield Setup):** Inspect existing repository practices first, present concise method options with trade-offs for undefined aspects, confirm choices with the user, then author documentation.
-- **Audit (Compliance Check):** Inspect existing repository docs against all five aspects and the explicit Security gap; report pass/fail coverage gaps first and confirm remediation before editing.
+- **Audit (Compliance Check):** Inspect existing repository docs against all five aspects and the explicit Security gap; report pass/fail coverage gaps first, suggest staging missing or non-trivial aspect docs as follow-up plans or tracked work items (using the repo's planning workflow if present), and confirm remediation before editing.
 - **Maintenance (Living Sync):** Update affected aspect docs whenever changes alter contracts, architecture/decisions, toolchain/conventions, verification/review gates, or release/CI/CD/operations flows; link executable configs (`Makefile`, `package.json`, CI workflows) or existing docs rather than duplicating prose.
 
 ## 📋 Mandated Project Aspects

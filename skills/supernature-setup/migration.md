@@ -23,12 +23,14 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 - Separated Bootstrap, Audit, and Maintenance modes, distinguished deterministic verification from qualitative code review in Aspect 4, and clarified Security audit/threat-modeling vs. general code review.
 - Clarified Aspect 3 to mandate literal coding style (configs + non-automated idioms) and implicit detailed design in code.
 - Added a 1-line `## 🔗 AGENTS.md Trigger` routing snippet (`SDLC docs`).
+- Updated Audit mode to suggest staging missing or non-trivial aspect docs as follow-up plans/tracked work items before editing.
 
 ### `supernature-baseline`
 - Separated explicit Bootstrap and Audit modes in §1 and sharpened §5 `Incremental verification` wording.
 - Restructured into two explicit top-level parts: Part 1 (Repository Contract) and Part 2 (Standing Session-Hygiene Rules).
 - Scoped Part 2 session hygiene to repository `AGENTS.md` (managed block) and added a 1-line `## 🔗 AGENTS.md Trigger` summary referencing `supernature-baseline`.
 - Expanded the 1-line `## 🔗 AGENTS.md Trigger` snippet (`Baseline & hygiene`) to emit generic baseline invariants alongside standing session hygiene.
+- Updated Audit mode to suggest staging multi-item or non-trivial contract gaps as follow-up plans/tracked work items before editing.
 
 ### `supernature-setup`
 - Renamed from `supernature-sync` to reflect its role as the catalog's primary setup and update entry point.

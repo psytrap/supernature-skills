@@ -16,7 +16,7 @@ Covers two distinct layers without duplicating rules across files: **(1) Reposit
 ## 🏛️ Part 1 — Repository Contract (`AGENTS.md`)
 
 - **Bootstrap (Greenfield):** Author root `AGENTS.md` covering the contract below and embed Part 2 session hygiene in the managed block.
-- **Audit (Compliance Check):** Inspect an existing `AGENTS.md` against the budget, SSoT, invariant, and command rules below; report pass/fail gaps first and confirm remediation before editing.
+- **Audit (Compliance Check):** Inspect an existing `AGENTS.md` against the budget, SSoT, invariant, and command rules below; report pass/fail gaps first, suggest staging multi-item or non-trivial contract gaps as follow-up plans or tracked work items (using the repo's planning workflow if present), and confirm remediation before editing.
 - **Token Budget & Harness Shims:** Keep root `AGENTS.md` `<= 150` lines; move deep domain rules to `docs/AGENTS.md` (linked from root) only in complex repos. Add forwarding shims only when a harness requires one (e.g., `CLAUDE.md` containing `@AGENTS.md` for Claude Code); never duplicate prose rules.
 
 ### 🎯 Ordered Source of Truth (SSoT)
