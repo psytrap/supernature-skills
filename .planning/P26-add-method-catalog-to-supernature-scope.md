@@ -15,6 +15,7 @@
 - **Two-Round Interaction Model (Settled):**
   1. **Round 1 — Idea Interview (Problem Space):** Interview the user first about the basic idea, intent, context, constraints, and non-goals without prematurely forcing methodology choices. Optionally track Round 1 as its own initial plan/work item in the repo's planning workflow.
   2. **Round 2 — Informed Approach Selection & Scope Elaboration (Scope Space):** Using Round 1's concrete insights, propose `2–3` tailored established methods with trade-offs, confirm the approach with the user, and elaborate scope/vertical slices/acceptance criteria (optionally as a second follow-up plan).
+- **Placement & Token Economy (Settled):** Add an on-demand companion reference file `skills/supernature-scope/references/methods.md` for the curated method trade-off catalog, keeping `skills/supernature-scope/SKILL.md` compact (`<= 60` lines); `supernature-sync` vendors `references/` automatically alongside `SKILL.md`.
 - **Double Diamond Fit:** The Double Diamond (*Discover -> Define* in Problem Space; *Develop -> Deliver* in Scope Space) aligns closely with the two-round rhythm as a lightweight diverge-then-converge meta-pattern that concrete methods (JTBD, Story Mapping, Example Mapping, SPIDR, Contract-First, Event Storming) can plug into.
 - **Candidate Curated Method Catalog (With Domain Fit):**
   - **Stage 1 — Defining Desired Outcome & Boundaries:**
@@ -35,14 +36,13 @@
   - Keep `skills/supernature-scope/SKILL.md` compact (`~30–60` lines) and zero-coupled to `.planning/`.
   - Any companion reference file (e.g., `skills/supernature-scope/references/methods.md`) must pass all `docs/skill-review.md` §4 checks (zero personal/repo/harness leaks, zero `.planning/` coupling).
 - **Open Design Decisions:**
-  1. **Placement & Token Economy:** Inline compact domain-fit cues directly in `skills/supernature-scope/SKILL.md` (stays `<= 60` lines, single file) vs. add an on-demand companion reference `skills/supernature-scope/references/methods.md` (richer trade-off table, zero bloat in `SKILL.md`, vendored automatically by `supernature-sync`).
-  2. **Curated Method Subset:** Keep all 6+6 methods above or trim to a tighter 4+4 core set.
-  3. **Double Diamond Role:** Adopt Double Diamond's lightweight diverge->converge rhythm (*Discover->Define* in Round 1; *Develop->Deliver* in Round 2) as the overarching meta-flow of `supernature-scope` vs. list Double Diamond solely as one optional method in the catalog.
+  1. **Curated Method Subset:** Keep all 6+6 methods above or trim to a tighter 4+4 core set.
+  2. **Double Diamond Role:** Adopt Double Diamond's lightweight diverge->converge rhythm (*Discover->Define* in Round 1; *Develop->Deliver* in Round 2) as the overarching meta-flow of `supernature-scope` vs. list Double Diamond solely as one optional method in the catalog.
 
 ## Implementation Checklist
 
-1. Resolve Open Design Decisions 1–3 with the user (inline vs. `references/methods.md`, final curated method list, and Double Diamond role).
-2. Update `skills/supernature-scope/SKILL.md` (and create `skills/supernature-scope/references/methods.md` if chosen) around the two-round workflow (Round 1 Idea Interview -> Round 2 Informed Method Selection & Scope Elaboration, including optional two-plan split via the repo's generic planning workflow) and the curated Stage 1/Stage 2 method catalog with concise trade-offs.
+1. Resolve Open Design Decisions 1–2 with the user (final curated method list and Double Diamond role).
+2. Update `skills/supernature-scope/SKILL.md` and create `skills/supernature-scope/references/methods.md` around the two-round workflow (Round 1 Idea Interview -> Round 2 Informed Method Selection & Scope Elaboration, including optional two-plan split via the repo's generic planning workflow) and the curated Stage 1/Stage 2 method catalog with concise trade-offs.
 3. Run a Baseline-vs-Skill dry run per `docs/skill-review.md` §3 on two contrasting repo types (e.g., a CLI tool vs. a user-facing web workflow) to verify domain-appropriate method recommendations without over-prescribing.
 4. Doc-Sync `skills/supernature-sync/migration.md` (`## Unreleased`) and `README.md` if the skill summary changes (or record `No documentation affected` with rationale).
 5. Run all `docs/skill-review.md` §4 deterministic checks (`wc -lw`, leak grep, `.planning/` coupling grep, symlink check, `check_plan_index.py`, `unittest`) and commit implementation + Doc-Sync atomically.
@@ -56,4 +56,4 @@
 - `find .agents/skills -type l || true` returns empty.
 - `python3 skills/supernature-planning/scripts/check_plan_index.py --root .` exits `0` and `unittest` exits `0`.
 - `git status --short` is empty after commits.
-- Doc-Sync targets: `skills/supernature-scope/SKILL.md` (and optional `skills/supernature-scope/references/methods.md`), `skills/supernature-sync/migration.md`, `README.md` (if summary changes).
+- Doc-Sync targets: `skills/supernature-scope/SKILL.md`, `skills/supernature-scope/references/methods.md`, `skills/supernature-sync/migration.md`, `README.md` (if summary changes).
