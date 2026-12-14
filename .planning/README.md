@@ -9,7 +9,6 @@ High-level execution horizon for `supernature-skills` (goals, coarse dependencie
 Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 - **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
-- **Rename `supernature-sync` -> `supernature-setup` (`P37`):** Rename the catalog entry-point skill before `P18` publish and `P25` trigger unification.
 - **Staged Gap Remediation (`P29`):** Refine `supernature-sdlc` and `supernature-baseline` to suggest follow-up plans for audit gaps without `.planning/` coupling.
 - **Unified `AGENTS.md` Triggers (`P25`):** Evaluate and specify compact activation triggers across all 5 skills in `supernature-setup` Step 7 (prerequisite for `P22`).
 
@@ -48,4 +47,3 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P30](./P30-decide-baseline-section5-placement-in-agents-md.md) | Decide whether to embed `supernature-baseline` §5 standing session-hygiene rules in `AGENTS.md` or keep them in user-global rules only (deferred from `P12`). |
 | [P36](./P36-catalog-skill-review-round-2.md) | Deferred Round 2 periodic full-catalog review and compliance audit across all five `supernature-*` skills against `docs/skill-review.md` after real-world usage and `Now`/`Next` refinements. |
-| [P37](./P37-rename-supernature-sync-to-supernature-setup.md) | Rename `supernature-sync` to `supernature-setup` across `skills/`, `.agents/skills/`, docs, and open Plans, with `migration.md` notes. |
