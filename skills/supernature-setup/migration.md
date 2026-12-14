@@ -23,6 +23,7 @@ Any release (`X` or `Y`) may include an optional `#### Migration` block with num
 
 ### `supernature-baseline`
 - Separated explicit Bootstrap and Audit modes in §1 and sharpened §5 `Incremental verification` wording.
+- Restructured into two explicit top-level parts: Part 1 (Repository Contract) and Part 2 (Standing Session-Hygiene Rules).
 
 ### `supernature-setup`
 - Renamed from `supernature-sync` to reflect its role as the catalog's primary setup and update entry point.

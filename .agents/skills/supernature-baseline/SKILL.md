@@ -1,12 +1,12 @@
 ---
 name: supernature-baseline
 description: >-
-  Bootstrap and audit repository agent contracts (`AGENTS.md`, optional
-  `docs/AGENTS.md` and forwarding shims) alongside standing session-hygiene
-  rules (SSoT hierarchy, hard invariants, canonical commands, atomic writes,
-  incremental verification, minimal narration, and step tracking). Use when
-  bootstrapping a repository's agent rules or auditing an existing `AGENTS.md`
-  contract.
+  Establishes two baseline layers: (1) a repository `AGENTS.md` contract
+  (Bootstrap & Audit modes, SSoT hierarchy, hard invariants, canonical commands)
+  and (2) standing session-hygiene rules (global vs. repo placement, atomic
+  writes, incremental verification, minimal narration, and step tracking). Use
+  when bootstrapping a repository's agent rules or auditing an existing
+  `AGENTS.md` contract.
 ---
 
 # 📜 Repo-Local Baseline Skill Shim

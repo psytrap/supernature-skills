@@ -1,52 +1,45 @@
 ---
 name: supernature-baseline
 description: >-
-  Bootstrap and audit repository agent contracts (`AGENTS.md`, optional
-  `docs/AGENTS.md` and forwarding shims) alongside standing session-hygiene
-  rules (SSoT hierarchy, hard invariants, canonical commands, atomic writes,
-  incremental verification, minimal narration, and step tracking). Use when
-  bootstrapping a repository's agent rules or auditing an existing `AGENTS.md`
-  contract.
+  Establishes two baseline layers: (1) a repository `AGENTS.md` contract
+  (Bootstrap & Audit modes, SSoT hierarchy, hard invariants, canonical commands)
+  and (2) standing session-hygiene rules (global vs. repo placement, atomic
+  writes, incremental verification, minimal narration, and step tracking). Use
+  when bootstrapping a repository's agent rules or auditing an existing
+  `AGENTS.md` contract.
 ---
 
-# 📜 Agentic Baseline (Bootstrap & Audit)
+# 📜 Agentic Baseline: Repository Contract & Session Hygiene
 
-Establish compact, harness-agnostic repository contracts and standing execution-hygiene rules without duplicating rules across layers or files.
+Covers two distinct layers without duplicating rules across files: **(1) Repository `AGENTS.md` Contract** and **(2) Standing Session-Hygiene Rules**.
 
-## 🧭 1. Modes, Scope Placement & Contract Layout
+## 🏛️ Part 1 — Repository Contract (`AGENTS.md`)
 
-- **Bootstrap (Greenfield):** Confirm global-vs-repo placement below and author a new `AGENTS.md` covering §§1–5.
-- **Audit (Compliance Check):** Inspect an existing `AGENTS.md` against §§1–4 invariants (`<= 150` lines, SSoT hierarchy, hard invariants, canonical commands, zero duplication); report pass/fail gaps first and confirm remediation before editing.
+- **Bootstrap (Greenfield):** Author root `AGENTS.md` covering the contract below (and confirm Part 2 global-vs-repo placement).
+- **Audit (Compliance Check):** Inspect an existing `AGENTS.md` against the budget, SSoT, invariant, and command rules below; report pass/fail gaps first and confirm remediation before editing.
+- **Token Budget & Harness Shims:** Keep root `AGENTS.md` `<= 150` lines; move deep domain rules to `docs/AGENTS.md` (linked from root) only in complex repos. Add forwarding shims only when a harness requires one (e.g., `CLAUDE.md` containing `@AGENTS.md` for Claude Code); never duplicate prose rules.
 
-- **Global vs. Repo Split (Confirm with User):** Place universal session-hygiene habits in user-global rules for personal multi-repo workflows (preventing double-loading), or embed them in `AGENTS.md` when the repository must be self-contained for teammates, open-source contributors, or cloud agents. Never duplicate rules already loaded globally.
-- **Token Budget:** Keep root `AGENTS.md` `<= 150` lines; move deep domain rules to `docs/AGENTS.md` (linked from root `AGENTS.md`) only in complex repositories.
-- **Optional Harness Shims:** Add forwarding shims only when required by a specific harness (e.g., a minimal `CLAUDE.md` containing `@AGENTS.md` when using Claude Code); never duplicate prose rules across files.
-
-## 🎯 2. Ordered Source of Truth (SSoT)
-
+### 🎯 Ordered Source of Truth (SSoT)
 Document this conflict-resolution hierarchy in `AGENTS.md`—when artifacts disagree, surface the discrepancy and fix the stale side immediately:
-
 1. Empirical ground truth (normative external specs, wire/hardware traces, golden fixtures).
 2. Specification, architecture, and contract documentation.
 3. Active work-tracking artifacts (issues, tickets, plans).
 4. Implementation code and inline comments.
 
-## 🛡️ 3. Hard Repository Invariants
-
+### 🛡️ Hard Repository Invariants
 - **Non-destructive defaults:** Prefer read-only or dry-run paths; require explicit human confirmation before destructive filesystem, database, hardware, or remote mutations.
 - **Epistemic honesty:** Separate verified tool/command outputs from hypotheses; never fabricate test results, citations, or silent placeholders.
 - **Deterministic offline baseline:** Default test suites must pass offline with zero dependency on live credentials, external networks, dedicated hardware, or user-specific paths.
-- **Secrets & dependencies:** Never commit secrets, tokens, or personal home paths (document required variables in `.env.example` or a config table); link to existing repository dependency-policy docs if present, or state third-party dependency policy concisely inline (never duplicate prose policy across files).
+- **Secrets & dependencies:** Never commit secrets, tokens, or personal home paths (document required variables in `.env.example` or a config table); link to existing dependency-policy docs if present, or state third-party dependency policy concisely inline.
 
-## ⚙️ 4. Canonical Commands & Repo Hygiene
-
-- Expose concise runnable commands (or link to executable configs such as `Makefile`/`package.json` and existing project docs as SSoT) for: **Offline Unit Suite** (fast, every change), **Static/Lint**, **Build/Package**, and opt-in **Live/Integration** (explicitly gated behind an environment flag); never duplicate full setup or test-strategy prose documented elsewhere.
+### ⚙️ Canonical Commands & Repo Hygiene
+- Expose concise runnable commands (or link to `Makefile`/`package.json`/project docs as SSoT) for: **Offline Unit Suite** (fast, every change), **Static/Lint**, **Build/Package**, and opt-in **Live/Integration** (gated behind an environment flag); never duplicate full setup or test-strategy prose documented elsewhere.
 - Optionally define `5–10` core **Domain Glossary** terms to prevent synonym drift and designate one gitignored scratch directory (e.g., `output/` or `tmp/`).
 - If sandboxed/remote agents collaborate with a local workstation, document capability ownership and require self-contained handoff context.
 
-## ⚡ 5. Standing Session-Hygiene Rules
+## ⚡ Part 2 — Standing Session-Hygiene Rules
 
-Install these standing habits into global rules or `AGENTS.md` (per Section 1) so they stay active during normal coding sessions without triggering this bootstrap skill:
+Install these habits into **user-global rules** (personal multi-repo workflows, preventing double-loading) or **repo `AGENTS.md`** (self-contained team, OSS, or cloud repos)—confirm placement with the user and never duplicate rules already loaded globally:
 
 - **Atomic writes:** Keep edits small and surgical (`1` primary file/module per step; split large new modules before writing; prefer targeted edits over full rewrites).
 - **Incremental verification:** Run the narrowest deterministic test, syntax, or lint check with bounded output after each unit; fix `1` root cause per step; delegate only disjoint write scopes to subagents.
@@ -56,4 +49,4 @@ Install these standing habits into global rules or `AGENTS.md` (per Section 1) s
 
 ## 🔗 AGENTS.md Trigger
 
-No trigger line is required for bootstrap or audit (activates on demand via frontmatter `description`). When Section 5 standing session-hygiene rules are scoped to `AGENTS.md` per Section 1, place them inside the managed `AGENTS.md` block (`<!-- supernature-skills:start -->` ... `<!-- supernature-skills:end -->`).
+No trigger line is required for bootstrap or audit (activates on demand via frontmatter `description`). When Part 2 standing session-hygiene rules are scoped to `AGENTS.md`, place them inside the managed `AGENTS.md` block (`<!-- supernature-skills:start -->` ... `<!-- supernature-skills:end -->`).
