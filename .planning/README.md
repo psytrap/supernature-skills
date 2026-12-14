@@ -9,7 +9,6 @@ High-level execution horizon for `supernature-skills` (goals, coarse dependencie
 Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 - **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
-- **Harmonized Method-Differentiation Review (`P27`):** All sub-plans (`P32`, `P33`, `P34`, `P35`) completed and archived; `P27` is ready for final sign-off/archival.
 - **Staged Gap Remediation (`P29`):** Refine `supernature-sdlc` and `supernature-baseline` to suggest follow-up plans for audit gaps without `.planning/` coupling.
 - **Unified `AGENTS.md` Triggers (`P25`):** Evaluate and specify compact activation triggers across all 5 skills in `supernature-sync` Step 7 (prerequisite for `P22`).
 
@@ -17,8 +16,8 @@ Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
 
 Goal: empirically validate the stabilized 5-skill catalog and finish self-adoption in this repository.
 
-- **Trigger & Boundary Precision Matrix (`P22`):** Depends on `P25` and `P27` settling trigger and terminology wording.
-- **End-to-End Lifecycle Walkthrough (`P21`):** Depends on `P25`, `P27`, `P29` (and ideally `P18` to exercise the live GitHub bootstrap prompt).
+- **Trigger & Boundary Precision Matrix (`P22`):** Depends on `P25` settling trigger wording (`P27` completed).
+- **End-to-End Lifecycle Walkthrough (`P21`):** Depends on `P25`, `P29` (`P27` completed; ideally after `P18` to exercise the live GitHub bootstrap prompt).
 - **SDLC Adoption in `docs/` (`P28`):** Map all 5 SDLC aspects to existing docs with `N/A` rationales and explicit Security gap notice (independent of `P21`/`P22`).
 - **`AGENTS.md` §5 Placement (`P30`):** Decide whether to embed `supernature-baseline` §5 standing session-hygiene rules in `AGENTS.md` after `P25` settles the managed block shape.
 
@@ -43,7 +42,6 @@ Open project Plans under `.planning/`. Completed Plans are moved to `.planning/a
 | [P22](./P22-trigger-and-boundary-precision-testing.md) | Run a near-miss and false-positive prompt matrix across all four `supernature-*` skills to verify trigger precision and sibling boundaries. |
 | [P23](./P23-secondary-harness-and-sonnet-smoke-check.md) | Run a token-frugal 2-prompt portability smoke check (plan-first stop gate + sync drift gate) on Claude Sonnet and/or a secondary harness. |
 | [P25](./P25-evaluate-unified-skill-activation-triggers.md) | Evaluate and specify unified, compact `AGENTS.md` activation triggers across all `supernature-*` skills inside the `supernature-sync` managed block. |
-| [P27](./P27-review-skills-for-method-differentiation.md) | Master plan coordinating a harmonized method-differentiation review & rework across `docs/skill-review.md` and all five `supernature-*` skills (Phase 1: `P32`; Phase 2: per-skill sub-plans). |
 | [P28](./P28-adopt-supernature-sdlc-in-docs.md) | Adopt `supernature-sdlc` in `docs/` (5-aspect SSoT mapping, explicit `N/A` rationales, and explicit Security gap notice). |
 | [P29](./P29-refine-sdlc-suggest-plans-for-missing-docs.md) | Refine `supernature-sdlc` and `supernature-baseline` to suggest creating follow-up plans (generically, without `.planning/` coupling) when audits uncover missing docs or contract gaps. |
 | [P30](./P30-decide-baseline-section5-placement-in-agents-md.md) | Decide whether to embed `supernature-baseline` §5 standing session-hygiene rules in `AGENTS.md` or keep them in user-global rules only (deferred from `P12`). |
