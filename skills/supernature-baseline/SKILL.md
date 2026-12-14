@@ -4,15 +4,19 @@ description: >-
   Bootstrap and audit repository agent contracts (`AGENTS.md`, optional
   `docs/AGENTS.md` and forwarding shims) alongside standing session-hygiene
   rules (SSoT hierarchy, hard invariants, canonical commands, atomic writes,
-  incremental checks, minimal narration, and step tracking). Use when setting
-  up a repository's agent rules or auditing an existing `AGENTS.md` contract.
+  incremental verification, minimal narration, and step tracking). Use when
+  bootstrapping a repository's agent rules or auditing an existing `AGENTS.md`
+  contract.
 ---
 
 # 📜 Agentic Baseline (Bootstrap & Audit)
 
 Establish compact, harness-agnostic repository contracts and standing execution-hygiene rules without duplicating rules across layers or files.
 
-## 🧭 1. Scope Placement & Contract Layout
+## 🧭 1. Modes, Scope Placement & Contract Layout
+
+- **Bootstrap (Greenfield):** Confirm global-vs-repo placement below and author a new `AGENTS.md` covering §§1–5.
+- **Audit (Compliance Check):** Inspect an existing `AGENTS.md` against §§1–4 invariants (`<= 150` lines, SSoT hierarchy, hard invariants, canonical commands, zero duplication); report pass/fail gaps first and confirm remediation before editing.
 
 - **Global vs. Repo Split (Confirm with User):** Place universal session-hygiene habits in user-global rules for personal multi-repo workflows (preventing double-loading), or embed them in `AGENTS.md` when the repository must be self-contained for teammates, open-source contributors, or cloud agents. Never duplicate rules already loaded globally.
 - **Token Budget:** Keep root `AGENTS.md` `<= 150` lines; move deep domain rules to `docs/AGENTS.md` (linked from root `AGENTS.md`) only in complex repositories.
@@ -45,7 +49,7 @@ Document this conflict-resolution hierarchy in `AGENTS.md`—when artifacts disa
 Install these standing habits into global rules or `AGENTS.md` (per Section 1) so they stay active during normal coding sessions without triggering this bootstrap skill:
 
 - **Atomic writes:** Keep edits small and surgical (`1` primary file/module per step; split large new modules before writing; prefer targeted edits over full rewrites).
-- **Incremental checks:** Run the narrowest relevant verification check (single test, syntax, or linter) with bounded output after each unit; fix `1` root cause per step; delegate only disjoint write scopes to subagents.
+- **Incremental verification:** Run the narrowest deterministic test, syntax, or lint check with bounded output after each unit; fix `1` root cause per step; delegate only disjoint write scopes to subagents.
 - **Minimal narration & resume:** Cap pre-tool narration to `1` sentence; cite file paths and symbols instead of pasting code just written or immediately re-reading a file after a successful edit; on interruption, resume at the next incomplete unit with zero recap.
 - **Progress tracking (`3+` steps):** Track tasks with `3+` distinct steps using the harness's native progress tool if available, or a compact `3–8` item checklist (skip for Q&A, lookups, and trivial edits); resolve every item before finishing.
 - **Subagent summary caps:** Cap subagent handoffs to concise verified findings (`<= ~200` tokens), never raw logs.
