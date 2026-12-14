@@ -4,11 +4,11 @@
 
 High-level execution horizon for `supernature-skills` (goals, coarse dependencies, and bare Plan IDs).
 
-### 🟢 Now — Skill Polish & Public Release
+### 🟢 Now — Public Release
 
-Goal: finalize skill prose/triggers and publish `supernature-skills` to GitHub.
+Goal: publish `supernature-skills` to GitHub (`psytrap/supernature-skills`).
 
-- **Publish to GitHub (`P18`):** Unblocked (`P17` audit passed, `v0.1` tagged in `P20`). Can ship `v0.1` immediately or right after the `Now` skill refinements below.
+- **Publish to GitHub (`P18`):** Ready (`P17` privacy audit passed; all skill refinements completed; `v0.1` tagged in `P20`, with `## Unreleased` changes ready to cut as `v0.2` on publish if desired).
 
 ### 🟡 Next — Validation & Repo Self-Adoption
 
