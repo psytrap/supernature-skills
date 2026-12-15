@@ -11,3 +11,4 @@ Active stateless plans (`P<NN>-<slug>.md`, `1:1` with this table). Completed pla
 | [P05](./P05-first-class-external-trackers.md) | Surface external trackers (GitHub Issues, Jira, Linear, etc.) as a peer option alongside .planning/ and PLAN.md without team-only bias. |
 | [P06](./P06-method-agnostic-work-breakdown-and-deferral.md) | Replace vertical-slicing dogma with bounded verifiable increments, explain rationale, and allow deferring initial work breakdown. |
 | [P07](./P07-simple-cold-session-pickup.md) | Add simple portable cold-session pickup (bare /from-scratch or "what's next?" status brief + persisted increment handover). |
+| [P08](./P08-refine-decision-and-plan-mutation-gates.md) | Tighten Human Decision Gates so critiques stay read-only and plans/tickets are never rewritten or scope-expanded without explicit approval. |
