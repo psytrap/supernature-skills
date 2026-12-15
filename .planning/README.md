@@ -10,3 +10,4 @@ Active stateless plans (`P<NN>-<slug>.md`, `1:1` with this table). Completed pla
 | [P04](./P04-add-method-catalog.md) | Add an on-demand progressive method catalog (references/methods.md) covering framing, slicing, verification/staging, and tracking trade-offs. |
 | [P05](./P05-first-class-external-trackers.md) | Surface external trackers (GitHub Issues, Jira, Linear, etc.) as a peer option alongside .planning/ and PLAN.md without team-only bias. |
 | [P06](./P06-explain-and-allow-deferring-initial-slices.md) | Explain why Stage 3 proposes vertical slices and offer an explicit option to defer slicing to iterative development. |
+| [P07](./P07-simple-cold-session-pickup.md) | Add simple portable cold-session pickup (bare /from-scratch or "what's next?" status brief + persisted slice handover). |
