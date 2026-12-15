@@ -16,7 +16,6 @@ FORBIDDEN_SKILL_TOKENS = (
     "/home/",
     "/Users/",
     "supernature",
-    ".planning",
     "check_plan_index",
     "<!-- ",
     "update_steps",

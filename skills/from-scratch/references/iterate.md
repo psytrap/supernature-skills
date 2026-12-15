@@ -11,7 +11,7 @@ Execute non-trivial changes through a four-step loop adapting to the repository'
 ## 📋 Step 2 — Inspect, Plan & Human Approval Gate
 
 - Inspect real target modules, interfaces, and test harnesses first (never plan against guessed paths or signatures).
-- Record or present a concise change plan in **the project's chosen tracking format** (e.g., rolling `PLAN.md`, repo plan directory, issue/ADR note, or inline brief if the repo tracks none) covering four essentials:
+- Record or present a concise change plan in **the project's chosen tracking format** (`.planning/P<NN>-<slug>.md` stateless and registered `1:1` in `.planning/README.md`, rolling `PLAN.md`, issue/ADR note, or inline brief) covering four essentials:
   1. **Outcome & Cut-Line:** Observable behavior change and explicit non-goals for this increment.
   2. **Design, Invariants & Trade-Offs:** Affected boundaries/interfaces, state/error invariants, failure modes, and key alternatives if non-obvious.
   3. **Ordered Atomic Steps:** Small, cohesive file/module steps that keep the codebase verifiable at each boundary.
@@ -31,5 +31,5 @@ Execute non-trivial changes through a four-step loop adapting to the repository'
 
 - Run the full relevant verification suite from `AGENTS.md` and report verified outputs honestly (noting any gated live check not run).
 - **Sync Enduring Truth:** Update affected specs, `README.md`, architecture notes, or `AGENTS.md` commands in the same increment without paraphrasing code.
-- **Prune Hot Context:** Retire, check off, or archive completed transient plan state per the project's tracking convention so stale plans never accumulate in active agent context.
+- **Prune Hot Context:** Retire, check off, or archive completed transient plan state per the project's tracking convention so stale plans never accumulate in active agent context. When `.planning/` is used, move completed plans to `.planning/archive/` (if archiving is enabled) or delete them, remove closed entries from `.planning/README.md` (`1:1` open-file parity, zero archive links), and sync any opt-in `## Roadmap` section.
 - Leave a clean, commit-ready state (committing atomically when requested or per repo convention) and state verified results plus any newly surfaced follow-up slice.

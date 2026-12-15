@@ -15,7 +15,7 @@ Method-agnostic software project initiation, framing, iterative planning, verifi
 
 - **🛡️ Layer 1 — Always-Active Invariants ([SKILL.md](./skills/from-scratch/SKILL.md)):** Externalized SSoT, compact context economy, human decision gates, atomic empirically grounded execution, and co-evolving truth sync.
 - **🔄 Layer 2 — Progressive Flows (Loaded Only When Active):**
-  - [initiate.md](./skills/from-scratch/references/initiate.md) (`0 -> 1`): Problem/non-goal framing, proportional human-gated foundation selection across 4 adaptive axes, lean anchor bootstrap, and initial vertical slices.
+  - [initiate.md](./skills/from-scratch/references/initiate.md) (`0 -> 1`): Problem/non-goal framing, proportional human-gated foundation selection across 4 adaptive axes (including inline plans, rolling `PLAN.md`, `.planning/` with optional `archive/` and `## Roadmap`, or external trackers + ADRs), lean anchor bootstrap, and initial vertical slices.
   - [iterate.md](./skills/from-scratch/references/iterate.md) (`1 -> N`): Slice carving against non-goals, human-gated planning in the repo's chosen format, reproducer/test-grounded atomic loop, truth sync, and context pruning.
   - [align.md](./skills/from-scratch/references/align.md) (Audit): Read-only reality mapping and proportional remediation for existing or drifting repositories.
 

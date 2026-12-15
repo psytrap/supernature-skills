@@ -15,13 +15,17 @@ Guide a project from raw idea or unframed repo to lean, build-ready foundations 
 ## ⚙️ Stage 2 — Proportional Method & Foundation Selection (Human Gate)
 
 - Match engineering ceremony to Stage 1's appetite:
-  - *Small / crisp scope:* Propose **1 lean baseline** directly for quick confirmation (zero extra directories).
+  - *Small / crisp scope:* Propose **1 lean baseline** directly for quick confirmation (zero extra directories, while still letting the user opt into `.planning/` if preferred).
   - *Complex / stateful / high-risk scope:* Present **2–3 contrasting options with concise trade-offs** per relevant axis below and confirm user choices:
 
 1. **Scope & Architecture Capture:** Where boundaries, external contracts/I/O, and structural decisions live (e.g., `README.md` sections, contract/spec docs, ADRs/RFCs, story/journey slices).
 2. **Deterministic Verification Strategy:** How an agent proves correctness offline by default (unit/contract suites, golden fixtures, property/invariant checks, CLI smoke checks, static/lint gates, plus explicit gating for live external integrations) and human review expectations.
 3. **Domain-Critical Risk & Operational Boundaries:** Address only concerns material to this system (e.g., auth/threat boundaries & secret handling for networked systems; state migrations/rollback for persistent data; versioning/CI/release gates for published packages; resource/determinism bounds for systems code) — explicitly noting intentionally deferred areas instead of generating boilerplate for irrelevant ones.
-4. **Iteration & Plan Tracking Convention:** Where active increments and change plans live without bloating hot context (e.g., a rolling `PLAN.md` pruned on completion, numbered plan files with archival, issue IDs + concise design notes, or milestone checklists).
+4. **Iteration & Plan Tracking Convention:** Choose how active plans live in-repo without bloating hot context:
+   - **Inline / Ephemeral:** Approved in chat, outcomes synced straight to docs (zero tracking files; best for tiny utilities or spikes).
+   - **Rolling `PLAN.md`:** Single root file holding only active/upcoming slices; delete completed items on close (best for small single-stream repos).
+   - **Structured `.planning/` Directory:** Flat `.planning/README.md` table (`1:1` with open `P<NN>-<slug>.md` files, zero `Status:`/`Progress:` lines inside open plans), **optional `.planning/archive/`** (move finished plans to `archive/`, e.g. `<YYYY>-W<NN>/`, or delete on completion — confirm with user), and **optional top `## Roadmap`** in `.planning/README.md` (`Now`/`Next`/`Later` or milestones citing bare `` `P<NN>` `` IDs rather than relative links that break on archival) (best for multi-slice or architectural projects).
+   - **External Issue Tracker + Repo ADRs:** Tracker IDs (GitHub/Linear/Jira) paired with concise in-repo ADRs/RFCs for enduring decisions (best for team repos with existing trackers).
 
 ## 🚀 Stage 3 — Lean Anchor Bootstrap & Initial Vertical Slices
 

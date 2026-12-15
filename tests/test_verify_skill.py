@@ -119,21 +119,26 @@ class VerifySkillTest(unittest.TestCase):
             shutil.rmtree(root_long)
 
     def test_dogma_and_hygiene_leaks_fail(self):
-        root = make_repo(
+        root_ok = make_repo(refs={"initiate.md": "# Init\nOptional `.planning/` directory.\n"})
+        root_bad = make_repo(
             refs={
-                "initiate.md": "# Init\nUse .planning/ and supernature and /home/user and update_steps.\n",
+                "initiate.md": "# Init\nUse check_plan_index and supernature and /home/user and update_steps.\n",
             }
         )
         try:
-            rc, errors = vs.verify_skill(root, run_tests=False)
+            rc_ok, errors_ok = vs.verify_skill(root_ok, run_tests=False)
+            self.assertEqual(rc_ok, 0, errors_ok)
+
+            rc, errors = vs.verify_skill(root_bad, run_tests=False)
             self.assertEqual(rc, 1)
             joined = "\n".join(errors)
-            self.assertIn("forbidden '.planning'", joined)
+            self.assertIn("forbidden 'check_plan_index'", joined)
             self.assertIn("forbidden 'supernature'", joined)
             self.assertIn("forbidden '/home/'", joined)
             self.assertIn("forbidden 'update_steps'", joined)
         finally:
-            shutil.rmtree(root)
+            shutil.rmtree(root_ok)
+            shutil.rmtree(root_bad)
 
     def test_symlink_and_shim_drift_fail(self):
         root = make_repo(
