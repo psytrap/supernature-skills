@@ -6,7 +6,8 @@ When artifacts disagree, surface the conflict and fix the stale side immediately
 
 1. Deterministic checks (`python3 scripts/verify_skill.py --root .`) and empirical validation outputs.
 2. Enduring design & contract docs ([README.md](./README.md), [docs/design-and-validation.md](./docs/design-and-validation.md)).
-3. Product skill & references ([skills/from-scratch/](./skills/from-scratch/)) and repo-local shim ([.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md)).
+3. Active change plans ([.planning/README.md](./.planning/README.md) and `.planning/P<NN>-*.md`).
+4. Product skill & references ([skills/from-scratch/](./skills/from-scratch/)) and repo-local shim ([.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md)).
 
 ## 🛡️ Hard Invariants
 
@@ -22,4 +23,5 @@ When artifacts disagree, surface the conflict and fix the stale side immediately
 
 ## ⚡ Iteration Discipline
 
-Follow [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md): atomic edits (`1` cohesive unit per step), narrowest deterministic verification after each edit, co-evolving doc sync, and concise `1`-sentence pre-tool narration citing paths.
+- **Plan Tracking & Human Gate:** For multi-file or behavioral changes, create a stateless `.planning/P<NN>-<slug>.md` plan registered `1:1` in [.planning/README.md](./.planning/README.md) and **wait for explicit human approval** before executing; delete the completed plan file and its table row on close (no `archive/`, no `Roadmap`). Trivial single-file fixes use the fast-path.
+- **Execution:** Follow [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md): atomic edits (`1` cohesive unit per step), narrowest deterministic verification after each edit, co-evolving doc sync, and concise `1`-sentence pre-tool narration citing paths.

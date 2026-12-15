@@ -12,6 +12,11 @@ MAX_REF_LINES = 90
 MAX_AGENTS_LINES = 100
 ALLOWED_FM_KEYS = {"name", "description"}
 REF_LINK_RE = re.compile(r"\((?:\./)?references/([a-z0-9-]+\.md)\)")
+PLAN_FILENAME_RE = re.compile(r"^P\d+-[a-z0-9][a-z0-9-]*\.md$")
+CANDIDATE_PLAN_RE = re.compile(r"^p(?:\d|[._-]).*\.md$", re.IGNORECASE)
+PLAN_INDEX_LINK_RE = re.compile(r"\[[^\]]+\]\((?:\./)?(P\d+-[^)/]+\.md)\)")
+PLAN_ARCHIVE_LINK_RE = re.compile(r"\[[^\]]+\]\((?:\./)?archive/[^)]+\)")
+PLAN_STATUS_LINE_RE = re.compile(r"^\s*[-*]?\s*\**(status|progress)\**\s*:", re.IGNORECASE)
 FORBIDDEN_SKILL_TOKENS = (
     "/home/",
     "/Users/",
@@ -106,6 +111,61 @@ def read_text_safe(path: str) -> str | None:
             return f.read()
     except (UnicodeDecodeError, OSError):
         return None
+
+
+def check_planning(root: str) -> list[str]:
+    """Verify `.planning/README.md` 1:1 stateless parity and enforce no `archive/`."""
+    errors: list[str] = []
+    pdir = os.path.join(root, ".planning")
+    index_path = os.path.join(pdir, "README.md")
+    if not os.path.isfile(index_path):
+        errors.append("MISSING FILE: .planning/README.md")
+        return errors
+
+    if os.path.exists(os.path.join(pdir, "archive")):
+        errors.append("FORBIDDEN ARCHIVE: .planning/archive/ disabled in this repository")
+
+    plans: dict[str, str] = {}
+    for fname in sorted(os.listdir(pdir)):
+        if fname == "README.md":
+            continue
+        full = os.path.join(pdir, fname)
+        if not os.path.isfile(full):
+            continue
+        if PLAN_FILENAME_RE.match(fname):
+            plans[fname] = full
+        elif CANDIDATE_PLAN_RE.match(fname):
+            errors.append(f"MALFORMED PLAN FILENAME: {fname} in .planning/ (expected P<NN>-<slug>.md)")
+
+    index_text = read_text_safe(index_path)
+    if index_text is None:
+        errors.append("UNREADABLE FILE: .planning/README.md")
+        return errors
+
+    counts: dict[str, int] = {}
+    for fname in PLAN_INDEX_LINK_RE.findall(index_text):
+        counts[fname] = counts.get(fname, 0) + 1
+
+    for fname in sorted(plans):
+        if fname not in counts:
+            errors.append(f"MISSING FROM INDEX: {fname} missing from .planning/README.md")
+    for fname, count in sorted(counts.items()):
+        if fname not in plans:
+            errors.append(f"STALE INDEX ENTRY: .planning/README.md references missing {fname}")
+        if count > 1:
+            errors.append(f"DUPLICATE INDEX ENTRY: {fname} appears {count} times in .planning/README.md")
+    for arc in PLAN_ARCHIVE_LINK_RE.findall(index_text):
+        errors.append(f"FORBIDDEN ARCHIVE ENTRY: .planning/README.md links to {arc}")
+
+    for fname, path in sorted(plans.items()):
+        ptext = read_text_safe(path)
+        if ptext is None:
+            errors.append(f"UNREADABLE FILE: .planning/{fname}")
+            continue
+        for lineno, raw in enumerate(ptext.splitlines(), 1):
+            if PLAN_STATUS_LINE_RE.match(raw):
+                errors.append(f"FORBIDDEN STATUS METADATA: .planning/{fname}:{lineno}: {raw.strip()}")
+    return errors
 
 
 def verify_skill(root: str, run_tests: bool = True) -> tuple[int, list[str]]:
@@ -231,7 +291,10 @@ def verify_skill(root: str, run_tests: bool = True) -> tuple[int, list[str]]:
             if expected_link not in sbody:
                 errors.append(f"SHIM TARGET: .agents/skills/from-scratch/SKILL.md missing link to {expected_link}")
 
-    # 6. Offline unittest suites
+    # 6. .planning/ 1:1 stateless parity (no archive/)
+    errors.extend(check_planning(root))
+
+    # 7. Offline unittest suites
     if run_tests:
         tests_dir = os.path.join(root, "tests")
         if os.path.isdir(tests_dir):

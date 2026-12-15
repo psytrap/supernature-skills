@@ -30,6 +30,8 @@ def make_repo(
     shim_md=None,
     agents_md="# Rules\n\nCompact.\n",
     readme_md="# from-scratch\n",
+    planning_readme="# Open Plans\n\n| Plan | Summary |\n| :--- | :--- |\n",
+    planning_files=None,
 ) -> str:
     """Build a minimal valid `from-scratch` repository fixture in a temp directory."""
     root = tempfile.mkdtemp(prefix="verify-skill-test-")
@@ -52,6 +54,10 @@ def make_repo(
     )
     write(os.path.join(root, "AGENTS.md"), agents_md)
     write(os.path.join(root, "README.md"), readme_md)
+    write(os.path.join(root, ".planning", "README.md"), planning_readme)
+    if planning_files:
+        for fname, body in planning_files.items():
+            write(os.path.join(root, ".planning", fname), body)
     return root
 
 
@@ -156,6 +162,42 @@ class VerifySkillTest(unittest.TestCase):
             self.assertIn("SHIM PARITY", joined)
         finally:
             shutil.rmtree(root)
+
+    def test_planning_parity_statelessness_and_no_archive(self):
+        root_ok = make_repo(
+            planning_readme="# Open Plans\n\n| Plan | Summary |\n| :--- | :--- |\n| [P01](./P01-sample.md) | Sample |\n",
+            planning_files={"P01-sample.md": "# P01\n\n## Context\n\nSample.\n"},
+        )
+        root_unindexed = make_repo(planning_files={"P01-sample.md": "# P01\n"})
+        root_stale = make_repo(
+            planning_readme="# Open Plans\n\n| [P99](./P99-ghost.md) | Ghost |\n",
+        )
+        root_status = make_repo(
+            planning_readme="# Open Plans\n\n| [P01](./P01-sample.md) | Sample |\n",
+            planning_files={"P01-sample.md": "# P01\nStatus: In Progress\n"},
+        )
+        root_malformed = make_repo(planning_files={"P1_Bad.md": "# Bad\n"})
+        root_archive = make_repo()
+        try:
+            os.makedirs(os.path.join(root_archive, ".planning", "archive"))
+
+            rc_ok, err_ok = vs.verify_skill(root_ok, run_tests=False)
+            self.assertEqual(rc_ok, 0, err_ok)
+
+            for root_bad, expected in [
+                (root_unindexed, "MISSING FROM INDEX"),
+                (root_stale, "STALE INDEX ENTRY"),
+                (root_status, "FORBIDDEN STATUS METADATA"),
+                (root_malformed, "MALFORMED PLAN FILENAME"),
+                (root_archive, "FORBIDDEN ARCHIVE"),
+            ]:
+                with self.subTest(expected=expected):
+                    rc, errors = vs.verify_skill(root_bad, run_tests=False)
+                    self.assertEqual(rc, 1)
+                    self.assertTrue(any(expected in e for e in errors), errors)
+        finally:
+            for d in (root_ok, root_unindexed, root_stale, root_status, root_malformed, root_archive):
+                shutil.rmtree(d)
 
     def test_cli_help_exits_zero(self):
         cp = subprocess.run([sys.executable, SCRIPT_PATH, "--help"], capture_output=True, text=True, check=False)

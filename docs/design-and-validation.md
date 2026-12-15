@@ -26,7 +26,8 @@ python3 scripts/verify_skill.py --root .
 2. `1:1` reference integrity (zero broken links, zero orphan `references/*.md` files, each `<= 90` lines).
 3. Zero method-dogma leaks, personal home paths, managed HTML markers, or harness-specific tool names across `skills/` and `.agents/`.
 4. Zero symlinks under `.agents/` and exact `1:1` frontmatter parity + forwarding link in `.agents/skills/from-scratch/SKILL.md`.
-5. All offline unit tests in `tests/test_*.py` passing.
+5. `.planning/README.md` `1:1` stateless open-plan parity (and absence of `archive/` or `Status:`/`Progress:` metadata).
+6. All offline unit tests in `tests/test_*.py` passing.
 
 ## 🧪 Empirical Baseline-vs-Skill Validation
 

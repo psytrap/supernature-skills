@@ -41,6 +41,7 @@ To inspect upstream changes before replacing an existing copy, run `diff -ru /tm
 - [skills/from-scratch/references/align.md](./skills/from-scratch/references/align.md) — Flow C: repository audit and re-alignment.
 - [.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md) — Repo-local forwarding shim (`1:1` frontmatter parity).
 - [docs/design-and-validation.md](./docs/design-and-validation.md) — Architectural rationale, context budgets, and validation protocol.
+- [.planning/README.md](./.planning/README.md) — Flat 1:1 index of active change plans (deleted on completion).
 - [scripts/verify_skill.py](./scripts/verify_skill.py) & [tests/test_verify_skill.py](./tests/test_verify_skill.py) — Deterministic verifier and offline test suite.
 - [AGENTS.md](./AGENTS.md) — Repository rules and canonical commands.
 - [LICENSE](./LICENSE) — Beerware License (Revision 42).
