@@ -15,7 +15,7 @@ Execute non-trivial changes through a four-step loop adapting to the repository'
   1. **Outcome & Cut-Line:** Observable behavior change and explicit non-goals for this increment.
   2. **Design, Invariants & Trade-Offs:** Affected boundaries/interfaces, state/error invariants, failure modes, and key alternatives if non-obvious.
   3. **Ordered Atomic Steps:** Small, cohesive file/module steps that keep the codebase verifiable at each boundary.
-  4. **Verification & Truth-Sync Targets:** Exact deterministic checks/tests (including new failing-first tests or reproducers) and exact docs/contracts to sync.
+  4. **Verification & Truth-Sync Targets:** Exact checks across affected layers (unit + unmocked integration/E2E tests or reproducers to add/run) and exact docs/contracts to sync.
 - **Hard Stop Gate:** Authoring or revising a plan **never** authorizes implementation. Wait for an explicit human trigger to execute.
 
 ## ⚡ Step 3 — Atomic Build & Empirical Verification Loop
@@ -29,7 +29,7 @@ Execute non-trivial changes through a four-step loop adapting to the repository'
 
 ## 🔄 Step 4 — Truth Sync, Context Pruning & Close
 
-- Run the full relevant verification suite from `AGENTS.md` and report verified outputs honestly (noting any gated live check not run).
+- Run the full offline multi-tier verification suite (static/lint, unit, and unmocked integration/E2E) from `AGENTS.md` and report verified outputs honestly (noting any gated live check not run).
 - **Sync Enduring Truth:** Update affected specs, `README.md`, architecture notes, or `AGENTS.md` commands in the same increment without paraphrasing code.
 - **Prune Hot Context:** Retire, check off, or archive completed transient plan state per the project's tracking convention so stale plans never accumulate in active agent context. When `.planning/` is used, move completed plans to `.planning/archive/` (if archiving is enabled) or delete them, remove closed entries from `.planning/README.md` (`1:1` open-file parity, zero archive links), and sync any opt-in `## Roadmap` section.
 - Leave a clean, commit-ready state (committing atomically when requested or per repo convention) and state verified results plus any newly surfaced follow-up slice.

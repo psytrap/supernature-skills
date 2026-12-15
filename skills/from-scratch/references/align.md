@@ -12,7 +12,7 @@ Bring an existing or drifting codebase into alignment with AI agent constraints 
 - **SSoT & Drift:** Contradictions or duplicated rule/setup prose across docs, `AGENTS.md`, configs, and code.
 - **Boundary Clarity:** Missing or vague project purpose and explicit non-goals that force fresh agent sessions to guess scope.
 - **Context Economy:** Bloated always-on `AGENTS.md` (`> ~100` lines), dead docs, or unpruned completed plans polluting hot context; when `.planning/` is present, check for orphaned/completed open plans, `README.md` index drift, archive links in the open index, or stale `Status:`/`Progress:` metadata.
-- **Deterministic Verification:** Missing, broken, or network/secret-coupled default test and check commands.
+- **Multi-Tier Verification:** Missing, broken, mocked-only (lacking unmocked integration/E2E boundary coverage), or network/secret-coupled default test and check commands.
 - **Domain Risk Gaps:** Unbounded material risks for this specific domain (e.g., secret/auth boundaries, migrations, release checks) lacking either guardrails or explicit deferral.
 
 ## 🎯 Step 3 — Proportional Remediation Plan (Human Gate)

@@ -19,7 +19,7 @@ Guide a project from raw idea or unframed repo to lean, build-ready foundations 
   - *Complex / stateful / high-risk scope:* Present **2–3 contrasting options with concise trade-offs** per relevant axis below and confirm user choices:
 
 1. **Scope & Architecture Capture:** Where boundaries, external contracts/I/O, and structural decisions live (e.g., `README.md` sections, contract/spec docs, ADRs/RFCs, story/journey slices).
-2. **Deterministic Verification Strategy:** How an agent proves correctness offline by default (unit/contract suites, golden fixtures, property/invariant checks, CLI smoke checks, static/lint gates, plus explicit gating for live external integrations) and human review expectations.
+2. **Multi-Tier Verification Strategy:** Define proportional automated layers — static/type/lint + fast isolated unit/property checks, unmocked integration and offline end-to-end/CLI/contract checks across real boundaries (never mocked-only), and explicit flag gating for live external services/hardware — kept distinct from human code review.
 3. **Domain-Critical Risk & Operational Boundaries:** Address only concerns material to this system (e.g., auth/threat boundaries & secret handling for networked systems; state migrations/rollback for persistent data; versioning/CI/release gates for published packages; resource/determinism bounds for systems code) — explicitly noting intentionally deferred areas instead of generating boilerplate for irrelevant ones.
 4. **Iteration & Plan Tracking Convention:** Choose how active plans live in-repo without bloating hot context:
    - **Inline / Ephemeral:** Approved in chat, outcomes synced straight to docs (zero tracking files; best for tiny utilities or spikes).
@@ -35,6 +35,6 @@ Guide a project from raw idea or unframed repo to lean, build-ready foundations 
   - **Always-On Agent Contract (`AGENTS.md`, `<= ~100` lines; add a thin `@AGENTS.md` shim such as `CLAUDE.md` only if a target harness requires it):**
     1. Ordered SSoT map pointing to this repo's real files and configs.
     2. Hard safety, secret-hygiene, offline-test, and domain invariants.
-    3. Exact runnable commands (build, offline verify, lint/typecheck, gated live tests) or direct task-runner link.
+    3. Exact runnable commands per verification layer (static/lint, fast unit, offline integration/E2E, gated live checks) or direct task-runner link.
     4. The repo's chosen plan-approval and truth-sync loop.
 - **Initial Vertical Slices:** Decompose initial work into `1–5` ordered, end-to-end vertical increments (`1` slice suffices for minimal single-purpose utilities; larger scopes start with a walking skeleton or highest-risk assumption test, each with clear in/out cut-lines and acceptance signals). Confirm slice order with the user and **stop** until asked to execute Slice 1.

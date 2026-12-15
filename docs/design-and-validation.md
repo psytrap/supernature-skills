@@ -5,7 +5,7 @@ Documents why `from-scratch` enforces AI agent constraints instead of fixed meth
 ## 🎯 Why Invariants vs. Methods
 
 - **Failure Mode of Rigid Templates:** Imposing one planning schema, five fixed documentation files, or a 13-framework menu confuses *agent constraints* with *project methodology*. Small utilities get buried in ceremony; complex services hit artificial boundaries.
-- **Adaptive Alternative:** Enforce five structural LLM invariants unconditionally (externalized SSoT, context economy, human decision gates, atomic empirically grounded steps, co-evolving truth sync) while letting each project select methods proportional to its scale, domain, and risk.
+- **Adaptive Alternative:** Enforce five structural LLM invariants unconditionally (externalized SSoT, context economy, human decision gates, atomic multi-tier empirical verification, co-evolving truth sync) while letting each project select methods proportional to its scale, domain, and risk.
 
 ## 📐 Progressive Context Budgets
 
