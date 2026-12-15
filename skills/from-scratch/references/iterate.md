@@ -29,7 +29,7 @@ Execute non-trivial changes through a four-step loop adapting to the repository'
 
 ## 🔄 Step 4 — Truth Sync, Context Pruning & Close
 
-- Run the full offline multi-tier verification suite (static/lint, unit, and unmocked integration/E2E) from `AGENTS.md` and report verified outputs honestly (noting any gated live check not run).
+- Run the full offline test suite from `AGENTS.md` (static/lint, unit, unmocked integration/E2E, plus any local pre-release check when build, packaging, config, or deployment code changes); note any skipped live/staging checks and get human approval before touching shared environments or release targets.
 - **Sync Enduring Truth:** Update affected specs, `README.md`, architecture notes, or `AGENTS.md` commands in the same increment without paraphrasing code.
 - **Prune Hot Context:** Retire, check off, or archive completed transient plan state per the project's tracking convention so stale plans never accumulate in active agent context. When `.planning/` is used, move completed plans to `.planning/archive/` (if archiving is enabled) or delete them, remove closed entries from `.planning/README.md` (`1:1` open-file parity, zero archive links), and sync any opt-in `## Roadmap` section.
 - Leave a clean, commit-ready state (committing atomically when requested or per repo convention) and state verified results plus any newly surfaced follow-up slice.
