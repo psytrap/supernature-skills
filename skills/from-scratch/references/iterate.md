@@ -4,7 +4,7 @@ Execute non-trivial changes through a four-step loop adapting to the repository'
 
 ## 🎯 Step 1 — Load SSoT & Frame the Slice
 
-- Read `AGENTS.md` and affected specs/code first to honor non-goals, invariants, runnable commands, and the project's plan-tracking convention.
+- Read `AGENTS.md` (if present), specs, and affected code first to honor non-goals, invariants, runnable commands, and the project's plan-tracking convention.
 - Verify alignment against **non-goals**: surface any contradiction immediately rather than silently expanding scope.
 - Carve a thin, end-to-end verifiable **vertical slice**: if the request is broad or underspecified, propose a concrete cut-line (in-slice vs. deferred) and resolve behavioral ambiguities with the user before planning implementation.
 

@@ -33,4 +33,4 @@ Guide a project from raw idea or unframed repo to lean, build-ready foundations 
     2. Hard safety, secret-hygiene, offline-test, and domain invariants.
     3. Exact runnable commands (build, offline verify, lint/typecheck, gated live tests) or direct task-runner link.
     4. The repo's chosen plan-approval and truth-sync loop.
-- **Initial Vertical Slices:** Decompose initial work into `2–5` ordered, end-to-end vertical increments (starting with a walking skeleton or highest-risk assumption test, each with clear in/out cut-lines and acceptance signals). Confirm slice order with the user and **stop** until asked to execute Slice 1.
+- **Initial Vertical Slices:** Decompose initial work into `1–5` ordered, end-to-end vertical increments (`1` slice suffices for minimal single-purpose utilities; larger scopes start with a walking skeleton or highest-risk assumption test, each with clear in/out cut-lines and acceptance signals). Confirm slice order with the user and **stop** until asked to execute Slice 1.
