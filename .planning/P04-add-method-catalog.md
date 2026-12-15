@@ -10,12 +10,12 @@
 - **Selection Rule at Top of `references/methods.md`:** Propose `1` lightweight default stack directly for small/crisp scopes; present `2–3` context-matched candidates with trade-offs for complex or high-uncertainty scopes, and confirm with the human before applying.
 - **Four Compact Tables (`Method | Best For | Core Output / Mechanic | Trade-Off`):**
   1. **Problem & Boundary Framing:** `Problem-Outcome Brief`, `Intent / RFC Summary`, `Shape Up Pitch (Appetite & No-Gos)`, `Jobs-to-be-Done (JTBD)`, `Working Backwards (PR/FAQ)`.
-  2. **Scope Deduction & Vertical Slicing:** `Contract-First / I/O Boundary`, `SPIDR Vertical Slicing`, `Example Mapping (Rules -> Examples -> Questions)`, `User Story Mapping (Walking Skeleton)`, `State / Event Modeling`, `Risk-First Assumption Spike`.
+  2. **Work Decomposition & Increment Strategies:** `Foundational Core / Layer-First`, `Contract / Interface-First`, `Component / Milestone Phasing`, `Risk-First Assumption Spike`, `Seam / Strangler Migration`, and `Vertical Slicing / Walking Skeleton` (`SPIDR`, `User Story Mapping`), plus `Example Mapping` and `State / Event Modeling`.
   3. **Architecture, Testing & Pre-Release Staging:** `Inline Architecture Map` vs. `ADRs`; `Property / Invariant Testing`, `Golden-Fixture / Contract Suites`, `Clean-Room Artifact Smoke`, `Local Runtime Parity`, `Ephemeral Preview / Shared Staging / Canary / Hardware-Bench Gate`.
   4. **Iteration & Plan Tracking:** `Inline / Ephemeral`, `Single Rolling PLAN.md`, `Structured .planning/ Directory` (stateless `P<NN>-<slug>.md`, `1:1` `.planning/README.md` with workflow-aligned outline, optional `archive/`, optional `## Roadmap`), `External Issue Tracker + Repo ADRs`.
 - **Progressive Wiring & Sibling-Plan Compatibility (`P02`, `P03`):**
   - Link `[references/methods.md](./references/methods.md)` in `SKILL.md` Layer 2 as an on-demand reference (satisfying `verify_skill.py`'s `1:1` `SKILL.md <-> references/*.md` orphan check).
-  - Link `[methods.md](./methods.md)` from `initiate.md` Stage 2 (and `iterate.md` Step 1 when decomposing broad ambiguous slices), keeping all links strictly inside `skills/from-scratch/` (`P03`-compatible) and preserving `.planning/` first-class mechanics (`P02`-compatible).
+  - Link `[methods.md](./methods.md)` from `initiate.md` Stage 2 (and `iterate.md` Step 1 when decomposing broad ambiguous increments), keeping all links strictly inside `skills/from-scratch/` (`P03`-compatible) and preserving `.planning/` first-class mechanics (`P02`-compatible).
 - **Trade-Off:** Concentrating concrete method comparisons in an on-demand `references/methods.md` keeps `SKILL.md` (`~32` lines) and `initiate.md` (`~40` lines) lean while giving agents concrete, high-signal trade-offs whenever method selection is actually needed.
 
 ## 📋 3. Ordered Atomic Steps
