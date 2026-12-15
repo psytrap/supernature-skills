@@ -12,3 +12,4 @@ Active stateless plans (`P<NN>-<slug>.md`, `1:1` with this table). Completed pla
 | [P06](./P06-method-agnostic-work-breakdown-and-deferral.md) | Replace vertical-slicing dogma with bounded verifiable increments, explain rationale, and allow deferring initial work breakdown. |
 | [P07](./P07-simple-cold-session-pickup.md) | Add simple portable cold-session pickup (bare /from-scratch or "what's next?" status brief + persisted increment handover). |
 | [P08](./P08-refine-decision-and-plan-mutation-gates.md) | Tighten Human Decision Gates so critiques stay read-only and plans/tickets are never rewritten or scope-expanded without explicit approval. |
+| [P09](./P09-add-configuration-and-conflict-check.md) | Add live project configuration overview, skill/rule conflict review, method reconfiguration, and optional upstream diff to Flow C (align.md). |
