@@ -8,3 +8,4 @@ Active stateless plans (`P<NN>-<slug>.md`, `1:1` with this table). Completed pla
 | [P02](./P02-specify-plan-outline.md) | Add a flexible iteration-workflow plan outline to .planning/README.md (linking iterate.md without rigid heading enforcement). |
 | [P03](./P03-verify-payload-link-containment.md) | Verify all Markdown links across skills/from-scratch/**/*.md resolve strictly inside skills/from-scratch/ and sync docs/design-and-validation.md. |
 | [P04](./P04-add-method-catalog.md) | Add an on-demand progressive method catalog (references/methods.md) covering framing, slicing, verification/staging, and tracking trade-offs. |
+| [P05](./P05-first-class-external-trackers.md) | Surface external trackers (GitHub Issues, Jira, Linear, etc.) as a peer option alongside .planning/ and PLAN.md without team-only bias. |
