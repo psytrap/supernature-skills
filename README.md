@@ -10,7 +10,7 @@ Software development guardrails for AI coding agents. Clarify the problem before
 
 ## 🤖 AI Agent Constraints
 
-AI coding agents have no tacit memory—they require clear guardrails, thorough testing, and clean documentation to become reliable and steerable:
+AI coding agents require clear guardrails, thorough testing, and clean documentation to become reliable and steerable against five constraints:
 
 1. **No cross-session memory:** Every session starts cold; unrecorded intent, architectural boundaries, and active state vanish between runs.
 2. **Degraded attention under context bloat:** Oversized rules, noisy docs, and leftover plans dilute focus and cause instructions to be ignored.
