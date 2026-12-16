@@ -4,7 +4,7 @@ Software development guardrails for AI coding agents. Clarify the problem before
 
 ## 🔴 Non-Goals
 
-- **Excessive ceremonial overhead:** Do not impose heavy process, bloated documentation, or multi-step planning ceremony where lean execution suffices.
+- **Excessive ceremonial overhead:** Do not impose heavy process, bloated documentation, or multi-step planning where lean execution suffices.
 - **Fixed methodology:** Do not prescribe a single development methodology, document template, or plan-tracking tool.
 - **Replacing human judgment:** Do not automate away human decisions on scope, trade-offs, architecture, or release accountability.
 
