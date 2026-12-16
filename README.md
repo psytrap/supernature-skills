@@ -13,10 +13,10 @@ Software development guardrails for AI coding agents. Clarify the problem before
 AI coding agents have no tacit memory—they require clear guardrails, thorough testing, and clean documentation to become reliable and steerable:
 
 1. **No cross-session memory:** Every session starts cold; unrecorded intent, architectural boundaries, and active state vanish between runs.
-2. **Context bloat degrades attention:** Oversized rules, noisy docs, and leftover plans dilute focus and cause instructions to be ignored.
-3. **Guessing on ambiguity and hidden trade-offs:** Agents silently guess past unclear goals and bury design trade-offs instead of surfacing them for a human decision.
+2. **Degraded attention under context bloat:** Oversized rules, noisy docs, and leftover plans dilute focus and cause instructions to be ignored.
+3. **Silent guessing and hidden trade-offs:** Agents guess past unclear goals and bury competing design choices instead of surfacing them for a human decision.
 4. **Uncontrolled blast radius:** Agents bundle sweeping multi-file edits or unrequested changes into one pass, making failures hard to isolate, verify, or revert.
-5. **Failing to sync code, tests, docs, and intent:** Agents optimize locally for the immediate prompt, duplicating facts across files and leaving implementation, tests, documentation, and project intent out of sync.
+5. **Artifact drift:** Agents optimize locally for the immediate prompt, duplicating facts across files and leaving implementation, tests, documentation, and project intent out of sync.
 
 ## 🧩 Architecture: Hard Agent Invariants + Adaptive Flows
 
