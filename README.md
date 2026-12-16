@@ -2,6 +2,12 @@
 
 Software development guardrails for AI coding agents. Clarify the problem before coding and choose suitable engineering practices for work breakdown and iterative delivery. Human decision gates, bounded context, and verification keep code, tests, and documentation aligned with intent.
 
+## 🔴 Non-Goals
+
+- **Excessive ceremonial overhead:** Do not impose heavy process, bloated documentation, or multi-step planning ceremony where lean execution suffices.
+- **Fixed methodology:** Do not prescribe a single development methodology, document template, or plan-tracking tool.
+- **Replacing human judgment:** Do not automate away human decisions on scope, trade-offs, architecture, or release accountability.
+
 ## 🤖 AI Agent Constraints
 
 AI coding agents have no tacit memory—they require clear guardrails, thorough testing, and clean documentation to become reliable and steerable:
@@ -11,12 +17,6 @@ AI coding agents have no tacit memory—they require clear guardrails, thorough 
 3. **Guessing on ambiguity and hidden trade-offs:** Agents silently guess past unclear goals and bury design trade-offs instead of surfacing them for a human decision.
 4. **Uncontrolled blast radius:** Agents bundle sweeping multi-file edits or unrequested changes into one pass, making failures hard to isolate, verify, or revert.
 5. **Failing to sync code, tests, docs, and intent:** Agents optimize locally for the immediate prompt, duplicating facts across files and leaving implementation, tests, documentation, and project intent out of sync.
-
-## 🔴 Non-Goals
-
-- **Excessive ceremonial overhead:** Do not impose heavy process, bloated documentation, or multi-step planning ceremony where lean execution suffices.
-- **Fixed methodology:** Do not prescribe a single development methodology, document template, or plan-tracking tool.
-- **Replacing human judgment:** Do not automate away human decisions on scope, trade-offs, architecture, or release accountability.
 
 ## 🧩 Architecture: Hard Agent Invariants + Adaptive Flows
 
