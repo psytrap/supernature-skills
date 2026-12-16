@@ -5,11 +5,7 @@ Method-agnostic software project initiation, framing, iterative planning, verifi
 ## 🎯 Purpose & Non-Goals
 
 - **🟢 Purpose:** Counter five structural AI agent failure modes—session amnesia, finite context decay, sycophantic premature coding, unverified thrashing, and silent doc rot—without locking repositories into rigid planning directories, fixed documentation templates, or CLI wrappers.
-- **🔴 Explicit Non-Goals:**
-  - No CLI installers, SDKs, lockfiles, or runtime daemons.
-  - No forced planning directory layout or fixed SDLC file checklist.
-  - No PM textbook menus or harness-specific slash commands/tool primitives.
-  - No managed HTML marker blocks in `AGENTS.md`.
+- **🔴 Non-Goals:**
 
 ## 🧩 Architecture: Hard Agent Invariants + Adaptive Flows
 
