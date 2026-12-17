@@ -10,7 +10,7 @@ Software development guardrails for AI coding agents. Before building, clarify t
 
 ## 🤖 AI Agent Constraints
 
-AI coding agents require clear guardrails, thorough testing, and clean documentation to become reliable and steerable against five constraints:
+AI coding agents require clear guardrails, thorough testing, and clean documentation to become reliable and steerable under these constraints:
 
 1. **No cross-session memory:** Every session starts cold; unrecorded intent, architectural boundaries, and active state vanish between runs.
 2. **Degraded attention under context bloat:** Oversized rules, noisy docs, and leftover plans dilute focus and cause instructions to be ignored.
