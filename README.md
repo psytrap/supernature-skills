@@ -1,6 +1,6 @@
 # 🧭 from-scratch
 
-Software development guardrails for AI coding agents. Clarify the problem before coding and choose suitable engineering practices for work breakdown and iterative delivery. Human decision gates, bounded context, and verification keep code, tests, and documentation aligned with intent.
+Software development guardrails for AI coding agents. Before building, clarify the problem to be solved and choose suitable engineering practices for work breakdown and iterative implementation. Human decision gates, bounded context, and verification keep code, tests, and documentation aligned with intent.
 
 ## 🔴 Non-Goals
 
