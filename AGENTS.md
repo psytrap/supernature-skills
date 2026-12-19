@@ -2,26 +2,25 @@
 
 ## 🎯 Ordered Source of Truth (SSoT)
 
-When artifacts disagree, surface the conflict and fix the stale side immediately:
+When artifacts disagree, fix the stale side immediately:
 
-1. Deterministic checks (`python3 scripts/verify_skill.py --root .`) and empirical validation outputs.
-2. Enduring design & contract docs ([README.md](./README.md), [docs/design-and-validation.md](./docs/design-and-validation.md)).
-3. Active change plans ([.planning/README.md](./.planning/README.md) and `.planning/P<NN>-*.md`).
-4. Product skill & references ([skills/from-scratch/](./skills/from-scratch/)) and repo-local shim ([.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md)).
+1. Deterministic checks (`python3 scripts/verify_skill.py --root .`) and empirical validation.
+2. Enduring docs ([README.md](./README.md), [docs/design-and-validation.md](./docs/design-and-validation.md)).
+3. Active plans ([.planning/README.md](./.planning/README.md), `.planning/P<NN>-*.md`).
+4. Skill & shim ([skills/from-scratch/](./skills/from-scratch/), [.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md)).
 
 ## 🛡️ Hard Invariants
 
-- **Agent Invariants Over Dogmatic Methods:** Strictly separate AI agent invariants from engineering methodology; zero forced planning directories, fixed SDLC templates, or PM framework lock-in.
-- **Product vs. Shim Isolation:** `.agents/skills/from-scratch/SKILL.md` is a regular forwarding file (zero symlinks) maintaining `1:1` frontmatter parity with `skills/from-scratch/SKILL.md`.
-- **Offline Stdlib-Only & Safety:** Scripts use Python 3 standard library only (`0` third-party packages); default tests stay `100%` offline; never commit secrets or personal home paths; require human confirmation before destructive or remote Git mutations.
+- **Guardrails Over Fixed Methodology:** Never prescribe a fixed methodology, document template, or plan-tracking tool.
+- **Standalone Payload & Shim Parity:** `skills/from-scratch/` is self-contained (zero escaping links); `.agents/skills/from-scratch/SKILL.md` is a non-symlinked forwarding file with `1:1` frontmatter parity.
+- **Offline Stdlib-Only & Safety:** Python 3 stdlib only (`0` third-party packages); `100%` offline default tests; no secrets or personal home paths; human approval before destructive or remote Git actions.
 
 ## ⚙️ Canonical Commands
 
-- **Verify skill, shims, hygiene & unit tests:** `python3 scripts/verify_skill.py --root .`
-- **Build & live integration suites:** `N/A` (static Markdown skill + stdlib verification suite).
-- **Scratch directory:** `tmp/` (gitignored).
+- **Verify all checks & unit tests:** `python3 scripts/verify_skill.py --root .`
+- **Scratch directories (gitignored):** `tmp/`, `scratchpad/`.
 
 ## ⚡ Iteration Discipline
 
-- **Plan Tracking & Human Gate:** For multi-file or behavioral changes, create a stateless `.planning/P<NN>-<slug>.md` plan registered `1:1` in [.planning/README.md](./.planning/README.md) and **wait for explicit human approval** before executing; delete the completed plan file and its table row on close (no `archive/`, no `Roadmap`). Trivial single-file fixes use the fast-path.
-- **Execution:** Follow [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md): atomic edits (`1` cohesive unit per step), narrowest deterministic verification after each edit, co-evolving doc sync, and concise `1`-sentence pre-tool narration citing paths.
+- **Human Gates & Plan Tracking:** Critiques and questions stay read-only; never rewrite or expand plans without explicit approval. Multi-file or behavioral changes use stateless `.planning/P<NN>-<slug>.md` plans (`1:1` in [.planning/README.md](./.planning/README.md), deleted on close; no `archive/` or `Roadmap`) and pause for approval; trivial single-file fixes take the fast-path.
+- **Execution & Pickup:** On cold sessions (`/from-scratch`), read [.planning/README.md](./.planning/README.md) and `git status` first; follow [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md) (atomic steps, verification per edit, doc sync, `1`-sentence pre-tool narration).
