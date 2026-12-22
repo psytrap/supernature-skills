@@ -1,17 +1,32 @@
-# 📋 Open Plans
+# 📋 Planning
 
-Active stateless plans (`P<NN>-<slug>.md`, `1:1` with this table). Completed plans are deleted on close (no `archive/` and no `Roadmap`).
+- **Stateless `1:1` index:** Open `P<NN>-<slug>.md` files match `## Open Plans` `1:1` (no `Status:` or `Progress:` fields inside plan files).
+- **Archival:** Delete finished plan on close and remove its row from `## Open Plans`.
+- **Roadmap:** None.
+
+## Open Plans
 
 | Plan | Summary |
 | :--- | :--- |
-| [P01](./P01-rework-agents-md.md) | Rework AGENTS.md to dogfood all from-scratch Layer-1 invariants, layered verification/staging commands, and iteration gates. |
-| [P02](./P02-specify-plan-outline.md) | Add a flexible iteration-workflow plan outline to .planning/README.md (linking iterate.md without rigid heading enforcement). |
-| [P03](./P03-verify-payload-link-containment.md) | Verify all Markdown links across skills/from-scratch/**/*.md resolve strictly inside skills/from-scratch/ and sync docs/design-and-validation.md. |
-| [P04](./P04-add-method-catalog.md) | Add an on-demand progressive method catalog (references/methods.md) covering framing, work decomposition, verification/staging, and tracking trade-offs. |
-| [P05](./P05-first-class-external-trackers.md) | Surface external trackers (GitHub Issues, Jira, Linear, etc.) as a peer option alongside .planning/ and PLAN.md without team-only bias. |
-| [P06](./P06-method-agnostic-work-breakdown-and-deferral.md) | Replace vertical-slicing dogma with bounded verifiable increments, explain rationale, and allow deferring initial work breakdown. |
-| [P07](./P07-simple-cold-session-pickup.md) | Add simple portable cold-session pickup (bare /from-scratch or "what's next?" status brief + persisted increment handover). |
-| [P08](./P08-refine-decision-and-plan-mutation-gates.md) | Tighten Human Decision Gates so critiques stay read-only and plans/tickets are never rewritten or scope-expanded without explicit approval. |
-| [P09](./P09-add-configuration-and-conflict-check.md) | Add live project configuration overview, skill/rule conflict review, method reconfiguration, and optional upstream diff to Flow C (align.md). |
-| [P10](./P10-refine-layer-and-progressive-load-descriptions.md) | Remove Layer 1/2 terms and rename SKILL.md routing to Progressive Loading: Lifecycle Routing across SKILL.md and docs. |
-| [P11](./P11-clarify-release-and-promotion-gate.md) | Make method-agnostic release and environment promotion routing, pre-flight verification, and human approval gates explicit across SKILL.md and references. |
+| [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security` sanity checks and high-risk audit escalation boundary to `from-scratch`. |
+| [P06](./P06-add-project-versioning.md) | Add Git-tag versioning, `CHANGELOG.md` release gate, and optional tag-pinned install instructions. |
+| [P07](./P07-create-engineering-practices-catalog.md) | Add on-demand `skills/from-scratch/references/practices.md` catalog for proposing proportional engineering practices. |
+| `P08` | *(next ID)* |
+
+## Plan Template
+
+```markdown
+# P<NN>: <Title>
+
+## Scope
+- **Goal:** <What changes and why>
+- **Non-Goals:** <What stays untouched>
+- **Files:** `<path/to/file>`
+
+## Steps
+1. <Concrete, ordered step>
+
+## Verification
+- <Self-contained `skills/<name>/` (`0` escaping links) and `1:1` `.agents/skills/` shim parity>
+- <Hygiene check (no secrets or personal paths) and `README.md` / `AGENTS.md` doc sync, or "No docs affected">
+```
