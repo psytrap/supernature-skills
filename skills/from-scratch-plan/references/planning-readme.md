@@ -23,5 +23,5 @@ Records **Archival** and **Roadmap** decisions at the top (so cold sessions can 
 
 ## Plan Template
 
-<Chosen plan template(s) — e.g., `Compact` alone or `Compact` + `Full` from `templates.md` — hooked into `.agents/from-scratch.md` / project practices>
+<Chosen plan template(s) — e.g., `Compact` alone or `Compact` + `Full` from `templates.md` — hooked into project practices and `from-scratch` checks>
 ```

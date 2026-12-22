@@ -1,6 +1,6 @@
 # 📐 Plan Templates (`Compact` & `Full`)
 
-Suggested stateless templates for `.planning/README.md` (no `Status:` or `Progress:` fields). Projects can **start minimal** with `Compact` alone, adopt the `Compact` + `Full` size-tiered pair, or adapt their own shape—hooking verification into the project's engineering practices (e.g., `.agents/from-scratch.md` if present).
+Suggested stateless templates for `.planning/README.md` (no `Status:` or `Progress:` fields). Projects can **start minimal** with `Compact` alone, adopt the `Compact` + `Full` size-tiered pair, or adapt their own shape—hooking verification into the project's engineering practices and `from-scratch` checks.
 
 ## 1. ⚡ Compact Template
 
@@ -35,7 +35,7 @@ For cross-cutting, behavioral, or architectural changes where open decisions, de
 - **Open Decisions:** <Trade-offs or questions to resolve before implementation; omit once settled>
 
 ## Approach & Target Files
-- **Design:** <Chosen approach, invariants, and practice hooks (e.g., `.agents/from-scratch.md`)>
+- **Design:** <Chosen approach, invariants, and practice hooks>
 - **Target Files:** `<path/to/file>`
 
 ## Steps

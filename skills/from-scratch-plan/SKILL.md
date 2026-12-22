@@ -4,6 +4,8 @@ description: >-
   Low-ceremony software planning setup and plan management for AI coding
   agents. Use when setting up repository planning or creating, updating, or
   closing work plans.
+metadata:
+  version: "0.1"
 ---
 
 # 📋 from-scratch-plan

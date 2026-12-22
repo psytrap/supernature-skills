@@ -5,9 +5,13 @@ description: >-
   for AI coding agents. Use when framing a software problem, discovering or
   codifying engineering practices, auditing docs, tests, or release readiness,
   or reviewing git diffs.
+metadata:
+  version: "0.1"
 ---
 
 # 🧭 from-scratch
+
+Keep process and planning ceremony low while holding documentation clarity and automated test rigor high—cold-session AI agents lack cross-session memory and rely on explicit contracts, decisions, and unmocked tests.
 
 ## 🧭 Workflow
 When triggered, stay read-only and cite files before editing anything (if the user asks directly for a specific aspect or a comprehensive check, run it right away):
@@ -17,9 +21,10 @@ When triggered, stay read-only and cite files before editing anything (if the us
 
 ## 🎯 Practices & Planning
 - **Planning:** Check whether proportional planning is configured (`AGENTS.md`, `.planning/README.md`, or `PLAN.md`); cross-reference `from-scratch-plan` to set up or adjust planning.
-- **Practices:** Inspect `.agents/from-scratch.md`, `AGENTS.md`, `README.md`, `docs/`, build/lint/test/CI configs, tests, and source files to identify active engineering practices (explicit or implicit) and whether they are linked from `AGENTS.md` (and `.planning/README.md` if present).
-  - **Human gate:** Ask the user before creating or updating `.agents/from-scratch.md` or linking it in `AGENTS.md` / `.planning/README.md`.
-- **Lifecycle Hooks:** Check for hooks ensuring `from-scratch` runs during the project lifecycle (e.g., `AGENTS.md` rules, plan-closure steps in `.planning/README.md`, or PR/release checklists for diff review and sanity checks); ask the user before adding them.
+- **Practices (`.agents/from-scratch.md`):** Loaded on demand by `/from-scratch` only (so `AGENTS.md` and `.planning/README.md` carry only always-on rules):
+  - **If present:** Read `.agents/from-scratch.md` directly as the codified practices baseline for `/from-scratch` sanity checks and diff review, skipping a full-repository discovery scan unless asked to refresh.
+  - **If missing (or refreshing):** Scan `AGENTS.md`, `README.md`, `docs/`, build/lint/test/CI configs, tests, and representative source files read-only to collect explicit and implicit practices, then ask the user to confirm before codifying agreed practices into `.agents/from-scratch.md` (referencing existing configs/docs without duplicating them).
+- **Lifecycle Hooks:** Check for hooks ensuring `from-scratch` runs during the project lifecycle (e.g., `AGENTS.md` rules inside `<!-- from-scratch:start -->` / `## 🔗 from-scratch` / `<!-- from-scratch:end -->`—creating the block if absent and preserving existing bullets—plan-closure steps in `.planning/README.md`, or PR/release checklists for diff review and sanity checks); ask the user before adding them.
 
 ## 🩺 Sanity Checks
 
@@ -31,10 +36,10 @@ When triggered, stay read-only and cite files before editing anything (if the us
 - Check that planning and plan execution are low ceremony.
 
 ### 🧪 Testing & Delivery
-- Check for proportional multi-tier coverage (static/type/lint, unit, and unmocked integration or end-to-end tests rather than mocked-only suites).
-- Check for proportional target-environment staging checks when software ships or runs outside the dev workspace, with live or shared environment checks separated behind explicit flags or human approval.
+- Check for thorough multi-tier verification (static/type/lint, unit, and unmocked integration or end-to-end tests rather than mocked-only suites).
+- Check for target-environment staging verification when software ships or runs outside the dev workspace, with live or shared environment checks separated behind explicit flags or human approval.
 - Check that release and delivery are properly documented and gated.
 
 ### 🔀 Diff Review
-- Review pending or recent git diffs to check whether agreed engineering practices are properly applied.
+- Review pending or recent git diffs against codified practices (`.agents/from-scratch.md`, or active repo rules if absent).
 - Check pending or recent git diffs for AI agent failure modes such as silent guessing, uncontrolled blast radius, and artifact drift.
