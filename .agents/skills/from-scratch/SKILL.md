@@ -1,11 +1,10 @@
 ---
 name: from-scratch
 description: >-
-  Method-agnostic software project initiation, problem framing, iterative
-  planning, verified development, and repository alignment built around AI
-  agent constraints. Use when starting or framing a software project, setting
-  up agent-ready repository foundations, planning or executing an iterative
-  development slice, or auditing and re-aligning a drifting codebase.
+  Engineering practices discovery, repository sanity checks, and diff review
+  for AI coding agents. Use when framing a software problem, discovering or
+  codifying engineering practices, auditing docs, tests, or release readiness,
+  or reviewing git diffs.
 ---
 
 # 🧭 Repo-Local Skill Shim

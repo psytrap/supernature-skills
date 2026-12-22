@@ -1,31 +1,40 @@
 ---
 name: from-scratch
 description: >-
-  Method-agnostic software project initiation, problem framing, iterative
-  planning, verified development, and repository alignment built around AI
-  agent constraints. Use when starting or framing a software project, setting
-  up agent-ready repository foundations, planning or executing an iterative
-  development slice, or auditing and re-aligning a drifting codebase.
+  Engineering practices discovery, repository sanity checks, and diff review
+  for AI coding agents. Use when framing a software problem, discovering or
+  codifying engineering practices, auditing docs, tests, or release readiness,
+  or reviewing git diffs.
 ---
 
-# 🧭 Agent-Constrained Software Lifecycle
+# 🧭 from-scratch
 
-**Enforce AI agent invariants strictly; keep engineering methods adaptive.** Never impose a fixed planning folder, documentation template, or methodology. Derive conventions from existing repository files or select proportional methods with the human based on scale, domain, and risk.
+## 🧭 Workflow
+When triggered, stay read-only and cite files before editing anything (if the user asks directly for a specific aspect or a comprehensive check, run it right away):
+1. **Baseline:** Run `## 🎯 Practices & Planning` and report what is **in place**, **implicit**, or **missing**.
+2. **Suggest Sanity Checks:** Based on repo state and `git status` (e.g., `### 📄 Docs` only when no code exists yet; `### 🔀 Diff Review` when uncommitted changes exist; `### 📄 Docs` + `### 🧪 Testing & Delivery` on existing codebases), suggest targeted `## 🩺 Sanity Checks` aspects or a **comprehensive check** (all applicable aspects) and wait for user selection (alongside any setup/codification approval).
+3. **Run Sanity Checks & Evaluate Practices Fit:** Evaluate the selected aspects read-only, assess how well the project's active or codified practices (`.agents/from-scratch.md`) address the findings, report results, and wait for the user to decide what to refine in practices, fix directly, or track as plans.
 
-## 🛡️ Layer 1 — Five AI Agent Invariants (Always Active)
+## 🎯 Practices & Planning
+- **Planning:** Check whether proportional planning is configured (`AGENTS.md`, `.planning/README.md`, or `PLAN.md`); cross-reference `from-scratch-plan` to set up or adjust planning.
+- **Practices:** Inspect `.agents/from-scratch.md`, `AGENTS.md`, `README.md`, `docs/`, build/lint/test/CI configs, tests, and source files to identify active engineering practices (explicit or implicit) and whether they are linked from `AGENTS.md` (and `.planning/README.md` if present).
+  - **Human gate:** Ask the user before creating or updating `.agents/from-scratch.md` or linking it in `AGENTS.md` / `.planning/README.md`.
+- **Lifecycle Hooks:** Check for hooks ensuring `from-scratch` runs during the project lifecycle (e.g., `AGENTS.md` rules, plan-closure steps in `.planning/README.md`, or PR/release checklists for diff review and sanity checks); ask the user before adding them.
 
-1. **Externalized Single Source of Truth (Stateless Sessions):** Persist intent, explicit non-goals, architectural boundaries, runnable commands, and active iteration state in discoverable repo files — one canonical place per fact. Link executable configs (`Makefile`, `package.json`, `pyproject.toml`, CI workflows) instead of paraphrasing them; when artifacts disagree, surface the conflict and fix the stale side immediately.
-2. **Context & Attention Economy:** Finite context degrades reasoning under bloat. Keep always-on rules (`AGENTS.md`) compact (`<= ~100` lines: SSoT map, hard boundaries, runnable commands, iteration workflow); load deep specs on demand; prune or archive finished transient plans out of hot context.
-3. **Human Decision Gates (Anti-Premature-Convergence):** Surface unstated assumptions, non-goal conflicts, and concrete option trade-offs *before* committing to scope, methods, architecture, destructive actions, or multi-file edits — then pause for explicit human decision.
-4. **Atomic, Multi-Tier Verification:** Change one cohesive unit per step, separate verified outputs from hypotheses, and diagnose root causes before patching. Never rely on mocked unit tests alone: run fast static and unit checks per edit, plus unmocked integration and end-to-end checks before closing (`100%` offline by default; live integrations, staging environments, and release targets require explicit flags or human approval).
-5. **Co-Evolving Truth Sync:** Any change altering behavior, interfaces, architecture, or workflows updates affected contracts, docs, and active plan state within the same increment.
+## 🩺 Sanity Checks
 
-## 🔄 Layer 2 — Lifecycle Routing (Progressive Load)
+### 📄 Docs
+- Check that the problem statement is properly framed, decomposed, and addressed by the project.
+- Check that intent, boundaries, non-goals, and external contracts are explicitly documented and accurate to the codebase.
+- Check that architecture, structure, and key or irreversible design decisions are explicitly documented so AI agents do not have to infer them from code alone.
+- Check `AGENTS.md` and workspace docs for oversized rules, duplicated guidance, or paraphrased build/test configs.
+- Check that planning and plan execution are low ceremony.
 
-Inspect repository state and user intent, then read **only** the matching workflow reference:
+### 🧪 Testing & Delivery
+- Check for proportional multi-tier coverage (static/type/lint, unit, and unmocked integration or end-to-end tests rather than mocked-only suites).
+- Check for proportional target-environment staging checks when software ships or runs outside the dev workspace, with live or shared environment checks separated behind explicit flags or human approval.
+- Check that release and delivery are properly documented and gated.
 
-- **🟢 Initiate & Frame (`0 -> 1`):** Starting a new project, framing an unframed idea/repo, or establishing agent-ready project foundations -> read [references/initiate.md](./references/initiate.md).
-- **🔵 Iterate: Plan & Develop (`1 -> N`):**
-  - *Fast-path:* For unambiguous, low-risk single-file fixes (typos, localized bug with clear reproducer, pure Q&A), apply Invariants 4 & 5 directly without planning ceremony.
-  - *Feature, refactor, architectural, or multi-file increment:* Read [references/iterate.md](./references/iterate.md).
-- **🟡 Align & Audit (Existing / Drifted Repo):** Auditing repository health, resolving doc/code drift, or trimming bloated agent context -> read [references/align.md](./references/align.md).
+### 🔀 Diff Review
+- Review pending or recent git diffs to check whether agreed engineering practices are properly applied.
+- Check pending or recent git diffs for AI agent failure modes such as silent guessing, uncontrolled blast radius, and artifact drift.

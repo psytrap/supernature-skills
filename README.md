@@ -18,37 +18,38 @@ AI coding agents require clear guardrails, thorough testing, and clean documenta
 4. **Uncontrolled blast radius:** Agents bundle sweeping multi-file edits or unrequested changes into one pass, making failures hard to isolate, verify, or revert.
 5. **Artifact drift:** Agents optimize locally for the immediate prompt, duplicating facts across files and leaving implementation, tests, documentation, and project intent out of sync.
 
-## 🧩 Architecture: Hard Agent Invariants + Adaptive Flows
+## 🧭 Skills
 
-- **🛡️ Layer 1 — Always-Active Invariants ([SKILL.md](./skills/from-scratch/SKILL.md)):** Externalized SSoT, compact context economy, human decision gates, atomic multi-tier empirical verification, and co-evolving truth sync.
-- **🔄 Layer 2 — Progressive Flows (Loaded Only When Active):**
-  - [initiate.md](./skills/from-scratch/references/initiate.md) (`0 -> 1`): Problem/non-goal framing, proportional human-gated foundation selection across 4 adaptive axes (including inline plans, rolling `PLAN.md`, `.planning/` with optional `archive/` and `## Roadmap`, or external trackers + ADRs), lean anchor bootstrap, and initial vertical slices.
-  - [iterate.md](./skills/from-scratch/references/iterate.md) (`1 -> N`): Slice carving against non-goals, human-gated planning in the repo's chosen format, reproducer/test-grounded atomic loop, truth sync, and context pruning.
-  - [align.md](./skills/from-scratch/references/align.md) (Audit): Read-only reality mapping and proportional remediation for existing or drifting repositories.
+Run `/from-scratch` for initial repository setup and during development to codify engineering practices, run sanity checks, and review changes:
 
-## 🚀 Install / Update (Plain Git Copy)
+| Skill | When to Trigger | What It Does |
+| :--- | :--- | :--- |
+| **[from-scratch](./skills/from-scratch/SKILL.md)** | Setup and ongoing development (practices, docs, tests, releases, diff review) | Runs read-only checks on planning, active engineering practices (`.agents/from-scratch.md`), and lifecycle hooks, then suggests and runs targeted or comprehensive sanity checks (`Docs`, `Testing & Delivery`, `Diff Review`) and evaluates how well practices address findings. |
+| **[from-scratch-plan](./skills/from-scratch-plan/SKILL.md)** *(standalone)* | Setting up planning in a repo, or creating, updating, and closing plans | Checks existing planning setup read-only, helps pick a proportional tracking level (`Inline`, `PLAN.md`, `.planning/`, or external tracker), wires always-on planning rules into `AGENTS.md`, and manages plans. |
 
-Copy `skills/from-scratch` into `.agents/skills/from-scratch` in any repository:
+## 🚀 Install / Update
+
+Copy skills into `.agents/skills/` in any repository via plain Git copy:
 
 ```bash
 git clone --depth 1 https://github.com/psytrap/from-scratch-skills.git /tmp/from-scratch-skills \
   && mkdir -p .agents/skills \
-  && rm -rf .agents/skills/from-scratch \
-  && cp -r /tmp/from-scratch-skills/skills/from-scratch .agents/skills/from-scratch \
+  && rm -rf .agents/skills/from-scratch .agents/skills/from-scratch-plan \
+  && cp -r /tmp/from-scratch-skills/skills/from-scratch /tmp/from-scratch-skills/skills/from-scratch-plan .agents/skills/ \
   && rm -rf /tmp/from-scratch-skills
 ```
 
-To inspect upstream changes before replacing an existing copy, run `diff -ru /tmp/from-scratch-skills/skills/from-scratch .agents/skills/from-scratch` prior to `cp -r`.
+To inspect upstream changes before replacing an existing copy (prior to `cp -r`):
+
+```bash
+diff -ru /tmp/from-scratch-skills/skills/<skill-name> .agents/skills/<skill-name>
+```
 
 ## 📂 Repository Layout
 
-- [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md) — Unified skill entry point (Layer 1 invariants + progressive router).
-- [skills/from-scratch/references/initiate.md](./skills/from-scratch/references/initiate.md) — Flow A: project initiation and framing (`0 -> 1`).
-- [skills/from-scratch/references/iterate.md](./skills/from-scratch/references/iterate.md) — Flow B: iterative planning and verified development (`1 -> N`).
-- [skills/from-scratch/references/align.md](./skills/from-scratch/references/align.md) — Flow C: repository audit and re-alignment.
-- [.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md) — Repo-local forwarding shim (`1:1` frontmatter parity).
-- [docs/design-and-validation.md](./docs/design-and-validation.md) — Architectural rationale, context budgets, and validation protocol.
-- [.planning/README.md](./.planning/README.md) — Flat 1:1 index of active change plans (deleted on completion).
-- [scripts/verify_skill.py](./scripts/verify_skill.py) & [tests/test_verify_skill.py](./tests/test_verify_skill.py) — Deterministic verifier and offline test suite.
-- [AGENTS.md](./AGENTS.md) — Repository rules and canonical commands.
+- [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md) — Engineering practices discovery, repository sanity checks, and diff review skill.
+- [skills/from-scratch-plan/SKILL.md](./skills/from-scratch-plan/SKILL.md), [references/planning-readme.md](./skills/from-scratch-plan/references/planning-readme.md), & [references/templates.md](./skills/from-scratch-plan/references/templates.md) — Standalone planning module and `.planning/` templates.
+- [.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md) & [.agents/skills/from-scratch-plan/SKILL.md](./.agents/skills/from-scratch-plan/SKILL.md) — Repo-local forwarding shims (`1:1` frontmatter parity).
+- [.planning/README.md](./.planning/README.md) — Flat `1:1` index of active change plans (deleted on completion).
+- [AGENTS.md](./AGENTS.md) — Always-on repository rules.
 - [LICENSE](./LICENSE) — Beerware License (Revision 42).
