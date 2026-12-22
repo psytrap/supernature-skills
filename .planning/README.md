@@ -8,9 +8,9 @@
 
 | Plan | Summary |
 | :--- | :--- |
-| [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security` sanity checks and high-risk audit escalation boundary to `from-scratch`. |
-| [P07](./P07-create-engineering-practices-catalog.md) | Add on-demand `skills/from-scratch/references/practices.md` catalog for proposing proportional engineering practices. |
-| [P08](./P08-plan-md-template-suggestion.md) | Add a Rolling `PLAN.md` template suggestion to `from-scratch-plan` (placeholder). |
+| [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security` sanity checks and high-risk audit escalation boundary to `supernature`. |
+| [P07](./P07-create-engineering-practices-catalog.md) | Add on-demand `skills/supernature/references/practices.md` catalog for proposing proportional engineering practices. |
+| [P08](./P08-plan-md-template-suggestion.md) | Add a Rolling `PLAN.md` template suggestion to `supernature-plan` (placeholder). |
 | `P13` | *(next ID)* |
 
 ## Plan Template

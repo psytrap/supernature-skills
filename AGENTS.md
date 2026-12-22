@@ -5,9 +5,9 @@
 - Keep critiques and questions read-only; never rewrite or expand plans without explicit approval.
 - No secrets or personal home paths.
 
-<!-- from-scratch:start -->
-## 🔗 from-scratch
+<!-- supernature:start -->
+## 🔗 supernature
 - Plan before implementing non-trivial changes; take the fast-path without loading a workflow for clear, low-risk single-file fixes or pure Q&A.
-- Track plans in `.planning/` per the `from-scratch-plan` skill.
-- Run `from-scratch` diff review / sanity checks before closing multi-file plans or preparing a release.
-<!-- from-scratch:end -->
+- Track plans in `.planning/` per the `supernature-plan` skill.
+- Run `supernature` diff review / sanity checks before closing multi-file plans or preparing a release.
+<!-- supernature:end -->

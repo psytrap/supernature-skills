@@ -1,6 +1,6 @@
 # 📐 Plan Templates (`Compact` & `Full`)
 
-Suggested stateless templates for `.planning/README.md` (no `Status:` or `Progress:` fields). Projects can **start minimal** with `Compact` alone, adopt the `Compact` + `Full` size-tiered pair, or adapt their own shape—hooking verification into the project's engineering practices and `from-scratch` checks.
+Suggested stateless templates for `.planning/README.md` (no `Status:` or `Progress:` fields). Projects can **start minimal** with `Compact` alone, adopt the `Compact` + `Full` size-tiered pair, or adapt their own shape—hooking verification into the project's engineering practices and `supernature` checks.
 
 ## 1. ⚡ Compact Template
 

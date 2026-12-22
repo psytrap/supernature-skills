@@ -1,5 +1,5 @@
 ---
-name: from-scratch-plan
+name: supernature-plan
 description: >-
   Low-ceremony software planning setup and plan management for AI coding
   agents. Use when setting up repository planning or creating, updating, or
@@ -8,10 +8,10 @@ metadata:
   version: "0.1"
 ---
 
-# 📋 from-scratch-plan
+# 📋 supernature-plan
 
 ## 🧭 Workflow
-1. **Check Setup *(read-only)*:** Inspect `AGENTS.md` (for `<!-- from-scratch:start -->` planning rules), `.planning/README.md`, and `PLAN.md` to see whether a planning level, `AGENTS.md` rules, and (when using `.planning/`) archival, roadmap, and plan-template decisions are configured.
+1. **Check Setup *(read-only)*:** Inspect `AGENTS.md` (for `<!-- supernature:start -->` planning rules), `.planning/README.md`, and `PLAN.md` to see whether a planning level, `AGENTS.md` rules, and (when using `.planning/`) archival, roadmap, and plan-template decisions are configured.
 2. **If Not Configured (or Incomplete):** Report what is already in place, present `## 📊 Levels of Planning` (and for `.planning/`: [references/planning-readme.md](./references/planning-readme.md) and [references/templates.md](./references/templates.md) with the option to start minimal, plus archival and `## Roadmap` options), and wait for user confirmation before creating files or updating the fenced `AGENTS.md` block.
 3. **If Configured:** Create, update, or close plans per the repository's configured planning level and template, pausing for human approval before implementing non-trivial plans.
 
@@ -23,13 +23,13 @@ Choose where and how plans are tracked based on project complexity:
 - **External Tracker:** Work tracked in an external tool such as GitHub Issues, Linear, or Jira (record tracker in `AGENTS.md`; best for team repos with an existing tracker).
 
 ## 🔗 Always-On Rules
-When setting up or updating planning, add or update this fenced section in `AGENTS.md` (adapting the second bullet to the chosen level and preserving any other `from-scratch` bullets inside the fence):
+When setting up or updating planning, add or update this fenced section in `AGENTS.md` (adapting the second bullet to the chosen level and preserving any other `supernature` bullets inside the fence):
 ```markdown
-<!-- from-scratch:start -->
-## 🔗 from-scratch
+<!-- supernature:start -->
+## 🔗 supernature
 - Plan before implementing non-trivial changes; take the fast-path without loading a workflow for clear, low-risk single-file fixes or pure Q&A.
-- Track plans in `.planning/` per the `from-scratch-plan` skill.
-<!-- from-scratch:end -->
+- Track plans in `.planning/` per the `supernature-plan` skill.
+<!-- supernature:end -->
 ```
 
 ## 📂 Structured `.planning/` Directory

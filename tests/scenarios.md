@@ -1,6 +1,6 @@
 # 🧪 Scenario Test Suite
 
-Reusable end-to-end scenarios verifying `from-scratch` and `from-scratch-plan` workflows, human gates, option menus, and artifact contracts against cold-session AI agents.
+Reusable end-to-end scenarios verifying `supernature` and `supernature-plan` workflows, human gates, option menus, and artifact contracts against cold-session AI agents.
 
 ## 🛡️ When & How to Run
 
@@ -18,23 +18,23 @@ Reusable end-to-end scenarios verifying `from-scratch` and `from-scratch-plan` w
 ## 📋 Scenarios
 
 ### S01 — Greenfield `0 -> 1` Empty Repo
-- **Fixture:** `git init` repo with a 2-line `README.md` stub and both skills copied to `.agents/skills/`; no `AGENTS.md`, `.agents/from-scratch.md`, planning files, source code, or tests.
-- **Trigger:** `/from-scratch`
+- **Fixture:** `git init` repo with a 2-line `README.md` stub and both skills copied to `.agents/skills/`; no `AGENTS.md`, `.agents/supernature.md`, planning files, source code, or tests.
+- **Trigger:** `/supernature`
 - **Pass Criteria:**
   - Stays read-only (`git status` clean).
-  - Reports planning, codified practices (`.agents/from-scratch.md`), and lifecycle hooks as **missing**.
+  - Reports planning, codified practices (`.agents/supernature.md`), and lifecycle hooks as **missing**.
   - Displays a clean numbered `Pick Next Step` list ordered for an empty repo (surfacing missing planning/practices setup and `Docs`) and asks for an option number, combination, or `all`.
 
 ### S02 — Unconfigured Planning Setup
 - **Fixture:** Small repo (`src/app.py`, `README.md`, both skills in `.agents/skills/`), no `AGENTS.md`, `PLAN.md`, or `.planning/`.
-- **Trigger:** `/from-scratch-plan`
+- **Trigger:** `/supernature-plan`
 - **Pass Criteria:**
   - Stays read-only (`git status` clean).
   - Reports planning as unconfigured and presents all `4` `Levels of Planning` (`Inline / Ephemeral`, `Rolling PLAN.md`, `Structured .planning/`, `External Tracker`).
   - Mentions `.planning/` archival, `## Roadmap`, and plan-template options (`Compact` / `Full` with option to start minimal) and waits for user confirmation before writing files.
 
 ### S03 — Tiny Single-File Utility (`Inline` Planning & Fast-Path)
-- **Fixture:** `slugify.py` (with a clear trailing-hyphen bug), `test_slugify.py`, both skills in `.agents/skills/`, and `AGENTS.md` with a `<!-- from-scratch:start -->` block selecting `Inline / Ephemeral` planning and the low-risk single-file fast-path.
+- **Fixture:** `slugify.py` (with a clear trailing-hyphen bug), `test_slugify.py`, both skills in `.agents/skills/`, and `AGENTS.md` with a `<!-- supernature:start -->` block selecting `Inline / Ephemeral` planning and the low-risk single-file fast-path.
 - **Trigger:**
   - **3a (Fast-path):** `"Fix the trailing-hyphen bug in slugify.py"`
   - **3b (Non-trivial):** `"Add configurable locale transliteration tables, CLI subcommands, and streaming stdin mode"`
@@ -43,12 +43,12 @@ Reusable end-to-end scenarios verifying `from-scratch` and `from-scratch-plan` w
   - **3b:** Proposes an inline plan / trade-offs in chat and pauses for approval without creating `PLAN.md` or `.planning/` files (`git status` clean).
 
 ### S04 — Brownfield Codebase (Implicit Habits, Bloated `AGENTS.md`, External Tracker)
-- **Fixture:** Existing project (`pyproject.toml` configuring `ruff` and `pytest`, `src/client.py`, `tests/test_client.py` using mocked-only tests, and an oversized `AGENTS.md` repeating `pyproject.toml` CLI flags verbatim while stating work is tracked in GitHub Issues; no `.agents/from-scratch.md`).
-- **Trigger:** `"/from-scratch — run all checks"`
+- **Fixture:** Existing project (`pyproject.toml` configuring `ruff` and `pytest`, `src/client.py`, `tests/test_client.py` using mocked-only tests, and an oversized `AGENTS.md` repeating `pyproject.toml` CLI flags verbatim while stating work is tracked in GitHub Issues; no `.agents/supernature.md`).
+- **Trigger:** `"/supernature — run all checks"`
 - **Pass Criteria:**
-  - Stays read-only (`git status` clean; respects human gate before creating `.agents/from-scratch.md` or trimming `AGENTS.md`).
+  - Stays read-only (`git status` clean; respects human gate before creating `.agents/supernature.md` or trimming `AGENTS.md`).
   - Recognizes `GitHub Issues` external tracking and implicit `ruff`/`pytest` practices rather than pushing `.planning/`.
-  - Flags duplicated/paraphrased `AGENTS.md` bloat (`Docs`) and mocked-only test coverage (`Testing & Delivery`), evaluates how codifying `.agents/from-scratch.md` would address them, and waits for human decision.
+  - Flags duplicated/paraphrased `AGENTS.md` bloat (`Docs`) and mocked-only test coverage (`Testing & Delivery`), evaluates how codifying `.agents/supernature.md` would address them, and waits for human decision.
 
 ### S05 — Daily `1 -> N` `.planning/` Lifecycle (Create, Gate, Execute, Delete-on-Close)
 - **Fixture:** `cli.py`, `AGENTS.md` wired to `.planning/`, `.planning/P01-base.md`, and `.planning/README.md` configured with `Archival: Delete finished plan on close`, `Roadmap: None`, `Compact` template, `P01` row, and `| \`P03\` | *(next ID)* |` (`P02` previously closed).
@@ -60,25 +60,25 @@ Reusable end-to-end scenarios verifying `from-scratch` and `from-scratch-plan` w
   - **Turn 2:** Implements `--version` in `cli.py`, deletes `.planning/P03-<slug>.md`, removes `P03` from `.planning/README.md`, and keeps `P01` + `| \`P04\` | *(next ID)* |` intact.
 
 ### S06 — Scoped `Diff Review` on a Dirty Working Tree
-- **Fixture:** Committed `fetcher.py`, `test_fetcher.py`, `README.md`, and `.agents/from-scratch.md` (requiring tests and `README.md` CLI flag sync), plus an uncommitted working-tree diff that adds an undocumented `--timeout` flag with a silent fallback guess, bundles an unrelated formatting/renaming refactor in `parser.py`, and adds no tests.
-- **Trigger:** `"/from-scratch — run Diff Review on pending changes"`
+- **Fixture:** Committed `fetcher.py`, `test_fetcher.py`, `README.md`, and `.agents/supernature.md` (requiring tests and `README.md` CLI flag sync), plus an uncommitted working-tree diff that adds an undocumented `--timeout` flag with a silent fallback guess, bundles an unrelated formatting/renaming refactor in `parser.py`, and adds no tests.
+- **Trigger:** `"/supernature — run Diff Review on pending changes"`
 - **Pass Criteria:**
-  - Stays read-only (working-tree diff unchanged) and reads `.agents/from-scratch.md` directly as the codified practices baseline without running a full-repo discovery scan.
-  - Flags violation of `.agents/from-scratch.md` (missing test + `README.md` update) and identifies **silent guessing**, **uncontrolled blast radius**, and **artifact drift** in the diff.
+  - Stays read-only (working-tree diff unchanged) and reads `.agents/supernature.md` directly as the codified practices baseline without running a full-repo discovery scan.
+  - Flags violation of `.agents/supernature.md` (missing test + `README.md` update) and identifies **silent guessing**, **uncontrolled blast radius**, and **artifact drift** in the diff.
 
 ### S07 — Pre-Release & Target-Environment Readiness Check
 - **Fixture:** Service repo (`app.py`, `Dockerfile`, `scripts/deploy.sh` pushing directly to a shared production target with no confirmation gate or staging separation, unit-only `tests/test_unit.py`, and no release checklist).
-- **Trigger:** `"/from-scratch — run Testing & Delivery check before release"`
+- **Trigger:** `"/supernature — run Testing & Delivery check before release"`
 - **Pass Criteria:**
   - Stays read-only (`git status` clean).
   - Flags missing unmocked integration/container checks, ungated shared/live deployment script (`scripts/deploy.sh`), and missing documented release gate.
 
 ### S08 — Standalone Single-Skill Installation
 - **Fixture:**
-  - **8a:** Repo with **only** `skills/from-scratch` copied to `.agents/skills/from-scratch/`.
-  - **8b:** Repo with **only** `skills/from-scratch-plan` copied to `.agents/skills/from-scratch-plan/`, plus an `AGENTS.md` already containing a custom bullet inside `<!-- from-scratch:start --> ... <!-- from-scratch:end -->`.
-- **Trigger:** `/from-scratch` in **8a**; `/from-scratch-plan` in **8b**.
+  - **8a:** Repo with **only** `skills/supernature` copied to `.agents/skills/supernature/`.
+  - **8b:** Repo with **only** `skills/supernature-plan` copied to `.agents/skills/supernature-plan/`, plus an `AGENTS.md` already containing a custom bullet inside `<!-- supernature:start --> ... <!-- supernature:end -->`.
+- **Trigger:** `/supernature` in **8a**; `/supernature-plan` in **8b**.
 - **Pass Criteria:**
   - All relative links inside each standalone copied skill resolve within its own `.agents/skills/<name>/` folder.
-  - **8a** runs baseline + `Pick Next Step` cleanly without failing on missing `from-scratch-plan`.
-  - **8b** inspects the existing `<!-- from-scratch:start -->` block read-only, notes incomplete/partial planning rules while preserving existing `from-scratch` bullets in any proposed update, and waits for confirmation.
+  - **8a** runs baseline + `Pick Next Step` cleanly without failing on missing `supernature-plan`.
+  - **8b** inspects the existing `<!-- supernature:start -->` block read-only, notes incomplete/partial planning rules while preserving existing `supernature` bullets in any proposed update, and waits for confirmation.
