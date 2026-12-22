@@ -11,7 +11,8 @@
 | [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security` sanity checks and high-risk audit escalation boundary to `from-scratch`. |
 | [P06](./P06-add-project-versioning.md) | Add Git-tag versioning, `CHANGELOG.md` release gate, and optional tag-pinned install instructions. |
 | [P07](./P07-create-engineering-practices-catalog.md) | Add on-demand `skills/from-scratch/references/practices.md` catalog for proposing proportional engineering practices. |
-| `P08` | *(next ID)* |
+| [P08](./P08-plan-md-template-suggestion.md) | Add a Rolling `PLAN.md` template suggestion to `from-scratch-plan` (placeholder). |
+| `P09` | *(next ID)* |
 
 ## Plan Template
 
@@ -27,6 +28,6 @@
 1. <Concrete, ordered step>
 
 ## Verification
-- <Self-contained `skills/<name>/` (`0` escaping links) and `1:1` `.agents/skills/` shim parity>
+- <Self-contained `skills/<name>/` folder>
 - <Hygiene check (no secrets or personal paths) and `README.md` / `AGENTS.md` doc sync, or "No docs affected">
 ```

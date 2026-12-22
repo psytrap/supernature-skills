@@ -49,7 +49,7 @@ diff -ru /tmp/from-scratch-skills/skills/<skill-name> .agents/skills/<skill-name
 
 - [skills/from-scratch/SKILL.md](./skills/from-scratch/SKILL.md) — Engineering practices discovery, repository sanity checks, and diff review skill.
 - [skills/from-scratch-plan/SKILL.md](./skills/from-scratch-plan/SKILL.md), [references/planning-readme.md](./skills/from-scratch-plan/references/planning-readme.md), & [references/templates.md](./skills/from-scratch-plan/references/templates.md) — Standalone planning module and `.planning/` templates.
-- [.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md) & [.agents/skills/from-scratch-plan/SKILL.md](./.agents/skills/from-scratch-plan/SKILL.md) — Repo-local forwarding shims (`1:1` frontmatter parity).
+- [.agents/skills/from-scratch/SKILL.md](./.agents/skills/from-scratch/SKILL.md) & [.agents/skills/from-scratch-plan/SKILL.md](./.agents/skills/from-scratch-plan/SKILL.md) — Repo-local forwarding files pointing to `skills/`.
 - [.planning/README.md](./.planning/README.md) — Flat `1:1` index of active change plans (deleted on completion).
 - [AGENTS.md](./AGENTS.md) — Always-on repository rules.
 - [LICENSE](./LICENSE) — Beerware License (Revision 42).

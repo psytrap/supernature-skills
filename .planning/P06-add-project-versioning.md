@@ -19,5 +19,5 @@
 4. Run `from-scratch` diff/sanity checks, then close `P06` by deleting `.planning/P06-add-project-versioning.md` and removing its row from `.planning/README.md`.
 
 ## Verification
-- Self-contained `skills/<name>/` (`0` escaping links) and `1:1` `.agents/skills/` shim frontmatter parity remain untouched (`0` extra frontmatter keys).
+- Self-contained `skills/<name>/` folders remain untouched (`0` extra frontmatter keys).
 - Hygiene check (no secrets or personal paths) and `README.md` / `AGENTS.md` / `CHANGELOG.md` consistency.

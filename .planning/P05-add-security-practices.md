@@ -10,7 +10,7 @@
   2. Distribute 1 security bullet each into existing `### 📄 Docs`, `### 🧪 Testing & Delivery`, and `### 🔀 Diff Review` (no 4th subsection).
   3. Create a separate `skills/from-scratch-security/SKILL.md` module (like `from-scratch-plan`).
 - **Non-Goals:** Prescribing enterprise compliance frameworks (SOC2/ISO), cryptography design rules, or pentesting toolchains.
-- **Files:** `skills/from-scratch/SKILL.md`, `.agents/skills/from-scratch/SKILL.md`, `README.md`
+- **Files:** `skills/from-scratch/SKILL.md`, `README.md`
 
 ## Steps
 1. Add `### 🛡️ Security` under `## 🩺 Sanity Checks` in `skills/from-scratch/SKILL.md` covering:
@@ -19,9 +19,9 @@
    - Proportional automated checks where applicable (e.g., secret or dependency/vulnerability scanning in CI).
    - Explicit escalation boundary: flag high-risk surfaces (auth, crypto, payments, untrusted execution, public network exposure) as requiring dedicated human threat modeling or security audit (never treating general AI sanity checks as a full security audit).
 2. Update `### 🔀 Diff Review` (to check diffs for leaked secrets, unvetted dependencies, or weakened trust/input/auth boundaries) and include `Security` in `skills/from-scratch/SKILL.md` frontmatter `description` + `Workflow` Step 2 examples.
-3. Sync `.agents/skills/from-scratch/SKILL.md` (`1:1` frontmatter parity) and `README.md` (`## 🧭 Skills` table).
+3. Sync `README.md` (`## 🧭 Skills` table).
 4. Run `from-scratch` diff/sanity checks, then close `P05` by deleting `.planning/P05-add-security-practices.md` and removing its row from `.planning/README.md`.
 
 ## Verification
-- Self-contained `skills/from-scratch/` (`0` escaping links) and `1:1` `.agents/skills/from-scratch/SKILL.md` frontmatter parity.
+- Self-contained `skills/from-scratch/` folder.
 - Hygiene check (no secrets or personal paths) and `README.md` doc sync with `skills/from-scratch/SKILL.md`.

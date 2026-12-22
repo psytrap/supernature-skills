@@ -24,5 +24,5 @@
 4. Run `from-scratch` diff/sanity checks, then close `P07` by deleting `.planning/P07-create-engineering-practices-catalog.md` and removing its row from `.planning/README.md`.
 
 ## Verification
-- Self-contained `skills/from-scratch/` (`0` escaping links) and `1:1` `.agents/skills/from-scratch/SKILL.md` frontmatter parity.
+- Self-contained `skills/from-scratch/` folder.
 - Hygiene check (no secrets or personal paths), method-agnostic tone (`propose 1–3 proportional options with trade-offs`), and `README.md` layout sync.

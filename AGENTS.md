@@ -1,9 +1,9 @@
 # 🧭 Project Rules
 
-- Each `skills/<name>/` directory is self-contained (zero escaping links); each `.agents/skills/<name>/SKILL.md` is a non-symlinked forwarding shim with `1:1` frontmatter parity.
-- Keep `README.md` and `.agents/skills/` shims in sync with `skills/` changes.
+- Keep each `skills/<name>/` folder self-contained so it works when copied standalone into another repository.
+- Expose each skill locally via a static forwarding file at `.agents/skills/<name>/SKILL.md` (skill discovery only indexes regular files).
 - Keep critiques and questions read-only; never rewrite or expand plans without explicit approval.
-- No secrets or personal home paths; require human approval before destructive or remote Git actions.
+- No secrets or personal home paths.
 
 <!-- from-scratch:start -->
 ## 🔗 from-scratch

@@ -17,7 +17,6 @@ description: >-
 Choose where and how plans are tracked based on project complexity:
 - **Inline / Ephemeral:** Approved in chat, outcomes synced straight to docs (zero tracking files; record inline mode in `AGENTS.md`; best for tiny utilities or spikes).
 - **Rolling `PLAN.md`:** Single root file holding only active and upcoming items; delete completed items on close (best for small single-stream repos).
-  - *TODO: provide a template suggestion for `PLAN.md`.*
 - **Structured `.planning/` Directory:** Complex or multi-part projects (see section below).
 - **External Tracker:** Work tracked in an external tool such as GitHub Issues, Linear, or Jira (record tracker in `AGENTS.md`; best for team repos with an existing tracker).
 

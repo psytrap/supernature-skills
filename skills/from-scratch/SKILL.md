@@ -12,7 +12,7 @@ description: >-
 ## 🧭 Workflow
 When triggered, stay read-only and cite files before editing anything (if the user asks directly for a specific aspect or a comprehensive check, run it right away):
 1. **Baseline:** Run `## 🎯 Practices & Planning` and report what is **in place**, **implicit**, or **missing**.
-2. **Suggest Sanity Checks:** Based on repo state and `git status` (e.g., `### 📄 Docs` only when no code exists yet; `### 🔀 Diff Review` when uncommitted changes exist; `### 📄 Docs` + `### 🧪 Testing & Delivery` on existing codebases), suggest targeted `## 🩺 Sanity Checks` aspects or a **comprehensive check** (all applicable aspects) and wait for user selection (alongside any setup/codification approval).
+2. **Pick Next Step:** Show a clean numbered list of options—putting the best fit for current repo and `git status` first—covering `Docs`, `Testing & Delivery`, `Diff Review`, `Comprehensive Check`, and any missing planning or practices setup, then ask the user to reply with an option number, combination, or `all`.
 3. **Run Sanity Checks & Evaluate Practices Fit:** Evaluate the selected aspects read-only, assess how well the project's active or codified practices (`.agents/from-scratch.md`) address the findings, report results, and wait for the user to decide what to refine in practices, fix directly, or track as plans.
 
 ## 🎯 Practices & Planning
