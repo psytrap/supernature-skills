@@ -9,10 +9,12 @@
 | Plan | Summary |
 | :--- | :--- |
 | [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security & Privacy` sanity checks and high-risk audit escalation boundary to `supernature`. |
-| [P07](./P07-create-engineering-practices-catalog.md) | Add on-demand `skills/supernature/references/practices.md` catalog for proposing proportional engineering practices. |
 | [P14](./P14-add-archive-md-template.md) | Add a minimal `.planning/archive.md` template to `supernature-plan` for the `Minimal archive` option. |
 | [P15](./P15-review-diff-review-hook-aggression.md) | Review and calibrate `Lifecycle Hooks` (`SKILL.md#L27`) so diff-review hooks are proportional and not overly aggressive. |
-| `P17` | *(next ID)* |
+| [P17](./P17-check-practices-discoverability.md) | Verify every active practice in skill-internal `.agents/supernature.md` has a project-level anchor discoverable to cold sessions. |
+| [P19](./P19-non-swe-practices-evaluation.md) | Evaluate how `supernature` addresses non-SWE and hybrid project aspects during practices evaluation and selection. |
+| [P20](./P20-calibrate-practices-for-agentic-ai.md) | Add observable calibration guidance to judge necessary practices vs. unnecessary ceremony for agentic AI. |
+| `P21` | *(next ID)* |
 
 ## Plan Template
 

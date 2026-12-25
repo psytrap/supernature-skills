@@ -11,6 +11,10 @@
   2. Set `metadata.version` in `skills/*/SKILL.md` and finalize the release entry below.
   3. Commit and create an annotated tag (`git tag -a vX.Y -m "vX.Y"`) only after explicit human approval.
 
+## 🔖 [0.3] — 2026-12-25
+
+- `supernature`: Added on-demand engineering practices catalog (`references/practices.md` across `Problem Framing & Decomposition`, `Design, Boundaries & Decisions`, `Verification & Testing`, and `Delivery, Change & Safety Gates` with selection/routing rules, exclusion filter, and anchor-first `.agents/supernature.md` outline); updated `Workflow` Step 3 to evaluate practices fit against problem, scale, and risk profile (flagging gaps and unnecessary ceremony) and added a `### 📄 Docs` closing offer to evaluate `references/practices.md`.
+
 ## 🔖 [0.2] — 2026-12-25
 
 - `supernature`: Marked `.agents/supernature.md` strictly skill-internal (never referenced from project files); broadened practices discovery to include planning files, architecture, work breakdown & delivery workflow, verification, and release, requiring a draft review (`"what is missing or inaccurate"`) before writing `.agents/supernature.md`.
