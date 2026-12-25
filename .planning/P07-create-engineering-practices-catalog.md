@@ -13,12 +13,14 @@
 - **Files:** `skills/supernature/references/practices.md`, `skills/supernature/SKILL.md`, `README.md`
 
 ## Steps
-1. Author `skills/supernature/references/practices.md` with compact `Practice | Best For | Trade-Off` tables across four categories:
-   - **Problem Framing & Decomposition** (e.g., Problem-Outcome Brief, Contract-First / I/O Boundaries, Vertical Slicing / Walking Skeleton, Example Mapping, Risk-First Spikes).
-   - **Architecture, Boundaries & Decisions** (e.g., Functional Core / Imperative Shell, Ports & Adapters, Design by Contract / Invariants, Lightweight ADRs, Module Boundary Rules).
-   - **Verification & Testing** (e.g., TDD vs. Verify-After, Unmocked Local Adapter / Container Integration, Golden / Replay Fixtures, Property-Based / Fuzz Testing, Target-Env Staging Smoke Checks).
-   - **Delivery, Change & Safety Gates** (e.g., Atomic Trunk Increments, Dry-Run Defaults & Explicit Live Flags, Artifact / Bundle Allowlists & Rollback Runbooks, Trust-Boundary & Dependency Pinning).
-   Include an instruction to propose only `1–3` proportional options matched to repo scale or sanity-check findings (never dumping the full catalog) plus a minimal `.agents/supernature.md` recording hint.
+1. Author `skills/supernature/references/practices.md`:
+   - In the **intro section**, mandate these four categories as the required practices structure/lenses (covering all four during discovery and codification in `.agents/supernature.md`, marking a category `N/A` explicitly if unused rather than silently omitting it) and instruct the agent to propose only `1–3` proportional options matched to repo scale or sanity-check findings (never dumping the full catalog).
+   - Provide compact `Practice | Best For | Trade-Off` tables across those four categories:
+     - **Problem Framing & Decomposition** (e.g., Problem-Outcome Brief, Contract-First / I/O Boundaries, Vertical Slicing / Walking Skeleton, Example Mapping, Risk-First Spikes).
+     - **Architecture, Boundaries & Decisions** (e.g., Functional Core / Imperative Shell, Ports & Adapters, Design by Contract / Invariants, Lightweight ADRs, Module Boundary Rules, Non-Lintable Coding & Error-Handling Conventions — recording only idioms linters/formatters cannot enforce; reference tool configs for lintable style/naming).
+     - **Verification & Testing** (e.g., TDD vs. Verify-After, Unmocked Local Adapter / Container Integration, Golden / Replay Fixtures, Property-Based / Fuzz Testing, Target-Env Staging Smoke Checks).
+     - **Delivery, Change & Safety Gates** (e.g., Atomic Trunk Increments, Dry-Run Defaults & Explicit Live Flags, Artifact / Bundle Allowlists & Rollback Runbooks, Trust-Boundary & Dependency Pinning).
+   - Include a minimal `.agents/supernature.md` recording hint at the end aligned with those four categories.
 2. Link `` `[references/practices.md](./references/practices.md)` `` from `skills/supernature/SKILL.md` (`## 🎯 Practices & Planning` and `Workflow` Step 3 practices-fit evaluation) so it loads on demand when proposing or refining practices.
 3. Update `README.md` (`## 📂 Repository Layout`) to list `skills/supernature/references/practices.md`.
 4. Run `supernature` diff/sanity checks, then close `P07` by deleting `.planning/P07-create-engineering-practices-catalog.md` and removing its row from `.planning/README.md`.

@@ -11,7 +11,13 @@
   2. Set `metadata.version` in `skills/*/SKILL.md` and finalize the release entry below.
   3. Commit and create an annotated tag (`git tag -a vX.Y -m "vX.Y"`) only after explicit human approval.
 
-## 🔖 [0.1] — Unreleased
+## 🔖 [0.2] — 2026-12-25
+
+- `supernature`: Marked `.agents/supernature.md` strictly skill-internal (never referenced from project files); broadened practices discovery to include planning files, architecture, work breakdown & delivery workflow, verification, and release, requiring a draft review (`"what is missing or inaccurate"`) before writing `.agents/supernature.md`.
+- `supernature-plan`: Added addressable Rolling `PLAN.md` queue template (`references/plan-md.md`) for `/plan <id>`; added `Issue / Investigation` and `Spike / Research` templates to `references/templates.md`; switched `Files:` / `Target Files:` placeholders to nested bullet lists.
+- `tests/scenarios.md`: Added Core vs. Planning `Scenario Index` table and `S09` (`Rolling PLAN.md` `/plan <id>` lookup and delete-on-close); verified `9/9` scenarios (`11/11` isolated runs) passing.
+
+## 🔖 [0.1] — Initial Baseline
 
 - `supernature`: Engineering practices discovery (`.agents/supernature.md`), lifecycle hooks, and read-only sanity checks (`Docs`, `Testing & Delivery`, `Diff Review`).
 - `supernature-plan`: Standalone planning module supporting `Inline`, `Rolling PLAN.md`, `Structured .planning/` (with `planning-readme.md` and `templates.md` references), and `External Tracker`, wired via fenced `<!-- supernature:start -->` rules in `AGENTS.md`.

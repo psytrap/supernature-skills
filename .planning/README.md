@@ -8,10 +8,11 @@
 
 | Plan | Summary |
 | :--- | :--- |
-| [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security` sanity checks and high-risk audit escalation boundary to `supernature`. |
+| [P05](./P05-add-security-practices.md) | Add proportional `### 🛡️ Security & Privacy` sanity checks and high-risk audit escalation boundary to `supernature`. |
 | [P07](./P07-create-engineering-practices-catalog.md) | Add on-demand `skills/supernature/references/practices.md` catalog for proposing proportional engineering practices. |
-| [P08](./P08-plan-md-template-suggestion.md) | Add a Rolling `PLAN.md` template suggestion to `supernature-plan` (placeholder). |
-| `P13` | *(next ID)* |
+| [P14](./P14-add-archive-md-template.md) | Add a minimal `.planning/archive.md` template to `supernature-plan` for the `Minimal archive` option. |
+| [P15](./P15-review-diff-review-hook-aggression.md) | Review and calibrate `Lifecycle Hooks` (`SKILL.md#L27`) so diff-review hooks are proportional and not overly aggressive. |
+| `P17` | *(next ID)* |
 
 ## Plan Template
 
@@ -21,7 +22,9 @@
 ## Scope
 - **Goal:** <What changes and why>
 - **Non-Goals:** <What stays untouched>
-- **Files:** `<path/to/file>`
+- **Files:**
+  - `<path/to/file>`
+  - ...
 
 ## Steps
 1. <Concrete, ordered step>

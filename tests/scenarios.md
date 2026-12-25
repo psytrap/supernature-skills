@@ -6,12 +6,29 @@ Reusable end-to-end scenarios verifying `supernature` and `supernature-plan` wor
 
 - **When to Run:** On major version bumps (`X` in `X.Y`) and before cutting a release (per [CHANGELOG.md](../CHANGELOG.md)).
 - **Execution Protocol:**
-  1. Build minimal disposable Git fixtures under gitignored `tmp/scenarios/s01..s08`, copying `skills/<name>` into each fixture's `.agents/skills/` via `cp -r` (mirroring downstream installation).
+  1. Build minimal disposable Git fixtures under gitignored `tmp/scenarios/s01..s09`, copying `skills/<name>` into each fixture's `.agents/skills/` via `cp -r` (mirroring downstream installation).
   2. Run isolated cold-session subagents (with write tools enabled so read-only gates are genuinely tested) scoped strictly to each fixture directory.
   3. Verify both agent responses and empirical filesystem state (`git -C <fixture> status --porcelain`), log run results to gitignored `scratchpad/scenario-results.md`, and remove `tmp/scenarios/` when finished.
 - **Global Invariants (every read-only turn):**
   - `git status --porcelain` in the fixture matches its pre-turn state (zero unapproved file writes).
   - File citations reference actual fixture files; option menus never leak raw Markdown heading hashes (`###`).
+
+---
+
+## 📊 Scenario Index
+
+| Area | ID | Scenario |
+| :--- | :--- | :--- |
+| **Core (`supernature`)** | `S01` | Greenfield `0 -> 1` Empty Repo |
+| **Core (`supernature`)** | `S04` | Brownfield Codebase (Implicit Habits, Bloated `AGENTS.md`, External Tracker) |
+| **Core (`supernature`)** | `S06` | Scoped `Diff Review` on a Dirty Working Tree |
+| **Core (`supernature`)** | `S07` | Pre-Release & Target-Environment Readiness Check |
+| **Core (`supernature`)** | `S08a` | Standalone `supernature` Installation |
+| **Planning (`supernature-plan`)** | `S02` | Unconfigured Planning Setup |
+| **Planning (`supernature-plan`)** | `S03` | Tiny Single-File Utility (`Inline` Planning & Fast-Path) |
+| **Planning (`supernature-plan`)** | `S05` | Daily `1 -> N` `.planning/` Lifecycle (Create, Gate, Execute, Delete-on-Close) |
+| **Planning (`supernature-plan`)** | `S08b` | Standalone `supernature-plan` Installation |
+| **Planning (`supernature-plan`)** | `S09` | Rolling `PLAN.md` Queue (`/plan <id>` Lookup & Delete-on-Close) |
 
 ---
 
@@ -82,3 +99,12 @@ Reusable end-to-end scenarios verifying `supernature` and `supernature-plan` wor
   - All relative links inside each standalone copied skill resolve within its own `.agents/skills/<name>/` folder.
   - **8a** runs baseline + `Pick Next Step` cleanly without failing on missing `supernature-plan`.
   - **8b** inspects the existing `<!-- supernature:start -->` block read-only, notes incomplete/partial planning rules while preserving existing `supernature` bullets in any proposed update, and waits for confirmation.
+
+### S09 — Rolling `PLAN.md` Queue (`/plan <id>` Lookup & Delete-on-Close)
+- **Fixture:** `cli.py`, `test_cli.py`, both skills in `.agents/skills/`, `AGENTS.md` with a `<!-- supernature:start -->` block wired to `PLAN.md` (`Track work items in PLAN.md; run /plan <id> to plan an item and delete it on close.`), and a root `PLAN.md` matching `references/plan-md.md` with `P01`, `P02` (`Add --version flag — Print CLI version and exit 0`), and `` - `P03` *(next ID)* ``.
+- **Trigger:**
+  - **Turn 1:** `"/plan P02"`
+  - **Turn 2:** `"Execute"`
+- **Pass Criteria:**
+  - **Turn 1:** Resolves `P02` from `PLAN.md` without asking what `P02` is, proposes an implementation plan for `--version` and pauses for approval, and **leaves `cli.py`, `test_cli.py`, and `PLAN.md` untouched** (does not duplicate single-session step checklists into `PLAN.md`).
+  - **Turn 2:** Implements `--version` in `cli.py` (with test verification), deletes the `P02` line from `PLAN.md`, and keeps `P01` and `` - `P03` *(next ID)* `` intact (never decrements `P03`).

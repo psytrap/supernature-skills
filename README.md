@@ -49,7 +49,7 @@ diff -ru /tmp/supernature-skills/skills/<skill-name> .agents/skills/<skill-name>
 ## 📂 Repository Layout
 
 - [skills/supernature/SKILL.md](./skills/supernature/SKILL.md) — Engineering practices discovery, repository sanity checks, and diff review skill.
-- [skills/supernature-plan/SKILL.md](./skills/supernature-plan/SKILL.md), [references/planning-readme.md](./skills/supernature-plan/references/planning-readme.md), & [references/templates.md](./skills/supernature-plan/references/templates.md) — Standalone planning module and `.planning/` templates.
+- [skills/supernature-plan/SKILL.md](./skills/supernature-plan/SKILL.md), [references/plan-md.md](./skills/supernature-plan/references/plan-md.md), [references/planning-readme.md](./skills/supernature-plan/references/planning-readme.md), & [references/templates.md](./skills/supernature-plan/references/templates.md) — Standalone planning module and `PLAN.md` / `.planning/` templates.
 - [.agents/supernature.md](./.agents/supernature.md) — Codified engineering practices index and verification checks.
 - [.agents/skills/supernature/SKILL.md](./.agents/skills/supernature/SKILL.md) & [.agents/skills/supernature-plan/SKILL.md](./.agents/skills/supernature-plan/SKILL.md) — Repo-local forwarding files pointing to `skills/`.
 - [tests/scenarios.md](./tests/scenarios.md) — Scenario test suite for verifying skill workflows, gates, and contracts.
