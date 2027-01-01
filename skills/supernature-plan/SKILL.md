@@ -5,7 +5,7 @@ description: >-
   agents. Use when setting up repository planning or creating, updating, or
   closing work plans.
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
 # 📋 supernature-plan

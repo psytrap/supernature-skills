@@ -26,7 +26,7 @@ Run `/supernature` for initial repository setup and during development to collec
 | Skill | When to Trigger | What It Does |
 | :--- | :--- | :--- |
 | **[supernature](./skills/supernature/SKILL.md)** | Setup and ongoing development (practices, docs, tests, releases, diff review) | Collects explicit and implicit repo practices read-only, confirms with the user before codifying them in `.agents/supernature.md`, and reuses `.agents/supernature.md` directly on subsequent runs without rescanning the project—checking planning and lifecycle hooks, running targeted or comprehensive sanity checks (`Docs`, `Testing & Delivery`, `Diff Review`), and evaluating practices fit. |
-| **[supernature-plan](./skills/supernature-plan/SKILL.md)** *(standalone)* | Setting up planning in a repo, or creating, updating, and closing plans | Checks existing planning setup read-only, helps pick a proportional tracking level (`Inline`, `PLAN.md`, `.planning/`, or external tracker), wires always-on planning rules into `AGENTS.md`, and manages plans. |
+| **[supernature-plan](./skills/supernature-plan/SKILL.md)** | Setting up planning in a repo, or creating, updating, and closing plans | Checks existing planning setup read-only, helps pick a proportional tracking level (`Inline`, `PLAN.md`, `.planning/`, or external tracker), wires always-on planning rules into `AGENTS.md`, and manages plans.<br><br>Can be used alongside `supernature` or installed standalone. |
 
 ## 🚀 Install / Update
 
@@ -40,11 +40,14 @@ git clone --depth 1 https://github.com/psytrap/supernature-skills.git /tmp/super
   && rm -rf /tmp/supernature-skills
 ```
 
-To inspect upstream changes before replacing an existing copy (prior to `cp -r`):
+To inspect version deltas, [CHANGELOG.md](./CHANGELOG.md) (`/tmp/supernature-skills/CHANGELOG.md`), and file diffs before replacing an existing copy (prior to `cp -r`):
 
 ```bash
+grep -H '^  version:' .agents/skills/*/SKILL.md /tmp/supernature-skills/skills/*/SKILL.md
 diff -ru /tmp/supernature-skills/skills/<skill-name> .agents/skills/<skill-name>
 ```
+
+If an upstream release includes a `Migration` note in [CHANGELOG.md](./CHANGELOG.md), re-run `/supernature` (refresh) or `/supernature-plan` after `cp -r` to reconcile `.agents/supernature.md` and `AGENTS.md` hooks read-only.
 
 ## 📂 Repository Layout
 

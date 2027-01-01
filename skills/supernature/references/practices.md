@@ -41,7 +41,7 @@ On-demand reference for `supernature` to make comprehensive engineering strategi
 | **Architectural Fitness Functions** | Growing or modular repos enforcing layer/dependency rules mechanically (`import-linter`, `ArchUnit`, `dependency-cruiser`, AST tests) | Setup cost and rule updates during intentional refactors; outperforms prose rules |
 | **Lightweight ADRs** | Key or irreversible design trade-offs cold sessions would otherwise re-litigate | Must stay short (1 page) to avoid doc bloat |
 | **Failure-Driven Harness Iteration** | Recurring agent mistakes across sessions | Small post-failure investment to fix a test, linter, or doc instead of re-prompting |
-| **Non-Lintable Coding & Error Conventions** | Error, logging, or hot-path idioms linters cannot enforce (reference tool configs for lintable style/naming) | Keep to a few bullets so it never becomes a prose style guide |
+| **Non-Lintable Coding & Error Conventions** | Repo-wide semantic idioms where lint-clean code would still fail review—after ruling out linter rules, fitness tests, and module-header colocation | Keep to a few bullets so it never becomes a prose style guide |
 
 ## 3. 🧪 Verification & Testing
 

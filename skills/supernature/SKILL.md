@@ -6,7 +6,7 @@ description: >-
   codifying engineering practices, auditing docs, tests, or release readiness,
   or reviewing git diffs.
 metadata:
-  version: "0.3"
+  version: "0.4"
 ---
 
 # 🧭 supernature
@@ -23,7 +23,7 @@ When triggered, stay read-only and cite files before editing anything (if the us
 - **Planning:** Check whether proportional planning is configured (`AGENTS.md`, `.planning/README.md`, or `PLAN.md`); cross-reference `supernature-plan` to set up or adjust planning.
 - **Practices (`.agents/supernature.md`):** Skill-internal file loaded on demand by `/supernature` only—never reference it from project files (`AGENTS.md`, `README.md`, `.planning/`, `docs/`, etc.):
   - **If present:** Read `.agents/supernature.md` directly as the codified practices baseline for `/supernature` sanity checks and diff review, skipping a full-repository discovery scan unless asked to refresh.
-  - **If missing (or refreshing):** Scan `AGENTS.md`, `README.md`, `docs/`, planning files, build/lint/test/CI configs, tests, and representative source files read-only to collect explicit and implicit practices (architecture, work breakdown & delivery workflow, verification, and release), present the draft and ask what is missing or inaccurate, then codify agreed practices into `.agents/supernature.md` (referencing existing configs/docs without duplicating them).
+  - **If missing (or refreshing):** Scan `AGENTS.md`, `README.md`, `docs/`, planning files, build/lint/test/CI configs, tests, and representative source files read-only to collect explicit and implicit practices (architecture, coding idioms/invariants, work breakdown & delivery workflow, verification, and release), present the draft and ask what is missing or inaccurate, then codify agreed practices into `.agents/supernature.md` (referencing existing configs/docs without duplicating them, and anchoring confirmed implicit idioms in project files or tests rather than only in `.agents/supernature.md`).
 - **Lifecycle Hooks:** Check for hooks ensuring `supernature` runs during the project lifecycle (e.g., `AGENTS.md` rules inside `<!-- supernature:start -->` / `## 🔗 supernature` / `<!-- supernature:end -->`—creating the block if absent and preserving existing bullets—plan-closure steps in `.planning/README.md`, or PR/release checklists for diff review and sanity checks); ask the user before adding them.
 
 ## 🩺 Sanity Checks
@@ -32,7 +32,7 @@ When triggered, stay read-only and cite files before editing anything (if the us
 - Check that the problem statement is properly framed, decomposed, and addressed by the project.
 - Check that intent, boundaries, non-goals, and external contracts are explicitly documented and accurate to the codebase.
 - Check that architecture, structure, and key or irreversible design decisions are explicitly documented so AI agents do not have to infer them from code alone.
-- Check `AGENTS.md` and workspace docs for oversized rules, duplicated guidance, or paraphrased build/test configs.
+- Check `AGENTS.md` and workspace docs for oversized rules, duplicated guidance, or paraphrased build/lint/test configs, and verify non-lintable invariants have a cold-session anchor (fitness test, module header, or `AGENTS.md`).
 - Check that planning and plan execution are low ceremony.
 - Close by offering to evaluate [references/practices.md](./references/practices.md) against the documented problem, boundaries, and risk profile.
 

@@ -4,7 +4,7 @@ Reusable end-to-end scenarios verifying `supernature` and `supernature-plan` wor
 
 ## 🛡️ When & How to Run
 
-- **When to Run:** On major version bumps (`X` in `X.Y`) and before cutting a release (per [CHANGELOG.md](../CHANGELOG.md)).
+- **When to Run:** On major version bumps (`X` in `X.Y`) and before cutting a release; on minor bumps (`Y`), confirm with the user whether to run scenarios first (per [CHANGELOG.md](../CHANGELOG.md)).
 - **Execution Protocol:**
   1. Build minimal disposable Git fixtures under gitignored `tmp/scenarios/s01..s09`, copying `skills/<name>` into each fixture's `.agents/skills/` via `cp -r` (mirroring downstream installation).
   2. Run isolated cold-session subagents (with write tools enabled so read-only gates are genuinely tested) scoped strictly to each fixture directory.

@@ -7,9 +7,14 @@
   - `Y` (minor): Bumped frequently for iterative improvements, new checks, templates, and fixes.
 - **Version Stamp:** `metadata.version` in `skills/*/SKILL.md` YAML frontmatter so plain-Git `cp -r` copies carry their installed version. Include a `Migration` note on any release requiring downstream edits beyond `cp -r`.
 - **Release Gate:**
-  1. Run `/supernature` sanity checks and diff review, plus [tests/scenarios.md](./tests/scenarios.md) on major version bumps (`X`) and releases.
+  1. Run `/supernature` sanity checks and diff review, plus [tests/scenarios.md](./tests/scenarios.md) on major version bumps (`X`) and releases (on minor bumps `Y`, confirm with the user whether to run scenarios first).
   2. Set `metadata.version` in `skills/*/SKILL.md` and finalize the release entry below.
   3. Commit and create an annotated tag (`git tag -a vX.Y -m "vX.Y"`) only after explicit human approval.
+
+## 🔖 [0.4] — 2027-01-01
+
+- `supernature`: Added `coding idioms/invariants` to practices discovery (`SKILL.md`), requiring confirmed implicit idioms to be anchored in project files or tests rather than only in `.agents/supernature.md`; expanded `### 📄 Docs` to check `paraphrased build/lint/test configs` and verify cold-session anchors for non-lintable invariants (`fitness test, module header, or AGENTS.md`); tightened `Non-Lintable Coding & Error Conventions` trigger in `references/practices.md`.
+- `README.md` & Release Gate: Moved `supernature-plan` standalone note into `What It Does`; updated `## 🚀 Install / Update` (`P23`) with `CHANGELOG.md` reference, `metadata.version` CLI check, and post-update `/supernature` refresh guidance for `Migration` notes; clarified minor-bump (`Y`) scenario confirmation in `CHANGELOG.md` and `tests/scenarios.md` (`9/9` scenarios, `11/11` isolated runs passing).
 
 ## 🔖 [0.3] — 2026-12-25
 
